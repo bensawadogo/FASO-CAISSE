@@ -27,5 +27,35 @@
   "lowStock": {
     "title": "Stock bas",
     "remaining": "Il reste {{stock}} {{unit}}"
+  },
+  "home": {
+    "goodMorning": "Bonjour",
+    "goodAfternoon": "Bon après-midi",
+    "goodEvening": "Bonsoir",
+    "listen": "Écouter",
+    "sell": "VENDRE",
+    "firstSaleHint": "Commencez ici : touchez VENDRE pour faire votre première vente.",
+    "soldToday": "Aujourd'hui j'ai vendu",
+    "salesCount_one": "{{count}} vente",
+    "salesCount_other": "{{count}} ventes",
+    "gainToday": "Mon gain du jour",
+    "openBills_one": "{{count}} client n'a pas encore payé. Touchez ici.",
+    "openBills_other": "{{count}} clients n'ont pas encore payé. Touchez ici.",
+    "lowStockTitle": "Bientôt fini, pensez à racheter",
+    "tiles": {
+      "products": "Mes produits",
+      "stockIn": "J'ai reçu de la marchandise",
+      "debts": "Qui me doit de l'argent",
+      "expenses": "Mes dépenses",
+      "reports": "Mon bilan",
+      "history": "Mes ventes d'avant"
+    },
+    "speech": {
+      "noSale": "Vous n'avez pas encore vendu aujourd'hui.",
+      "sold_one": "Aujourd'hui, vous avez fait {{count}} vente, pour {{amount}} francs.",
+      "sold_other": "Aujourd'hui, vous avez fait {{count}} ventes, pour {{amount}} francs.",
+      "gain": "Votre gain est de {{amount}} francs.",
+      "low": "Attention, bientôt fini : {{names}}."
+    }
   }
 }

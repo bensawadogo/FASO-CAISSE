@@ -5,10 +5,10 @@
   },
   "nav": {
     "home": "Accueil",
-    "products": "Produits",
-    "cashier": "Caisse",
-    "reports": "Rapports",
-    "more": "Plus"
+    "products": "Mes produits",
+    "cashier": "VENDRE",
+    "reports": "Mon bilan",
+    "more": "Réglages"
   },
   "common": {
     "save": "Enregistrer",

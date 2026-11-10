@@ -27,5 +27,35 @@
   "lowStock": {
     "title": "Low Stock",
     "remaining": "{{stock}} {{unit}} left"
+  },
+  "home": {
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening",
+    "listen": "Listen",
+    "sell": "SELL",
+    "firstSaleHint": "Start here: tap SELL to make your first sale.",
+    "soldToday": "Today I sold",
+    "salesCount_one": "{{count}} sale",
+    "salesCount_other": "{{count}} sales",
+    "gainToday": "My profit today",
+    "openBills_one": "{{count}} customer has not paid yet. Tap here.",
+    "openBills_other": "{{count}} customers have not paid yet. Tap here.",
+    "lowStockTitle": "Almost finished, remember to restock",
+    "tiles": {
+      "products": "My products",
+      "stockIn": "I received goods",
+      "debts": "Who owes me money",
+      "expenses": "My expenses",
+      "reports": "My summary",
+      "history": "Past sales"
+    },
+    "speech": {
+      "noSale": "You have not sold anything yet today.",
+      "sold_one": "Today you made {{count}} sale, for {{amount}} francs.",
+      "sold_other": "Today you made {{count}} sales, for {{amount}} francs.",
+      "gain": "Your profit is {{amount}} francs.",
+      "low": "Careful, almost finished: {{names}}."
+    }
   }
 }

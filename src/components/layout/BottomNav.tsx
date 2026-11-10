@@ -47,19 +47,19 @@ export default function BottomNav() {
                     <Icon className="w-6 h-6" strokeWidth={2.5} />
                   </div>
                   <span className={cn(
-                    'text-[10px] font-bold leading-tight mt-0.5',
+                    'text-xs font-extrabold leading-tight mt-0.5',
                     isActive ? 'text-primary' : 'text-muted-foreground'
                   )}>{t(key)}</span>
                 </>
               ) : (
                 <>
                   <div className={cn(
-                    'flex items-center justify-center w-10 h-7 rounded-full transition-colors',
+                    'flex items-center justify-center w-12 h-8 rounded-full transition-colors',
                     isActive && 'bg-primary/10'
                   )}>
-                    <Icon className="w-5 h-5" strokeWidth={isActive ? 2.5 : 2} />
+                    <Icon className="w-6 h-6" strokeWidth={isActive ? 2.5 : 2} />
                   </div>
-                  <span className="text-[10px] font-semibold leading-tight">{t(key)}</span>
+                  <span className="text-xs font-bold leading-tight">{t(key)}</span>
                 </>
               )
             }

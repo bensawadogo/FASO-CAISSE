@@ -1,20 +1,44 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, isStockManaged, type TransactionItemRecord } from '@/lib/db';
-import { useState, useEffect, useMemo } from 'react';
-import { ShoppingCart, Package, BarChart3, TrendingUp, AlertTriangle, Receipt, ChevronRight, ClipboardList, Wallet } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { db, isStockManaged } from '@/lib/db';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
-import { Button } from '@/components/ui/button';
+import { Volume2, ShoppingCart, Package, Truck, HandCoins, Wallet, BarChart3, History, AlertTriangle, Clock, TrendingUp, MousePointerClick, type LucideIcon } from 'lucide-react';
 import BackupReminder, { shouldShowBackupReminder, exportBackupData } from '@/components/BackupReminder';
 import { useAuth } from '@/hooks/use-auth';
 import type { PermissionKey } from '@/lib/db';
 import { useTranslation } from 'react-i18next';
+import { cn } from '@/lib/utils';
 
 const LOCALES: Record<string, Locale> = { fr, en: enUS };
 const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
+
+/** Lit un texte à voix haute (utile pour ceux qui lisent peu). Ne fait rien si le téléphone n'a pas de voix. */
+function speak(text: string, lang: string) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'en' ? 'en-US' : 'fr-FR';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  } catch {
+    /* pas de voix disponible : on ignore */
+  }
+}
+
+type Tile = { to: string; icon: LucideIcon; labelKey: string; color: string; perm?: PermissionKey; anyOf?: PermissionKey[] };
+
+const TILES: Tile[] = [
+  { to: '/products', icon: Package, labelKey: 'home.tiles.products', color: 'bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-100', perm: 'manage_products' },
+  { to: '/stock-in', icon: Truck, labelKey: 'home.tiles.stockIn', color: 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100', perm: 'manage_stock_inout' },
+  { to: '/debts', icon: HandCoins, labelKey: 'home.tiles.debts', color: 'bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-100', perm: 'manage_customers' },
+  { to: '/expenses', icon: Wallet, labelKey: 'home.tiles.expenses', color: 'bg-violet-100 text-violet-900 dark:bg-violet-950 dark:text-violet-100', anyOf: ['view_expenses', 'manage_expenses'] },
+  { to: '/reports', icon: BarChart3, labelKey: 'home.tiles.reports', color: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100', perm: 'view_reports' },
+  { to: '/history', icon: History, labelKey: 'home.tiles.history', color: 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100' },
+];
 
 export default function Dashboard() {
   const { can } = useAuth();
@@ -23,6 +47,7 @@ export default function Dashboard() {
 
   const dateLocale = LOCALES[i18n.language] ?? fr;
   const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
+  const money = (n: number) => `${n.toLocaleString(numberLocale).replace(/[  ]/g, ' ')} FCFA`;
 
   const storeSettings = useLiveQuery(() => db.storeSettings.toCollection().first());
 
@@ -31,7 +56,7 @@ export default function Dashboard() {
 
   const todayTransactions = useLiveQuery(async () => {
     const all = await db.transactions.where('date').aboveOrEqual(today).toArray();
-    return all.filter(t => t.status !== 'open');
+    return all.filter((tx) => tx.status !== 'open');
   }, []);
 
   const openBillsCount = useLiveQuery(async () => {
@@ -39,59 +64,72 @@ export default function Dashboard() {
     return open.length;
   }, []);
 
-  const lowStockProducts = useLiveQuery(() => db.products.filter(p => p.isDeleted === 0 && isStockManaged(p) && p.stock <= 5).toArray());
-
-  const todayExpenses = useLiveQuery(async () => {
-    const all = await db.expenses.where('date').aboveOrEqual(today).toArray();
-    return all.filter(e => e.isDeleted === 0);
-  }, []);
-
-  const recentTransactions = useLiveQuery(() =>
-    db.transactions.orderBy('date').reverse().limit(5).toArray()
+  const lowStockProducts = useLiveQuery(() =>
+    db.products.filter((p) => p.isDeleted === 0 && isStockManaged(p) && p.stock <= 5).toArray(),
   );
 
-  // Query items for recent transactions
-  const recentTxItems = useLiveQuery(async () => {
-    if (!recentTransactions || recentTransactions.length === 0) return {};
-    const txIds = recentTransactions.map(t => t.id!).filter(Boolean);
-    const items = await db.transactionItems.where('transactionId').anyOf(txIds).toArray();
-    const map: Record<number, TransactionItemRecord[]> = {};
-    for (const item of items) {
-      if (!map[item.transactionId]) map[item.transactionId] = [];
-      map[item.transactionId].push(item);
-    }
-    return map;
-  }, [recentTransactions]);
+  const productCount = useLiveQuery(() => db.products.filter((p) => p.isDeleted === 0).count());
 
-  const paymentMethods = useLiveQuery(() => db.paymentMethods.toArray());
+  if (storeSettings === undefined) return null; // chargement
 
-  // Show onboarding if not done yet
-  if (storeSettings === undefined) return null; // loading
-
-  const totalSales = todayTransactions?.reduce((sum, t) => sum + t.total, 0) ?? 0;
-  const totalProfit = todayTransactions?.reduce((sum, t) => sum + t.profit, 0) ?? 0;
-  const totalExpensesToday = todayExpenses?.reduce((sum, e) => sum + e.amount, 0) ?? 0;
+  const totalSales = todayTransactions?.reduce((sum, tx) => sum + tx.total, 0) ?? 0;
+  const totalProfit = todayTransactions?.reduce((sum, tx) => sum + tx.profit, 0) ?? 0;
   const txCount = todayTransactions?.length ?? 0;
-  const expenseCount = todayExpenses?.length ?? 0;
+  const showBackup =
+    !backupDismissed && storeSettings && shouldShowBackupReminder(storeSettings.lastBackupAt) && can('manage_backup');
 
-  const showBackup = !backupDismissed && storeSettings && shouldShowBackupReminder(storeSettings.lastBackupAt) && can('manage_backup');
+  const tiles = TILES.filter((tile) => {
+    if (tile.perm) return can(tile.perm);
+    if (tile.anyOf) return tile.anyOf.some((p) => can(p));
+    return true;
+  });
 
-  const quickActions: { to: string; icon: typeof ShoppingCart; label: string; color: string; perm?: PermissionKey }[] = [
-    { to: '/cashier', icon: ShoppingCart, label: t('quickActions.cashier'), color: 'bg-primary/10 text-primary', perm: 'create_transaction' },
-    { to: '/products', icon: Package, label: t('quickActions.products'), color: 'bg-accent/10 text-accent' },
-    { to: '/reports', icon: BarChart3, label: t('quickActions.reports'), color: 'bg-success/10 text-success', perm: 'view_reports' },
-  ];
-  const visibleActions = quickActions.filter((a) => !a.perm || can(a.perm));
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? t('home.goodMorning') : hour < 18 ? t('home.goodAfternoon') : t('home.goodEvening');
+
+  const summarySpeech = [
+    `${greeting}.`,
+    txCount === 0
+      ? t('home.speech.noSale')
+      : t('home.speech.sold', { count: txCount, amount: totalSales.toLocaleString(numberLocale).replace(/[  ]/g, ' ') }),
+    can('view_reports') && txCount > 0
+      ? t('home.speech.gain', { amount: totalProfit.toLocaleString(numberLocale).replace(/[  ]/g, ' ') })
+      : '',
+    lowStockProducts && lowStockProducts.length > 0
+      ? t('home.speech.low', { names: lowStockProducts.slice(0, 3).map((p) => p.name).join(', ') })
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const firstTime = txCount === 0 && (productCount ?? 0) > 0;
 
   return (
-    <div className="px-4 pt-6 space-y-5">
-      {/* Header */}
-      <div>
-        <p className="text-sm text-muted-foreground">{format(new Date(), 'EEEE, d MMMM yyyy', { locale: dateLocale })}</p>
-        <h1 className="text-2xl font-bold tracking-tight">{storeSettings?.storeName || t('title.storeNameFallback')}</h1>
+    <div className="px-4 pt-5 pb-4 space-y-4 max-w-lg mx-auto">
+      {/* En-tête */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm text-muted-foreground capitalize">
+            {format(new Date(), 'EEEE d MMMM', { locale: dateLocale })}
+          </p>
+          <h1 className="text-2xl font-extrabold tracking-tight truncate">
+            {greeting}
+          </h1>
+          <p className="text-base text-muted-foreground truncate">
+            {storeSettings?.storeName || t('title.storeNameFallback')}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => speak(summarySpeech, i18n.language)}
+          aria-label={t('home.listen')}
+          className="shrink-0 flex flex-col items-center gap-1 rounded-2xl bg-primary/10 text-primary px-3 py-2 active:scale-95 transition-transform"
+        >
+          <Volume2 className="w-7 h-7" />
+          <span className="text-[11px] font-bold leading-none">{t('home.listen')}</span>
+        </button>
       </div>
 
-      {/* Backup Reminder */}
       {showBackup && (
         <BackupReminder
           lastBackupAt={storeSettings?.lastBackupAt ?? null}
@@ -100,143 +138,91 @@ export default function Dashboard() {
         />
       )}
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <Card className="border-0 shadow-sm bg-primary text-primary-foreground">
-          <CardContent className="p-4">
-            <p className="text-xs opacity-80">{t('stats.salesToday')}</p>
-            <p className="text-xl font-bold mt-1">{totalSales.toLocaleString(numberLocale)} FCFA</p>
-            <p className="text-xs opacity-70 mt-1">{t('stats.transactions', { count: txCount })}</p>
-          </CardContent>
-        </Card>
-        {can('view_reports') && (
-          <Card className="border-0 shadow-sm">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-1.5 text-success">
-                <TrendingUp className="w-4 h-4" />
-                <p className="text-xs font-medium">{t('stats.profitToday')}</p>
-              </div>
-              <p className="text-xl font-bold mt-1">{totalProfit.toLocaleString(numberLocale)} FCFA</p>
-            </CardContent>
-          </Card>
-        )}
-        {(can('view_expenses') || can('manage_expenses')) && (
-          <Link to="/expenses" className="contents">
-            <Card className="border-0 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
-              <CardContent className="p-4">
-                <div className="flex items-center gap-1.5 text-warning">
-                  <Wallet className="w-4 h-4" />
-                  <p className="text-xs font-medium">{t('stats.expensesToday')}</p>
-                </div>
-                <p className="text-xl font-bold mt-1">{totalExpensesToday.toLocaleString(numberLocale)} FCFA</p>
-                <p className="text-xs text-muted-foreground mt-1">{t('stats.expenseNotes', { count: expenseCount })}</p>
-              </CardContent>
-            </Card>
-          </Link>
+      {/* Gros bouton VENDRE */}
+      {can('create_transaction') && (
+        <Link
+          to="/cashier"
+          className={cn(
+            'flex items-center justify-center gap-4 rounded-3xl bg-green-600 text-white shadow-lg active:scale-[0.98] transition-transform py-7',
+            firstTime && 'animate-pulse ring-4 ring-green-300',
+          )}
+        >
+          <ShoppingCart className="w-12 h-12" strokeWidth={2.25} aria-hidden />
+          <span className="text-3xl font-black tracking-wide">{t('home.sell')}</span>
+        </Link>
+      )}
+      {firstTime && (
+        <p className="text-center text-base font-semibold text-green-700 dark:text-green-400">
+          <MousePointerClick className="inline w-5 h-5 mr-1.5 -mt-1" aria-hidden />{t('home.firstSaleHint')}
+        </p>
+      )}
+
+      {/* Ventes du jour */}
+      <div className="rounded-3xl bg-card shadow-sm border p-5">
+        <p className="text-base text-muted-foreground">{t('home.soldToday')}</p>
+        <p className="text-4xl font-black mt-1 text-foreground">{money(totalSales)}</p>
+        <p className="text-base text-muted-foreground mt-1">{t('home.salesCount', { count: txCount })}</p>
+        {can('view_reports') && txCount > 0 && (
+          <p className="mt-3 flex items-center gap-2 text-lg font-bold text-green-700 dark:text-green-400">
+            <TrendingUp className="w-5 h-5" aria-hidden />
+            {t('home.gainToday')} : {money(totalProfit)}
+          </p>
         )}
       </div>
 
-      {/* Open Bills */}
+      {/* Notes en attente */}
       {openBillsCount != null && openBillsCount > 0 && (
-        <Link to="/cashier" state={{ openBills: true }}>
-          <Card className="border-0 shadow-sm bg-warning/10 hover:shadow-md transition-shadow cursor-pointer mt-2">
-            <CardContent className="p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-warning/20 text-warning flex items-center justify-center shrink-0">
-                <ClipboardList className="w-5 h-5" />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-semibold">{t('openBills.title')}</p>
-                <p className="text-xs text-muted-foreground">{t('openBills.description', { count: openBillsCount })}</p>
-              </div>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </CardContent>
-          </Card>
+        <Link
+          to="/cashier"
+          state={{ openBills: true }}
+          className="flex items-center gap-3 rounded-2xl bg-amber-100 text-amber-900 p-4 active:scale-[0.98] transition-transform"
+        >
+          <Clock className="w-8 h-8 shrink-0" aria-hidden />
+          <span className="text-base font-bold">{t('home.openBills', { count: openBillsCount })}</span>
         </Link>
       )}
 
-      {/* Quick Actions */}
-      {visibleActions.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold text-muted-foreground mb-3">{t('quickActions.title')}</h2>
-          <div className={`grid gap-3 ${visibleActions.length === 1 ? 'grid-cols-1' : visibleActions.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
-            {visibleActions.map(({ to, icon: Icon, label, color }) => (
-              <Link key={to} to={to}>
-                <Card className="border-0 shadow-sm hover:shadow-md transition-shadow">
-                  <CardContent className="p-4 flex flex-col items-center gap-2">
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${color}`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-xs font-semibold">{label}</span>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Recent Transactions */}
-      {recentTransactions && recentTransactions.length > 0 && (
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-muted-foreground flex items-center gap-1.5">
-              <Receipt className="w-4 h-4 text-primary" />
-              {t('recentTransactions.title')}
-            </h2>
-            <Link to="/history">
-              <Button variant="ghost" size="sm" className="h-7 text-xs gap-1 text-primary">
-                {t('recentTransactions.viewAll')} <ChevronRight className="w-3 h-3" />
-              </Button>
-            </Link>
-          </div>
-          <div className="space-y-2">
-            {recentTransactions.map(tx => (
-              <Link key={tx.id ?? tx.receiptNumber} to={`/history?txId=${tx.id ?? tx.receiptNumber}`}>
-                <Card className="border-0 shadow-sm hover:shadow-md transition-shadow mb-2">
-                  <CardContent className="p-3 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                      <Receipt className="w-4 h-4" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs text-muted-foreground truncate">{(recentTxItems?.[tx.id!] ?? []).map(i => i.productName).join(', ')}</p>
-                        <p className="text-[10px] text-muted-foreground shrink-0 ml-2">{format(new Date(tx.date), 'HH:mm')}</p>
-                      </div>
-                      <div className="flex items-center justify-between mt-0.5">
-                        <p className="text-sm font-bold text-primary">{tx.total.toLocaleString(numberLocale)} FCFA</p>
-                        <p className="text-[10px] text-muted-foreground">{paymentMethods?.find(pm => pm.id === tx.paymentMethodId)?.name || t('recentTransactions.cashFallback')}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Low Stock Alert */}
+      {/* Marchandise bientôt finie */}
       {lowStockProducts && lowStockProducts.length > 0 && (
-        <div>
-          <h2 className="text-sm font-semibold text-muted-foreground mb-3 flex items-center gap-1.5">
-            <AlertTriangle className="w-4 h-4 text-warning" />
-            {t('lowStock.title')}
-          </h2>
-          <div className="space-y-2">
-            {lowStockProducts.slice(0, 5).map(product => (
-              <Card key={product.id} className="border-0 shadow-sm">
-                <CardContent className="p-3 flex items-center justify-between">
-                  <span className="text-sm font-medium">{product.name}</span>
-                  <span className="text-xs font-bold text-destructive bg-destructive/10 px-2 py-1 rounded-full">
-                    {t('lowStock.remaining', { stock: product.stock, unit: product.unit })}
-                  </span>
-                </CardContent>
-              </Card>
+        <div className="rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 p-4">
+          <p className="flex items-center gap-2 text-base font-bold text-red-700 dark:text-red-300 mb-2">
+            <AlertTriangle className="w-5 h-5" aria-hidden />
+            {t('home.lowStockTitle')}
+          </p>
+          <ul className="space-y-1">
+            {lowStockProducts.slice(0, 4).map((p) => (
+              <li key={p.id} className="flex justify-between text-base">
+                <span className="font-medium truncate pr-2">{p.name}</span>
+                <span className="font-bold text-red-700 dark:text-red-300 shrink-0">
+                  {p.stock} {p.unit}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
+      {/* Grosses tuiles */}
+      <div className="grid grid-cols-2 gap-3">
+        {tiles.map((tile) => {
+          const Icon = tile.icon;
+          return (
+          <Link
+            key={tile.to}
+            to={tile.to}
+            className={cn(
+              'rounded-3xl p-4 min-h-[128px] flex flex-col items-center justify-center gap-2 text-center shadow-sm active:scale-95 transition-transform',
+              tile.color,
+            )}
+          >
+            <span className="flex items-center justify-center w-16 h-16 rounded-2xl bg-white/70 dark:bg-white/10">
+              <Icon className="w-9 h-9" strokeWidth={2} aria-hidden />
+            </span>
+            <span className="text-base font-extrabold leading-tight">{t(tile.labelKey)}</span>
+          </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }

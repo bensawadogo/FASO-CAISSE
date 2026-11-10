@@ -713,12 +713,12 @@ export default function Kasir() {
 
       {/* Category chips */}
       <div className="flex gap-2 overflow-x-auto scrollbar-hide mb-3 pb-1 pr-4" style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x' }}>
-        <button onClick={() => setFilterCategory('all')} className={cn('shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors', filterCategory === 'all' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
+        <button onClick={() => setFilterCategory('all')} className={cn('shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-colors', filterCategory === 'all' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
           {t('cashier.categoryAll')}
         </button>
         {categories?.map(c => (
-          <button key={c.id} onClick={() => setFilterCategory(c.id!.toString())} className={cn('shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors', filterCategory === c.id!.toString() ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
-            {c.icon} {c.name}
+          <button key={c.id} onClick={() => setFilterCategory(c.id!.toString())} className={cn('shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-colors', filterCategory === c.id!.toString() ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
+            {c.name}
           </button>
         ))}
       </div>
@@ -742,13 +742,13 @@ export default function Kasir() {
                     {p.photo ? (
                       <img src={p.photo} alt={p.name} className="w-full h-full object-cover" />
                     ) : (
-                      <PackageIcon className="w-5 h-5 text-muted-foreground/30" />
+                      <PackageIcon className="w-6 h-6" strokeWidth={1.75} style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden />
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-start gap-2">
-                      <h3 className="text-xs font-semibold truncate">{p.name}</h3>
-                      <p className="text-xs font-bold text-primary shrink-0">{rp(p.price)}</p>
+                      <h3 className="text-sm font-bold truncate">{p.name}</h3>
+                      <p className="text-base font-black text-primary shrink-0">{rp(p.price)}</p>
                     </div>
                     {p.description && (
                       <p className="text-[10px] text-muted-foreground truncate" title={p.description}>
@@ -772,23 +772,23 @@ export default function Kasir() {
             {filtered.map(p => (
               <Card key={p.id} className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow active:scale-[0.98]" onClick={() => addToCart(p)}>
                 <CardContent className="p-0">
-                  <div className="w-full aspect-square bg-muted rounded-t-lg overflow-hidden flex items-center justify-center">
+                  <div className="w-full aspect-[4/3] bg-muted rounded-t-lg overflow-hidden flex items-center justify-center" style={!p.photo ? { backgroundColor: (categories?.find(c => c.id === p.categoryId)?.color ?? '#94a3b8') + '33' } : undefined}>
                     {p.photo ? (
                       <img src={p.photo} alt={p.name} className="w-full h-full object-cover" />
                     ) : (
-                      <PackageIcon className="w-8 h-8 text-muted-foreground/30" />
+                      <PackageIcon className="w-12 h-12" strokeWidth={1.5} style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden />
                     )}
                   </div>
                   <div className="p-2.5">
-                    <h3 className="text-xs font-semibold truncate">{p.name}</h3>
-                    <p className="text-sm font-bold text-primary mt-0.5">{rp(p.price)}</p>
+                    <h3 className="text-sm font-bold leading-tight line-clamp-2">{p.name}</h3>
+                    <p className="text-lg font-black text-primary mt-0.5">{rp(p.price)}</p>
                     {p.description && (
                       <p className="text-[10px] text-muted-foreground mt-0.5 truncate" title={p.description}>
                         {p.description}
                       </p>
                     )}
                     {isStockManaged(p) ? (
-                      <p className="text-[10px] text-muted-foreground mt-0.5">{t('cashier.productCard.stock', { stock: p.stock, unit: p.unit })}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{t('cashier.productCard.stock', { stock: p.stock, unit: p.unit })}</p>
                     ) : (
                       <p className="text-[10px] text-primary mt-0.5">{t('cashier.productCard.alwaysAvailable')}</p>
                     )}
