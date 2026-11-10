@@ -1,7 +1,7 @@
 {
   "slides": {
     "welcome": {
-      "title": "Welcome to FreeKasir",
+      "title": "Welcome to Caisse Faso",
       "description": "A free POS app. Manage sales, stock, and financial reports — all in one app, right from your phone, hassle-free."
     },
     "cashier": {
@@ -24,8 +24,8 @@
   "install": {
     "installed": "Installed!",
     "title": "Install as App",
-    "installedDesc": "FreeKasir is installed. You can open it directly from your home screen!",
-    "desc": "Install FreeKasir on your phone to access it directly from the home screen, without opening a browser.",
+    "installedDesc": "Caisse Faso is installed. You can open it directly from your home screen!",
+    "desc": "Install Caisse Faso on your phone to access it directly from the home screen, without opening a browser.",
     "button": "Install as App",
     "continueBrowser": "Continue in Browser",
     "chromeHint": "To install, open in Chrome browser, then tap menu (⋮) → \"Add to Home screen\" or \"Install app\".",
@@ -35,11 +35,11 @@
     "title": "Set Up Your Store",
     "subtitle": "This info will appear on receipts",
     "storeName": "Store Name",
-    "storeNamePlaceholder": "e.g. Berkah Jaya Store",
+    "storeNamePlaceholder": "e.g. Wend-Panga Store",
     "address": "Address",
-    "addressPlaceholder": "e.g. 10 Merdeka St, Jakarta",
+    "addressPlaceholder": "e.g. Sector 15, Ouagadougou",
     "phone": "Phone Number",
-    "phonePlaceholder": "e.g. 08123456789",
+    "phonePlaceholder": "e.g. 70 12 34 56",
     "loadDummy": "Load sample data",
     "loadDummyDesc": "11 products, 2 suppliers, 3 demo transactions",
     "theme": "Theme Color",
@@ -51,21 +51,7 @@
     "title": "Already have a backup?",
     "desc": "Restore a JSON file from your old device — no need to set up the store again.",
     "backupButton": "Restore Store from Backup",
-    "restoring": "Restoring data...",
-    "cloudTitle": "Restore from Cloud",
-    "cloudSubtitle": "Sign in with Google, then choose a backup to restore.",
-    "cloudLogin": "Sign in with Google to view cloud backups.",
-    "googleContinue": "Continue with Google",
-    "account": "Google Account",
-    "switchAccount": "Switch",
-    "noBackups": "No cloud backups for this account.",
-    "restoringInProgress": "Restoring data… do not close the app."
-  },
-  "tnc": {
-    "agree": "By continuing, I agree to the",
-    "terms": "Terms & Conditions",
-    "and": "and",
-    "privacy": "Privacy Policy"
+    "restoring": "Restoring data..."
   },
   "navigation": {
     "next": "Next",
@@ -73,14 +59,10 @@
     "saving": "Saving..."
   },
   "toast": {
-    "googleLoginFailed": "Google login failed",
     "restoreInvalidFile": "Invalid backup file",
     "restoreNoData": "Backup file contains no data",
     "restoreSuccess": "Data restored successfully!",
-    "restoreError": "Failed to read/restore backup file",
-    "cloudRestoreSuccess": "Data restored from cloud!",
-    "cloudRestoreError": "Failed to restore from cloud",
-    "cloudLoadError": "Failed to load cloud backups"
+    "restoreError": "Failed to read/restore backup file"
   },
   "language": {
     "title": "Choose Language",

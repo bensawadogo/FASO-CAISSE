@@ -122,7 +122,7 @@ export async function login(username: string, pin: string): Promise<LoginResult>
 
 // === Session persistence (localStorage) ===
 
-const SESSION_KEY = 'kasirgratisan_session_v1';
+const SESSION_KEY = 'caissefaso_session_v1';
 
 interface StoredSession {
   userId: number;

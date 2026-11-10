@@ -44,25 +44,25 @@ export default function LockedPage({ title, permissionLabel }: LockedPageProps) 
             <ShieldAlert className="w-8 h-8" />
           </div>
           <div className="space-y-1.5">
-            <p className="text-base font-semibold">{t('locked.accessDenied')}</p>
+            <p className="text-base font-semibold">{t('common.locked.accessDenied')}</p>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               {isOwner ? (
-                t('locked.ownerMessage')
+                t('common.locked.ownerMessage')
               ) : (
                 <>
-                  {t('locked.staffNoPermission')} <span className="font-medium">{title}</span>
+                  {t('common.locked.staffNoPermission')} <span className="font-medium">{title}</span>
                   {permissionLabel && (
                     <>
                       {' '}(<span className="italic">{permissionLabel}</span>)
                     </>
                   )}
-                  . {t('locked.contactOwner')}
+                  . {t('common.locked.contactOwner')}
                 </>
               )}
             </p>
           </div>
           <Button variant="outline" size="sm" className="mt-1" onClick={() => navigate('/')}>
-            {t('locked.backToHome')}
+            {t('common.locked.backToHome')}
           </Button>
         </CardContent>
       </Card>

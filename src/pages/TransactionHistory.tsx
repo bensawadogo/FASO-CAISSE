@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Transaction, type TransactionItemRecord } from '@/lib/db';
 import { useState, useEffect } from 'react';
 import { format, startOfDay, endOfDay } from 'date-fns';
-import { id as idLocale, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { ArrowLeft, Search, Receipt as ReceiptIcon, Calendar, ChevronRight, ShoppingBag, CalendarIcon, X, Trash2, ShoppingCart, UserCircle2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,13 +22,13 @@ import { toast } from 'sonner';
 import { useAuth } from '@/hooks/use-auth';
 import { useTranslation } from 'react-i18next';
 
-const LOCALES: Record<string, Locale> = { id: idLocale, en: enUS, ms };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 export default function TransactionHistory() {
   const { t, i18n } = useTranslation('settings');
-  const dateLocale = LOCALES[i18n.language] ?? idLocale;
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
+  const dateLocale = LOCALES[i18n.language] ?? fr;
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
 
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -179,7 +179,7 @@ export default function TransactionHistory() {
     }
   };
 
-  const rp = (n: number) => `Rp ${n.toLocaleString(numberLocale)}`;
+  const rp = (n: number) => `${n.toLocaleString(numberLocale)} FCFA`;
 
   return (
     <div className="px-4 pt-6 pb-4">

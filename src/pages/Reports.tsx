@@ -13,40 +13,28 @@ import { format, subDays, startOfDay, endOfDay } from 'date-fns';
 import { useAuth } from '@/hooks/use-auth';
 import LockedPage from '@/components/LockedPage';
 import ExportReportDialog from '@/components/reports/ExportReportDialog';
-import UserTypeModal from '@/components/UserTypeModal';
-import { shouldShowUserTypeSurvey } from '@/lib/user-type';
 import { toast } from 'sonner';
 import { isNativePlatform, printRawNativeBluetooth, getDailyReportESCPOSData, type DailyReportPrintData } from '@/lib/printer';
 import DailyReportReceipt from '@/components/reports/DailyReportReceipt';
 import { useTranslation } from 'react-i18next';
-import { InAppReview } from '@capacitor-community/in-app-review';
 
-const CURRENCY_SYMBOL: Record<string, string> = { id: 'Rp', en: 'Rp', ms: 'Rp' };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 export default function Laporan() {
   const { can, currentUser } = useAuth();
   const { t, i18n } = useTranslation('reports');
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'Rp';
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'FCFA';
   const storeSettings = useLiveQuery(() => db.storeSettings.toCollection().first());
   const [period, setPeriod] = useState<'daily' | '7' | '30'>('daily');
   const [selectedDate, setSelectedDate] = useState(format(new Date(), 'yyyy-MM-dd'));
   const [includeExpenses, setIncludeExpenses] = useState(true);
   const [exportOpen, setExportOpen] = useState(false);
-  const [surveyOpen, setSurveyOpen] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const [reportData, setReportData] = useState<DailyReportPrintData | null>(null);
-  const [shouldRequestReviewOnClose, setShouldRequestReviewOnClose] = useState(false);
   const days = period === 'daily' ? 1 : Number(period);
-
-  useEffect(() => {
-    if (shouldShowUserTypeSurvey()) {
-      const t = setTimeout(() => setSurveyOpen(true), 600);
-      return () => clearTimeout(t);
-    }
-  }, []);
 
   const dateRange = (() => {
     if (period === 'daily') {
@@ -173,7 +161,7 @@ export default function Laporan() {
   });
   const paymentBreakdown = Object.values(paymentSummary).sort((a, b) => b.amount - a.amount);
 
-  const rp = (n: number) => `${currencySymbol} ${n.toLocaleString(numberLocale)}`;
+  const rp = (n: number) => `${n.toLocaleString(numberLocale)} ${currencySymbol}`;
 
   const handlePrintDailyReport = () => {
     const itemsCount = allItems.reduce((s, item) => s + item.quantity, 0);
@@ -206,11 +194,6 @@ export default function Laporan() {
 
     setReportData(data);
     setReportOpen(true);
-
-    const hasReviewed = localStorage.getItem('kg_has_requested_closing_review') === 'true';
-    if (!hasReviewed) {
-      setShouldRequestReviewOnClose(true);
-    }
   };
 
   return (
@@ -232,28 +215,10 @@ export default function Laporan() {
         defaultEndMs={dateRange.end.getTime()}
       />
 
-      <UserTypeModal open={surveyOpen} onClose={() => setSurveyOpen(false)} />
-
       {reportData && (
         <DailyReportReceipt
           open={reportOpen}
-          onClose={async () => {
-            setReportOpen(false);
-            if (shouldRequestReviewOnClose) {
-              setShouldRequestReviewOnClose(false);
-              localStorage.setItem('kg_has_requested_closing_review', 'true');
-              if (isNativePlatform()) {
-                try {
-                  await InAppReview.requestReview();
-                } catch (err) {
-                  console.error('Failed to request in-app review:', err);
-                }
-              } else {
-                console.log('In-app review requested (mocked for PWA/Web)');
-                toast.info(t('dailyReceipt.reviewPromptWeb', 'Beri rating aplikasi kami di Play Store!'));
-              }
-            }
-          }}
+          onClose={() => setReportOpen(false)}
           data={reportData}
         />
       )}
@@ -474,7 +439,7 @@ export default function Laporan() {
               <BarChart data={chartData}>
                 <XAxis dataKey="date" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
                 <YAxis hide />
-                <Tooltip formatter={(v: number) => [`${currencySymbol} ${v.toLocaleString(numberLocale)}`, t('chart.tooltipLabel')]} contentStyle={{ fontSize: 12, borderRadius: 8 }} />
+                <Tooltip formatter={(v: number) => [`${v.toLocaleString(numberLocale)} ${currencySymbol}`, t('chart.tooltipLabel')]} contentStyle={{ fontSize: 12, borderRadius: 8 }} />
                 <Bar dataKey="sales" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

@@ -17,11 +17,10 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { id, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/hooks/use-auth';
-import { trackEvent } from '@/lib/analytics';
 import CustomerPicker from '@/components/CustomerPicker';
 import LockedPage from '@/components/LockedPage';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -34,23 +33,11 @@ interface CartItem {
   notes?: string;
 }
 
-const CURRENCY_SYMBOL: Record<string, string> = {
-  id: 'Rp',
-  en: '$',
-  ms: 'Rp',
-};
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
 
-const NUMBER_LOCALES: Record<string, string> = {
-  id: 'id-ID',
-  en: 'en-US',
-  ms: 'ms-MY',
-};
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
-const LOCALES: Record<string, Locale> = {
-  id,
-  en: enUS,
-  ms,
-};
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
 
 export default function Kasir() {
   const { currentUser, can } = useAuth();
@@ -58,11 +45,11 @@ export default function Kasir() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation('settings');
 
-  const lang = i18n.language?.split('-')[0] || 'id';
-  const dateLocale = LOCALES[lang] || id;
-  const numberLocale = NUMBER_LOCALES[lang] || 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[lang] || 'Rp';
-  const rp = (n: number) => `${currencySymbol} ${n.toLocaleString(numberLocale)}`;
+  const lang = i18n.language?.split('-')[0] || 'fr';
+  const dateLocale = LOCALES[lang] || fr;
+  const numberLocale = NUMBER_LOCALES[lang] || 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[lang] || 'FCFA';
+  const rp = (n: number) => `${n.toLocaleString(numberLocale)} ${currencySymbol}`;
 
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState<string>('all');
@@ -542,7 +529,6 @@ export default function Kasir() {
 
       const updatedTx = await db.transactions.get(editingTxId);
       toast.success(t('cashier.toast.transactionSuccess', { receiptNumber: updatedTx?.receiptNumber }));
-      trackEvent('create_transaction');
       setLastTransaction(updatedTx || null);
       setLastTxItems(itemRecords);
       setReceiptOpen(true);
@@ -606,7 +592,6 @@ export default function Kasir() {
       }
 
       toast.success(t('cashier.toast.transactionSuccess', { receiptNumber }));
-      trackEvent('create_transaction');
       setLastTransaction({ ...txData, id: txId as number });
       setLastTxItems(itemRecords);
       setReceiptOpen(true);

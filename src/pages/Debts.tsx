@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { format } from 'date-fns';
-import { id, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { ArrowLeft, Banknote, CheckCircle2, ChevronRight, CreditCard, Receipt, Search, UserRound } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -20,9 +20,9 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Textarea } from '@/components/ui/textarea';
 import { useTranslation } from 'react-i18next';
 
-const LOCALES: Record<string, Locale> = { id, en: enUS, ms };
-const CURRENCY_SYMBOL: Record<string, string> = { id: 'Rp', en: 'Rp', ms: 'Rp' };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 type DebtFilter = 'active' | 'paid' | 'all';
 
@@ -30,9 +30,9 @@ export default function DebtsPage() {
   const navigate = useNavigate();
   const { can, currentUser } = useAuth();
   const { t, i18n } = useTranslation('settings');
-  const dateLocale = LOCALES[i18n.language] ?? id;
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'Rp';
+  const dateLocale = LOCALES[i18n.language] ?? fr;
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'FCFA';
 
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<DebtFilter>('active');
@@ -78,7 +78,7 @@ export default function DebtsPage() {
       (tx?.receiptNumber?.toLowerCase() ?? '').includes(query);
   });
 
-  const rp = (value: number) => `${currencySymbol} ${value.toLocaleString(numberLocale)}`;
+  const rp = (value: number) => `${value.toLocaleString(numberLocale)} ${currencySymbol}`;
   const getPaymentName = (id: number) =>
     paymentMethods?.find((method) => method.id === id)?.name ?? t('debts.deletedMethodFallback');
 

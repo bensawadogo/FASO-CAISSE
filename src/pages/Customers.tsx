@@ -11,26 +11,25 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { format } from 'date-fns';
-import { id, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { trackEvent } from '@/lib/analytics';
 import { useAuth } from '@/hooks/use-auth';
 import LockedPage from '@/components/LockedPage';
 import { useTranslation } from 'react-i18next';
 
-const LOCALES: Record<string, Locale> = { id, en: enUS, ms };
-const CURRENCY_SYMBOL: Record<string, string> = { id: 'Rp', en: 'Rp', ms: 'Rp' };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 export default function CustomersPage() {
   const { can } = useAuth();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation('settings');
-  const dateLocale = LOCALES[i18n.language] ?? id;
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'Rp';
+  const dateLocale = LOCALES[i18n.language] ?? fr;
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'FCFA';
 
   const [search, setSearch] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -96,7 +95,6 @@ export default function CustomersPage() {
       toast.success(t('customers.toast.updated'));
     } else {
       await db.customers.add({ ...data, createdAt: new Date(), isDeleted: 0, deletedAt: null });
-      trackEvent('create_customer');
       toast.success(t('customers.toast.added'));
     }
     setDialogOpen(false);
@@ -249,11 +247,11 @@ export default function CustomersPage() {
                     </div>
                     <div className="rounded-xl bg-primary/5 p-3">
                       <p className="text-[10px] text-muted-foreground">{t('customers.viewDialog.summary.totalSpent')}</p>
-                      <p className="text-sm font-bold text-primary">{currencySymbol} {totalSpent.toLocaleString(numberLocale)}</p>
+                      <p className="text-sm font-bold text-primary">{totalSpent.toLocaleString(numberLocale)} {currencySymbol}</p>
                     </div>
                     <div className="rounded-xl bg-warning/10 p-3">
                       <p className="text-[10px] text-muted-foreground">{t('customers.viewDialog.summary.remainingDebt')}</p>
-                      <p className="text-sm font-bold text-warning">{currencySymbol} {remainingDebt.toLocaleString(numberLocale)}</p>
+                      <p className="text-sm font-bold text-warning">{remainingDebt.toLocaleString(numberLocale)} {currencySymbol}</p>
                     </div>
                   </div>
                 );
@@ -299,7 +297,7 @@ export default function CustomersPage() {
                               <Badge className="text-[9px] bg-warning/15 text-warning shrink-0">{t('transactionHistory.badges.debt')}</Badge>
                             )}
                           </div>
-                          <span className="text-sm font-bold text-primary shrink-0">{currencySymbol} {tx.total.toLocaleString(numberLocale)}</span>
+                          <span className="text-sm font-bold text-primary shrink-0">{tx.total.toLocaleString(numberLocale)} {currencySymbol}</span>
                         </div>
                         <p className="text-[10px] text-muted-foreground mt-1">
                           {format(new Date(tx.date), 'dd MMM yyyy, HH:mm', { locale: dateLocale })}

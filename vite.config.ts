@@ -18,11 +18,11 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.ico", "kasirgratisan-icon.png", "og-image.png"],
+      includeAssets: ["favicon.ico", "caissefaso-icon.png"],
       manifest: {
-        name: "FreeKasir - POS UMKM Gratis",
-        short_name: "FreeKasir",
-        description: "Aplikasi kasir gratis untuk UMKM Indonesia. Offline & tanpa biaya.",
+        name: "Caisse Faso - Caisse et stock hors connexion",
+        short_name: "Caisse Faso",
+        description: "Caisse et gestion de stock qui marchent sans Internet, pour les commerces du Burkina Faso.",
         start_url: "/",
         display: "standalone",
         background_color: "#FFFFFF",
@@ -30,13 +30,13 @@ export default defineConfig(({ mode }) => ({
         orientation: "any",
         icons: [
           {
-            src: "/kasirgratisan-icon.png",
+            src: "/caissefaso-icon.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "any"
           },
           {
-            src: "/kasirgratisan-icon.png",
+            src: "/caissefaso-icon.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "any maskable",

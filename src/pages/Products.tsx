@@ -14,7 +14,6 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { compressImage } from '@/lib/image-utils';
-import { trackEvent } from '@/lib/analytics';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/use-auth';
 import BarcodeScanner from '@/components/BarcodeScanner';
@@ -22,8 +21,8 @@ import { useTranslation } from 'react-i18next';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@/components/ui/table';
 import { downloadOrShareFile } from '@/lib/file-utils';
 
-const CURRENCY_SYMBOL: Record<string, string> = { id: 'Rp', en: 'Rp', ms: 'Rp' };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 interface ParsedRow {
   rowNum: number;
@@ -45,8 +44,8 @@ export default function Produk() {
   const { currentUser, can } = useAuth();
   const canManage = can('manage_products');
   const { t, i18n } = useTranslation('products');
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'Rp';
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'FCFA';
 
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState<string>('all');
@@ -102,7 +101,7 @@ export default function Produk() {
   const getCategoryName = (catId: number) => categories?.find(c => c.id === catId)?.name ?? '-';
   const getCategoryColor = (catId: number) => categories?.find(c => c.id === catId)?.color ?? '#999';
 
-  const rp = (n: number) => `${currencySymbol} ${n.toLocaleString(numberLocale)}`;
+  const rp = (n: number) => `${n.toLocaleString(numberLocale)} ${currencySymbol}`;
 
   const openAdd = () => {
     if (!categories || categories.length === 0) {
@@ -169,7 +168,6 @@ export default function Produk() {
 
     if (editProduct?.id) {
       await db.products.update(editProduct.id, data);
-      trackEvent('edit_product');
     } else {
       await db.products.add({
         ...data,
@@ -178,7 +176,6 @@ export default function Produk() {
         isDeleted: 0,
         deletedAt: null,
       } as Product);
-      trackEvent('create_product');
     }
     setDialogOpen(false);
   };
@@ -551,7 +548,6 @@ export default function Produk() {
       });
 
       await db.products.bulkAdd(newProducts);
-      trackEvent('import_products_excel');
 
       toast.success(t('excel.toastSuccess', { count: newProducts.length }));
       setImportDialogOpen(false);

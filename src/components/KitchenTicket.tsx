@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { format } from 'date-fns';
-import { id, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import html2canvas from 'html2canvas';
 import { Download, Share2, Printer } from 'lucide-react';
@@ -13,7 +13,7 @@ import { isNativePlatform, printRawNativeBluetooth, getKitchenTicketESCPOSData }
 import { Capacitor } from '@capacitor/core';
 import { downloadOrShareFile } from '@/lib/file-utils';
 
-const LOCALES: Record<string, Locale> = { id, en: enUS, ms };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
 
 interface KitchenTicketProps {
   open: boolean;
@@ -29,7 +29,7 @@ export default function KitchenTicket({ open, onClose, transaction, items, store
   const ticketRef = useRef<HTMLDivElement>(null);
   const [generating, setGenerating] = useState(false);
 
-  const dateLocale = LOCALES[i18n.language] || id;
+  const dateLocale = LOCALES[i18n.language] || fr;
 
   const storeName = storeSettings?.storeName || t('receipt.storeFallback');
 

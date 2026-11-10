@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { id as idLocale, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
@@ -19,16 +19,16 @@ import SearchableSelect from '@/components/SearchableSelect';
 import NumberInput from '@/components/NumberInput';
 import { useTranslation } from 'react-i18next';
 
-const CURRENCY_SYMBOL: Record<string, string> = { id: 'Rp', en: 'Rp', ms: 'Rp' };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
-const LOCALES: Record<string, Locale> = { id: idLocale, en: enUS, ms };
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
 
 export default function StockInPage() {
   const { currentUser, can } = useAuth();
   const { t, i18n } = useTranslation('settings');
-  const dateLocale = LOCALES[i18n.language] ?? idLocale;
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'Rp';
+  const dateLocale = LOCALES[i18n.language] ?? fr;
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'FCFA';
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [productId, setProductId] = useState('');
@@ -155,7 +155,7 @@ export default function StockInPage() {
                   </div>
                   <div className="text-right">
                     <p className="text-xs text-muted-foreground">{format(new Date(si.date), 'dd MMM yy', { locale: dateLocale })}</p>
-                    <p className="text-sm font-bold mt-1">{currencySymbol} {si.totalPrice.toLocaleString(numberLocale)}</p>
+                    <p className="text-sm font-bold mt-1">{si.totalPrice.toLocaleString(numberLocale)} {currencySymbol}</p>
                   </div>
                 </div>
               </CardContent>

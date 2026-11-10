@@ -21,7 +21,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
 import { format, startOfDay, startOfMonth, subDays } from 'date-fns';
-import { id, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
@@ -30,23 +30,11 @@ import { useTranslation } from 'react-i18next';
 
 type RangePreset = 'today' | '7' | '30' | 'month' | 'all';
 
-const CURRENCY_SYMBOL: Record<string, string> = {
-  id: 'Rp',
-  en: '$',
-  ms: 'Rp',
-};
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
 
-const NUMBER_LOCALES: Record<string, string> = {
-  id: 'id-ID',
-  en: 'en-US',
-  ms: 'ms-MY',
-};
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
-const LOCALES: Record<string, Locale> = {
-  id,
-  en: enUS,
-  ms,
-};
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
 
 function rangeStart(range: RangePreset): Date | null {
   const now = new Date();
@@ -68,12 +56,12 @@ export default function ExpensesPage() {
   const { currentUser, can } = useAuth();
   const { t, i18n } = useTranslation('settings');
 
-  const lang = i18n.language?.split('-')[0] || 'id';
-  const dateLocale = LOCALES[lang] || id;
-  const numberLocale = NUMBER_LOCALES[lang] || 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[lang] || 'Rp';
+  const lang = i18n.language?.split('-')[0] || 'fr';
+  const dateLocale = LOCALES[lang] || fr;
+  const numberLocale = NUMBER_LOCALES[lang] || 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[lang] || 'FCFA';
 
-  const rp = (n: number) => `${currencySymbol} ${n.toLocaleString(numberLocale)}`;
+  const rp = (n: number) => `${n.toLocaleString(numberLocale)} ${currencySymbol}`;
 
   const rangeKeyToLabel = (r: RangePreset): string => {
     const key: Record<RangePreset, string> = {

@@ -5,48 +5,26 @@ import { ShoppingCart, Package, BarChart3, TrendingUp, AlertTriangle, Receipt, C
 import { Card, CardContent } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
-import { id, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
+import type { Locale } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import BackupReminder, { shouldShowBackupReminder, exportBackupData } from '@/components/BackupReminder';
-import WhatsNewModal from '@/components/WhatsNewModal';
-import { getUnseenFeatures } from '@/lib/whats-new';
 import { useAuth } from '@/hooks/use-auth';
 import type { PermissionKey } from '@/lib/db';
 import { useTranslation } from 'react-i18next';
 
-const LOCALES: Record<string, Locale> = { id, en: enUS, ms };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 export default function Dashboard() {
   const { can } = useAuth();
   const { t, i18n } = useTranslation('dashboard');
   const [backupDismissed, setBackupDismissed] = useState(false);
-  const [whatsNewOpen, setWhatsNewOpen] = useState(false);
 
-  const dateLocale = LOCALES[i18n.language] ?? id;
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
+  const dateLocale = LOCALES[i18n.language] ?? fr;
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
 
   const storeSettings = useLiveQuery(() => db.storeSettings.toCollection().first());
-
-  // Compute unseen features once storeSettings loaded. Memoized so the array
-  // identity is stable until seenWhatsNewIds actually changes.
-  const unseenFeatures = useMemo(
-    () => getUnseenFeatures(storeSettings?.seenWhatsNewIds),
-    [storeSettings?.seenWhatsNewIds],
-  );
-
-  // Auto-show modal once on landing if there are unseen features.
-  // Only fires when onboarding is done (existing user, not first-launch flow).
-  useEffect(() => {
-    if (!storeSettings) return;
-    if (!storeSettings.onboardingDone) return;
-    if (unseenFeatures.length === 0) return;
-    setWhatsNewOpen(true);
-    // Intentionally only run when unseen list transitions from empty → non-empty
-    // for the *current* settings doc. The dependency on the array length
-    // guards against re-opening after dismissal in the same session.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storeSettings?.id, unseenFeatures.length > 0]);
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -127,7 +105,7 @@ export default function Dashboard() {
         <Card className="border-0 shadow-sm bg-primary text-primary-foreground">
           <CardContent className="p-4">
             <p className="text-xs opacity-80">{t('stats.salesToday')}</p>
-            <p className="text-xl font-bold mt-1">Rp {totalSales.toLocaleString(numberLocale)}</p>
+            <p className="text-xl font-bold mt-1">{totalSales.toLocaleString(numberLocale)} FCFA</p>
             <p className="text-xs opacity-70 mt-1">{t('stats.transactions', { count: txCount })}</p>
           </CardContent>
         </Card>
@@ -138,7 +116,7 @@ export default function Dashboard() {
                 <TrendingUp className="w-4 h-4" />
                 <p className="text-xs font-medium">{t('stats.profitToday')}</p>
               </div>
-              <p className="text-xl font-bold mt-1">Rp {totalProfit.toLocaleString(numberLocale)}</p>
+              <p className="text-xl font-bold mt-1">{totalProfit.toLocaleString(numberLocale)} FCFA</p>
             </CardContent>
           </Card>
         )}
@@ -150,7 +128,7 @@ export default function Dashboard() {
                   <Wallet className="w-4 h-4" />
                   <p className="text-xs font-medium">{t('stats.expensesToday')}</p>
                 </div>
-                <p className="text-xl font-bold mt-1">Rp {totalExpensesToday.toLocaleString(numberLocale)}</p>
+                <p className="text-xl font-bold mt-1">{totalExpensesToday.toLocaleString(numberLocale)} FCFA</p>
                 <p className="text-xs text-muted-foreground mt-1">{t('stats.expenseNotes', { count: expenseCount })}</p>
               </CardContent>
             </Card>
@@ -225,7 +203,7 @@ export default function Dashboard() {
                         <p className="text-[10px] text-muted-foreground shrink-0 ml-2">{format(new Date(tx.date), 'HH:mm')}</p>
                       </div>
                       <div className="flex items-center justify-between mt-0.5">
-                        <p className="text-sm font-bold text-primary">Rp {tx.total.toLocaleString(numberLocale)}</p>
+                        <p className="text-sm font-bold text-primary">{tx.total.toLocaleString(numberLocale)} FCFA</p>
                         <p className="text-[10px] text-muted-foreground">{paymentMethods?.find(pm => pm.id === tx.paymentMethodId)?.name || t('recentTransactions.cashFallback')}</p>
                       </div>
                     </div>
@@ -259,11 +237,6 @@ export default function Dashboard() {
         </div>
       )}
 
-      <WhatsNewModal
-        open={whatsNewOpen}
-        onOpenChange={setWhatsNewOpen}
-        features={unseenFeatures}
-      />
     </div>
   );
 }

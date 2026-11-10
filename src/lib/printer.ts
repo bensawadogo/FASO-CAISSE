@@ -27,7 +27,6 @@ interface PrintData {
   paymentMethodName: string;
   cashierName?: string;
   language?: string;
-  isCloudActive?: boolean;
 }
 
 const DEFAULT_PRINTER_KEY = 'kg_default_bluetooth_printer';
@@ -77,6 +76,18 @@ export const listPairedBluetoothDevices = async (): Promise<BluetoothPrinter[]> 
   });
 };
 
+/**
+ * Most cheap thermal printers only know a basic ASCII code page, so accents
+ * (é, è, ç...) would print as garbage. Strip them: "Café" -> "Cafe".
+ */
+export const toPrinterText = (text: string): string =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\u0153/g, 'oe')
+    .replace(/\u0152/g, 'OE')
+    .replace(/[^\x00-\x7f]/g, '?');
+
 export const getESCPOSData = ({
   transaction,
   items,
@@ -84,25 +95,24 @@ export const getESCPOSData = ({
   paymentMethodName,
   cashierName,
   language,
-  isCloudActive,
 }: PrintData): string => {
   const lines: string[] = [];
   
   lines.push('\x1B\x61\x01'); // Center align
-  lines.push(`${storeSettings?.storeName || 'Toko'}\n`);
+  lines.push(`${storeSettings?.storeName || 'Boutique'}\n`);
   if (storeSettings?.address) lines.push(`${storeSettings.address}\n`);
   if (storeSettings?.phone) lines.push(`${storeSettings.phone}\n`);
   lines.push('--------------------------------\n');
-  lines.push(`No: ${transaction.receiptNumber}\n`);
+  lines.push(`Ticket: ${transaction.receiptNumber}\n`);
   lines.push(`${format(new Date(transaction.date), 'dd/MM/yyyy HH:mm')}\n`);
-  if (cashierName) lines.push(`Kasir: ${cashierName}\n`);
-  if (transaction.customerName) lines.push(`Pelanggan: ${transaction.customerName}\n`);
-  if (transaction.tableNumber) lines.push(`Meja: ${transaction.tableNumber}\n`);
-  if (transaction.remarks) lines.push(`Catatan: ${transaction.remarks}\n`);
+  if (cashierName) lines.push(`Caissier: ${cashierName}\n`);
+  if (transaction.customerName) lines.push(`Client: ${transaction.customerName}\n`);
+  if (transaction.tableNumber) lines.push(`Table: ${transaction.tableNumber}\n`);
+  if (transaction.remarks) lines.push(`Notes: ${transaction.remarks}\n`);
   lines.push('--------------------------------\n');
   
   lines.push('\x1B\x61\x00'); // Left align
-  const rp = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
+  const rp = (n: number) => `${n.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ')} FCFA`;
   const formatRow = (left: string, right: string) => {
     const spaceCount = 32 - left.length - right.length;
     return `${left}${' '.repeat(Math.max(1, spaceCount))}${right}\n`;
@@ -117,37 +127,22 @@ export const getESCPOSData = ({
   lines.push('--------------------------------\n');
   lines.push(formatRow('Subtotal:', rp(transaction.subtotal)));
   if (transaction.discountAmount > 0) {
-    lines.push(formatRow('Diskon:', `-${rp(transaction.discountAmount)}`));
+    lines.push(formatRow('Remise:', `-${rp(transaction.discountAmount)}`));
   }
   lines.push(formatRow('TOTAL:', rp(transaction.total)));
-  lines.push(formatRow('Bayar:', rp(transaction.paymentAmount)));
+  lines.push(formatRow('Paye:', rp(transaction.paymentAmount)));
   if (transaction.debtAmount && transaction.debtAmount > 0) {
-    lines.push(formatRow('Hutang:', rp(transaction.debtAmount)));
+    lines.push(formatRow('Reste a payer:', rp(transaction.debtAmount)));
   } else {
-    lines.push(formatRow('Kembali:', rp(transaction.change)));
+    lines.push(formatRow('Monnaie:', rp(transaction.change)));
   }
   lines.push('--------------------------------\n');
   lines.push('\x1B\x61\x01'); // Center
-  lines.push(`${storeSettings?.receiptFooter || 'Terima kasih!'}\n`);
+  lines.push(`${storeSettings?.receiptFooter || 'Merci de votre visite !'}\n`);
   
-  const cloudActive = isCloudActive !== undefined ? isCloudActive : !!storeSettings?.cloudStoreId;
-  const hideWatermark = !!storeSettings?.hideWatermark && cloudActive;
-  if (!hideWatermark) {
-    const lang = language || 'id';
-    let line1 = 'Dicetak Dari Aplikasi';
-    let line2 = 'FreeKasir.com';
-    if (lang === 'en') {
-      line1 = 'Printed From';
-      line2 = 'FreeKasir.com App';
-    } else if (lang === 'ms') {
-      line1 = 'Dicetak Daripada Aplikasi';
-      line2 = 'FreeKasir.com';
-    }
-    lines.push(`\n${line1}\n${line2}\n`);
-  }
   lines.push('\n\n\n');
 
-  return lines.join('');
+  return toPrinterText(lines.join(''));
 };
 
 export interface DailyReportPrintData {
@@ -166,7 +161,6 @@ export interface DailyReportPrintData {
   expensesAmount?: number;
   netProfit?: number;
   language?: string;
-  isCloudActive?: boolean;
 }
 
 export const getDailyReportESCPOSData = ({
@@ -185,10 +179,9 @@ export const getDailyReportESCPOSData = ({
   expensesAmount = 0,
   netProfit = 0,
   language,
-  isCloudActive,
 }: DailyReportPrintData): string => {
   const lines: string[] = [];
-  const rp = (n: number) => `Rp ${n.toLocaleString('id-ID')}`;
+  const rp = (n: number) => `${n.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ')} FCFA`;
 
   const formatRow = (label: string, value: string) => {
     const spaceCount = 32 - label.length - value.length;
@@ -196,46 +189,46 @@ export const getDailyReportESCPOSData = ({
   };
 
   lines.push('\x1B\x61\x01'); // Center align
-  lines.push(`${storeSettings?.storeName || 'Toko'}\n`);
+  lines.push(`${storeSettings?.storeName || 'Boutique'}\n`);
   if (storeSettings?.address) lines.push(`${storeSettings.address}\n`);
   if (storeSettings?.phone) lines.push(`${storeSettings.phone}\n`);
   lines.push('================================\n');
-  lines.push('       DAILY SALES REPORT       \n');
+  lines.push('   RAPPORT DES VENTES DU JOUR   \n');
   lines.push(`           ${dateStr}           \n`);
   lines.push('================================\n\n');
 
   lines.push('\x1B\x61\x00'); // Left align
-  lines.push(`Periode:\n`);
+  lines.push(`Periode :\n`);
   lines.push(`${periodStr}\n\n`);
 
-  lines.push(`Jumlah Transaksi : ${txCount}\n`);
-  lines.push(`Jumlah Item      : ${itemCount}\n\n`);
+  lines.push(`Nombre de ventes : ${txCount}\n`);
+  lines.push(`Articles vendus  : ${itemCount}\n\n`);
 
   lines.push('--------------------------------\n');
-  lines.push('PENJUALAN\n');
+  lines.push('VENTES\n');
   lines.push('--------------------------------\n');
-  lines.push(formatRow('Gross Sales', rp(grossSales)));
+  lines.push(formatRow('Ventes brutes', rp(grossSales)));
   if (discount > 0) {
-    lines.push(formatRow('Discount', `-${rp(discount)}`));
+    lines.push(formatRow('Remises', `-${rp(discount)}`));
   }
-  lines.push(formatRow('Net Sales', rp(netSales)));
+  lines.push(formatRow('Ventes nettes', rp(netSales)));
   lines.push('\n');
 
   if (includeExpenses && expensesAmount > 0) {
     lines.push('--------------------------------\n');
-    lines.push('PENGELUARAN & LABA NETTO\n');
+    lines.push('DEPENSES ET BENEFICE NET\n');
     lines.push('--------------------------------\n');
-    lines.push(formatRow('Net Sales', rp(netSales)));
-    lines.push(formatRow('Expenses', `-${rp(expensesAmount)}`));
-    lines.push(formatRow('Net Profit', rp(netProfit)));
+    lines.push(formatRow('Ventes nettes', rp(netSales)));
+    lines.push(formatRow('Depenses', `-${rp(expensesAmount)}`));
+    lines.push(formatRow('Benefice net', rp(netProfit)));
     lines.push('\n');
   }
 
   lines.push('--------------------------------\n');
-  lines.push('PEMBAYARAN\n');
+  lines.push('PAIEMENTS\n');
   lines.push('--------------------------------\n');
   if (paymentBreakdown.length === 0) {
-    lines.push('Belum ada pembayaran\n');
+    lines.push('Aucun paiement\n');
   } else {
     paymentBreakdown.forEach(method => {
       lines.push(formatRow(method.name, rp(method.amount)));
@@ -244,10 +237,10 @@ export const getDailyReportESCPOSData = ({
   lines.push('\n');
 
   lines.push('--------------------------------\n');
-  lines.push('PRODUK TERLARIS\n');
+  lines.push('PRODUITS LES PLUS VENDUS\n');
   lines.push('--------------------------------\n');
   if (topProducts.length === 0) {
-    lines.push('Belum ada penjualan produk\n');
+    lines.push('Aucune vente\n');
   } else {
     topProducts.forEach((p, idx) => {
       const num = `${idx + 1}. `;
@@ -262,28 +255,13 @@ export const getDailyReportESCPOSData = ({
 
   lines.push('================================\n');
   lines.push('\x1B\x61\x01'); // Center
-  lines.push('         END OF REPORT          \n');
-  if (cashierName) lines.push(`Dicetak oleh: ${cashierName}\n`);
+  lines.push('        FIN DU RAPPORT          \n');
+  if (cashierName) lines.push(`Imprime par: ${cashierName}\n`);
   
-  const cloudActive = isCloudActive !== undefined ? isCloudActive : !!storeSettings?.cloudStoreId;
-  const hideWatermark = !!storeSettings?.hideWatermark && cloudActive;
-  if (!hideWatermark) {
-    const lang = language || 'id';
-    let line1 = 'Dicetak Dari Aplikasi';
-    let line2 = 'FreeKasir.com';
-    if (lang === 'en') {
-      line1 = 'Printed From';
-      line2 = 'FreeKasir.com App';
-    } else if (lang === 'ms') {
-      line1 = 'Dicetak Daripada Aplikasi';
-      line2 = 'FreeKasir.com';
-    }
-    lines.push(`\n${line1}\n${line2}\n`);
-  }
   
   lines.push('================================\n\n\n\n');
 
-  return lines.join('');
+  return toPrinterText(lines.join(''));
 };
 
 export const convertBase64ToEscPosImage = (
@@ -496,12 +474,12 @@ export const getKitchenTicketESCPOSData = ({
   lines.push('KITCHEN TICKET\n');
   lines.push('\x1B\x21\x00'); // Reset text size
   lines.push('--------------------------------\n');
-  lines.push(`No: ${transaction.receiptNumber}\n`);
+  lines.push(`Ticket: ${transaction.receiptNumber}\n`);
   lines.push(`Waktu: ${format(new Date(transaction.date), 'dd/MM/yyyy HH:mm')}\n`);
-  if (cashierName) lines.push(`Kasir: ${cashierName}\n`);
-  if (transaction.customerName) lines.push(`Pelanggan: ${transaction.customerName}\n`);
-  if (transaction.tableNumber) lines.push(`Meja: ${transaction.tableNumber}\n`);
-  if (transaction.remarks) lines.push(`Catatan: ${transaction.remarks}\n`);
+  if (cashierName) lines.push(`Caissier: ${cashierName}\n`);
+  if (transaction.customerName) lines.push(`Client: ${transaction.customerName}\n`);
+  if (transaction.tableNumber) lines.push(`Table: ${transaction.tableNumber}\n`);
+  if (transaction.remarks) lines.push(`Notes: ${transaction.remarks}\n`);
   lines.push('--------------------------------\n');
   
   lines.push('\x1B\x61\x00'); // Left align

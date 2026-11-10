@@ -10,7 +10,6 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
-import { useCloudAuth } from '@/hooks/use-cloud-auth';
 import LockedPage from '@/components/LockedPage';
 import { toast } from 'sonner';
 
@@ -18,19 +17,15 @@ export default function ReceiptSettings() {
   const { t } = useTranslation('settings');
   const { can } = useAuth();
   const storeSettings = useLiveQuery(() => db.storeSettings.toCollection().first());
-  const { isLoggedIn: cloudLoggedIn, isSyncSubscribed: cloudSubscribed } = useCloudAuth();
   const [footerText, setFooterText] = useState('');
   const [printLogo, setPrintLogo] = useState(false);
-  const [hideWatermark, setHideWatermark] = useState(false);
 
-  const isCloudActive = cloudLoggedIn && cloudSubscribed && !!storeSettings?.cloudStoreId;
 
   // Sync state with db loaded value
   useEffect(() => {
     if (storeSettings) {
       setFooterText(storeSettings.receiptFooter ?? '');
       setPrintLogo(storeSettings.printLogo ?? false);
-      setHideWatermark(storeSettings.hideWatermark ?? false);
     }
   }, [storeSettings]);
 
@@ -44,7 +39,6 @@ export default function ReceiptSettings() {
       await db.storeSettings.update(storeSettings.id, {
         receiptFooter: footerText.trim(),
         printLogo,
-        hideWatermark: hideWatermark && isCloudActive,
       });
       toast.success(t('receiptSettings.saveSuccess'));
     } catch {
@@ -87,28 +81,6 @@ export default function ReceiptSettings() {
             />
           </div>
 
-          {/* Watermark Toggle */}
-          <div className="flex items-start justify-between gap-4 pb-4 border-b border-border/50">
-            <div className="space-y-0.5">
-              <Label 
-                htmlFor="hide-watermark-switch" 
-                className={`text-sm font-semibold cursor-pointer ${!isCloudActive ? 'opacity-70' : ''}`}
-              >
-                {t('receiptSettings.hideWatermarkLabel')}
-              </Label>
-              <p className="text-[10px] text-muted-foreground leading-normal">
-                {isCloudActive 
-                  ? t('receiptSettings.hideWatermarkDescActive') 
-                  : t('receiptSettings.hideWatermarkDescRequired')}
-              </p>
-            </div>
-            <Switch
-              id="hide-watermark-switch"
-              checked={hideWatermark && isCloudActive}
-              disabled={!isCloudActive}
-              onCheckedChange={setHideWatermark}
-            />
-          </div>
 
           {/* Footer Input */}
           <div className="space-y-1.5">
@@ -130,7 +102,7 @@ export default function ReceiptSettings() {
 
           <Button className="w-full h-11 gap-2" onClick={handleSave}>
             <Save className="w-4 h-4" />
-            {t('common:save')}
+            {t('common:common.save')}
           </Button>
         </CardContent>
       </Card>
@@ -180,13 +152,6 @@ export default function ReceiptSettings() {
               {footerText.trim() || t('receipt.footerFallback')}
             </div>
 
-            {/* Watermark preview */}
-            {!(hideWatermark && isCloudActive) && (
-              <div className="text-center text-[10px] text-zinc-500 pt-2 border-t border-dotted border-zinc-200 dark:border-zinc-800 space-y-0.5">
-                <p>Dicetak Dari Aplikasi</p>
-                <p className="font-semibold">FreeKasir.com</p>
-              </div>
-            )}
           </CardContent>
         </Card>
       </div>

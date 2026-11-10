@@ -20,7 +20,7 @@ export default function PaymentMethodsSettings() {
 
   const [pmDialog, setPmDialog] = useState(false);
   const [pmName, setPmName] = useState('');
-  const [pmCategory, setPmCategory] = useState('tunai');
+  const [pmCategory, setPmCategory] = useState('especes');
   const [pmEditId, setPmEditId] = useState<number | null>(null);
 
   if (!can('manage_categories_payments')) {
@@ -32,7 +32,7 @@ export default function PaymentMethodsSettings() {
     );
   }
 
-  const openPmAdd = () => { setPmEditId(null); setPmName(''); setPmCategory('tunai'); setPmDialog(true); };
+  const openPmAdd = () => { setPmEditId(null); setPmName(''); setPmCategory('especes'); setPmDialog(true); };
   const openPmEdit = (pm: PaymentMethod) => { setPmEditId(pm.id!); setPmName(pm.name); setPmCategory(pm.category); setPmDialog(true); };
   const savePm = async () => {
     if (!pmName.trim()) return;
@@ -85,8 +85,8 @@ export default function PaymentMethodsSettings() {
             <div className="space-y-1.5"><Label>{t('paymentMethod.dialog.nameLabel')}</Label><Input value={pmName} onChange={e => setPmName(e.target.value)} placeholder={t('paymentMethod.dialog.namePlaceholder')} className="h-11" /></div>
             <div className="space-y-1.5">
               <Label>{t('paymentMethod.dialog.categoryLabel')}</Label>
-              <div className="grid grid-cols-4 gap-2">
-                {['tunai', 'transfer', 'e-wallet', 'qris'].map(c => (
+              <div className="grid grid-cols-2 gap-2">
+                {['especes', 'mobile-money', 'virement', 'carte'].map(c => (
                   <button key={c} onClick={() => setPmCategory(c)} className={`p-2 rounded-lg text-xs font-semibold border-2 capitalize transition-colors ${pmCategory === c ? 'border-primary bg-primary/5 text-primary' : 'border-muted text-muted-foreground'}`}>{c}</button>
                 ))}
               </div>

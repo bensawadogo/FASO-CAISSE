@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.freekasir.app',
-  appName: 'FreeKasir',
+  appId: 'bf.caissefaso.app',
+  appName: 'Caisse Faso',
   webDir: 'dist',
   android: {
     allowMixedContent: true,

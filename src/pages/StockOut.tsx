@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { id as idLocale, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/use-auth';
@@ -19,8 +19,8 @@ import ProductPicker from '@/components/ProductPicker';
 import NumberInput from '@/components/NumberInput';
 import { useTranslation } from 'react-i18next';
 
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
-const LOCALES: Record<string, Locale> = { id: idLocale, en: enUS, ms };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
 
 const REASON_VALUES = ['Rusak', 'Hilang', 'Kadaluarsa', 'Retur ke Supplier', 'Pemakaian Sendiri', 'Lainnya'];
 const REASON_KEYS = ['damaged', 'lost', 'expired', 'returnSupplier', 'ownUse', 'other'];
@@ -28,8 +28,8 @@ const REASON_KEYS = ['damaged', 'lost', 'expired', 'returnSupplier', 'ownUse', '
 export default function StockOutPage() {
   const { currentUser, can } = useAuth();
   const { t, i18n } = useTranslation('settings');
-  const dateLocale = LOCALES[i18n.language] ?? idLocale;
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
+  const dateLocale = LOCALES[i18n.language] ?? fr;
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [productId, setProductId] = useState('');

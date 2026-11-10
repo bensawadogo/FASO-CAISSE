@@ -1,0 +1,31 @@
+{
+  "title": {
+    "storeNameFallback": "Caisse Faso"
+  },
+  "stats": {
+    "salesToday": "Ventes du jour",
+    "transactions": "{{count}} ventes",
+    "profitToday": "Bénéfice du jour",
+    "expensesToday": "Dépenses du jour",
+    "expenseNotes": "{{count}} écritures"
+  },
+  "openBills": {
+    "title": "Notes en attente",
+    "description": "{{count}} note(s) en attente de paiement"
+  },
+  "quickActions": {
+    "title": "Accès rapide",
+    "cashier": "Caisse",
+    "products": "Produits",
+    "reports": "Rapports"
+  },
+  "recentTransactions": {
+    "title": "Dernières ventes",
+    "viewAll": "Tout voir",
+    "cashFallback": "Espèces"
+  },
+  "lowStock": {
+    "title": "Stock bas",
+    "remaining": "Il reste {{stock}} {{unit}}"
+  }
+}

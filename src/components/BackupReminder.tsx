@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { db } from '@/lib/db';
 import { buildBackupJsonString, backupFileName } from '@/lib/backup';
 import { formatDistanceToNow } from 'date-fns';
-import { id, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { Capacitor } from '@capacitor/core';
@@ -12,11 +12,7 @@ import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { toast } from 'sonner';
 
-const LOCALES: Record<string, Locale> = {
-  id,
-  en: enUS,
-  ms,
-};
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
 
 interface BackupReminderProps {
   lastBackupAt: Date | string | null;
@@ -26,7 +22,7 @@ interface BackupReminderProps {
 
 export default function BackupReminder({ lastBackupAt, onDismiss, onBackup }: BackupReminderProps) {
   const { t, i18n } = useTranslation('settings');
-  const dateLocale = LOCALES[i18n.language] ?? id;
+  const dateLocale = LOCALES[i18n.language] ?? fr;
 
   const timeAgo = lastBackupAt
     ? formatDistanceToNow(lastBackupAt instanceof Date ? lastBackupAt : new Date(lastBackupAt), { addSuffix: true, locale: dateLocale })

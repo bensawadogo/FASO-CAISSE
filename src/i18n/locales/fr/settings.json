@@ -1,0 +1,1075 @@
+{
+  "title": "Paramètres",
+  "storeFallback": "Ma boutique",
+  "notSet": "Non renseigné",
+  "installApp": {
+    "title": "Installer l'application",
+    "hint": "Ouvrez-la directement depuis l'écran d'accueil, sans navigateur",
+    "installButton": "Installer",
+    "installSuccess": "Caisse Faso a été installée !",
+    "helpButton": "Comment installer"
+  },
+  "installHelp": {
+    "title": "Comment installer l'application",
+    "description": "Votre navigateur n'affiche pas le bouton d'installation automatique. Suivez les étapes ci-dessous selon votre appareil.",
+    "iosStep1": "Ouvrez cette application dans le navigateur <strong>Safari</strong> (pas Chrome).",
+    "iosStep2": "Touchez le bouton <0 /> <strong>Partager</strong> en bas de l'écran.",
+    "iosStep3": "Choisissez <strong>« Sur l'écran d'accueil »</strong>, puis touchez <strong>Ajouter</strong>.",
+    "androidStep1": "Ouvrez cette application dans le navigateur <strong>Chrome</strong> ou <strong>Edge</strong>.",
+    "androidStep2": "Touchez le menu <strong>(⋮)</strong> en haut à droite du navigateur.",
+    "androidStep3": "Choisissez <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.",
+    "troubleshoot": "Si l'option n'apparaît pas, actualisez d'abord la page et réessayez. Certains navigateurs attendent une deuxième visite avant de proposer l'installation."
+  },
+  "employees": {
+    "sectionTitle": "Employés et accès",
+    "owner": "Propriétaire",
+    "staff": "Employé",
+    "logout": "Se déconnecter",
+    "activate": {
+      "title": "Activer le mode multi-utilisateurs",
+      "description": "Créez des comptes employés à accès limité. Vos données restent protégées.",
+      "button": "Activer"
+    },
+    "manage": {
+      "title": "Gérer les employés",
+      "description": "{{count}} comptes enregistrés · gérez l'accès de chaque employé"
+    },
+    "active": {
+      "title": "Multi-utilisateurs activé",
+      "description": "Les employés doivent se connecter pour accéder à la caisse",
+      "disable": "Désactiver"
+    },
+    "activateDialog": {
+      "title": "Activer le mode multi-utilisateurs",
+      "description": "Créez un compte propriétaire. Après l'activation, vous devrez saisir cet identifiant et ce code PIN à chaque ouverture de l'application. Les données de la boutique sont conservées.",
+      "nameLabel": "Votre nom",
+      "namePlaceholder": "ex. Awa Ouédraogo",
+      "usernameLabel": "Identifiant",
+      "usernamePlaceholder": "ex. proprietaire",
+      "usernameHint": "3 à 20 caractères : lettres, chiffres ou tiret bas. Ne peut pas être modifié.",
+      "pinLabel": "Code PIN",
+      "pinPlaceholder": "4 à 6 chiffres",
+      "pinConfirmLabel": "Confirmer le code PIN",
+      "pinConfirmPlaceholder": "Saisissez à nouveau le code PIN",
+      "warningTitle": "Important :",
+      "warningText": "Conservez bien votre identifiant et votre code PIN. En cas d'oubli, la seule solution est d'effacer les données de l'application (les données de la boutique seront aussi supprimées). Assurez-vous d'avoir une sauvegarde.",
+      "submitting": "Activation…",
+      "submit": "Activer le mode multi-utilisateurs"
+    },
+    "disableDialog": {
+      "title": "Désactiver le mode multi-utilisateurs ?",
+      "description": "L'application reviendra au mode sans connexion. Les comptes employés sont conservés et seront de nouveau actifs si vous réactivez le mode. Les ventes ne sont pas touchées.",
+      "confirm": "Désactiver"
+    },
+    "logoutDialog": {
+      "title": "Se déconnecter ?",
+      "description": "Vous serez redirigé vers la page de connexion. Vérifiez qu'aucune note en attente n'est perdue.",
+      "confirm": "Se déconnecter"
+    }
+  },
+  "transactionsAndStock": {
+    "sectionTitle": "Ventes et stock",
+    "transactionHistory": {
+      "title": "Historique des ventes",
+      "description": "Voir toutes les ventes et réimprimer les tickets"
+    },
+    "supplier": {
+      "title": "Fournisseurs",
+      "description": "Gérer les fournisseurs"
+    },
+    "customers": {
+      "title": "Clients",
+      "description": "Gérer les clients"
+    },
+    "debts": {
+      "title": "Liste des dettes",
+      "description": "{{count}} dettes impayées"
+    },
+    "stockIn": {
+      "title": "Entrées de stock",
+      "description": "Enregistrer les arrivages et calculer le coût d'achat"
+    },
+    "stockOut": {
+      "title": "Sorties de stock",
+      "description": "Enregistrer les sorties hors vente (casse, perte…)"
+    },
+    "expenses": {
+      "title": "Dépenses",
+      "description": "Enregistrer les charges hors stock (électricité, salaires, loyer…)"
+    },
+    "stockReport": {
+      "title": "Rapport de stock",
+      "description": "Voir les mouvements de stock par période"
+    }
+  },
+  "masterData": {
+    "sectionTitle": "Données de base et préférences",
+    "allowDebt": {
+      "title": "Autoriser les dettes",
+      "description": "La caisse peut accepter un paiement partiel ou total à crédit"
+    },
+    "paymentMethods": {
+      "title": "Modes de paiement",
+      "description": "{{count}} modes · espèces, Orange Money, Moov Money, virement"
+    },
+    "productCategory": {
+      "title": "Catégories de produits",
+      "description": "{{count}} catégories"
+    },
+    "expenseCategory": {
+      "title": "Catégories de dépenses",
+      "description": "{{count}} catégories"
+    },
+    "units": {
+      "title": "Unités",
+      "description": "{{count}} unités · pièce, kg, sachet, etc."
+    },
+    "receiptFooter": {
+      "title": "Paramètres du ticket",
+      "description": "Régler le message de bas de ticket et l'impression du logo",
+      "placeholder": "Exemple : Merci de votre visite !",
+      "saveSuccess": "Paramètres du ticket enregistrés"
+    },
+    "stockOpname": {
+      "title": "Inventaire",
+      "description": "Ajuster les stocks physiques et enregistrer les écarts"
+    },
+    "theme": {
+      "title": "Couleur du thème",
+      "description": "Personnaliser la couleur principale de l'application",
+      "permissionLabel": "Gérer les paramètres de la boutique"
+    },
+    "backup": {
+      "title": "Sauvegarde et restauration",
+      "description": "Exporter / importer les données de la boutique (JSON)"
+    },
+    "cashierLayout": {
+      "title": "Affichage de la caisse",
+      "description": "Choisir l'affichage des produits en grille (cartes) ou en lignes (liste)",
+      "grid": "Grille (grandes cartes)",
+      "rows": "Lignes (liste simple)"
+    }
+  },
+  "bluetoothPrinter": {
+    "title": "Imprimante Bluetooth",
+    "default": "Imprimante par défaut",
+    "notSelected": "Aucune sélection — les tickets seront imprimés sur la première imprimante jumelée trouvée.",
+    "search": "Rechercher les imprimantes jumelées",
+    "searching": "Recherche...",
+    "selectPrinter": "Choisissez l'imprimante :",
+    "unnamed": "Sans nom",
+    "hint": "Vérifiez d'abord que l'imprimante est jumelée dans les paramètres Bluetooth d'Android."
+  },
+  "language": {
+    "title": "Langue"
+  },
+  "about": {
+    "appName": "Caisse Faso",
+    "tagline": "Caisse et stock qui marchent sans Internet 🇧🇫",
+    "version": "v{{version}} • Données enregistrées sur l'appareil",
+    "storageUsed": "Espace utilisé"
+  },
+  "storeDialog": {
+    "title": "Informations de la boutique",
+    "logoLabel": "Logo de la boutique",
+    "logoPreviewAlt": "Logo",
+    "logoChange": "Changer le logo",
+    "logoSelect": "Choisir un logo",
+    "logoRemove": "Supprimer le logo",
+    "storeName": "Nom de la boutique",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "receiptFooter": "Bas de ticket",
+    "saveSuccess": "Informations de la boutique enregistrées"
+  },
+  "toast": {
+    "saveSuccess": "Paramètres enregistrés",
+    "noPairedDevices": "Aucun appareil Bluetooth jumelé",
+    "loadPrintersFailed": "Impossible de charger la liste des imprimantes",
+    "printerDefaultSet": "Imprimante par défaut : {{name}}",
+    "printerDefaultCleared": "Imprimante par défaut retirée",
+    "debtEnabled": "Les paiements à crédit sont autorisés",
+    "debtDisabled": "Les paiements à crédit sont désactivés",
+    "invalidImage": "Le fichier doit être une image",
+    "processImageFailed": "Impossible de traiter l'image",
+    "nameRequired": "Le nom du propriétaire est obligatoire",
+    "usernameInvalid": "Identifiant de 3 à 20 caractères : lettres, chiffres ou tiret bas uniquement",
+    "pinInvalid": "Le code PIN doit comporter 4 à 6 chiffres",
+    "pinMismatch": "La confirmation du code PIN ne correspond pas",
+    "createOwnerFailed": "Impossible de créer le compte propriétaire",
+    "multiUserEnabled": "Mode multi-utilisateurs activé. Vous êtes connecté en tant que propriétaire.",
+    "multiUserDisabled": "Mode multi-utilisateurs désactivé"
+  },
+  "transactionHistory": {
+    "title": "Historique des ventes",
+    "searchPlaceholder": "Rechercher un n° de ticket ou un produit...",
+    "dateFrom": "Du",
+    "dateTo": "Au",
+    "status": {
+      "all": "Tous",
+      "open": "Note en attente",
+      "completed": "Payé"
+    },
+    "cashierFilter": {
+      "placeholder": "Filtrer par caissier",
+      "all": "Tous les caissiers",
+      "unknown": "Sans caissier (anciennes données)",
+      "cashierLabel": "{{name}} (@{{username}})"
+    },
+    "summary": {
+      "totalTransactions": "Nombre de ventes",
+      "totalSales": "Total des ventes"
+    },
+    "empty": {
+      "noDateFilter": "Aucune vente pour le moment",
+      "withDateFilter": "Aucune vente sur cette période"
+    },
+    "groupHeader_zero": "{{date}} · {{count}} ventes",
+    "groupHeader_one": "{{date}} · {{count}} vente",
+    "groupHeader_other": "{{date}} · {{count}} ventes",
+    "badges": {
+      "open": "En attente",
+      "debt": "Dette",
+      "paid": "Payé"
+    },
+    "cashFallback": "Espèces",
+    "detail": {
+      "title": "Détail de la vente",
+      "status": {
+        "label": "Statut",
+        "open": "Note en attente",
+        "paid": "Payé"
+      },
+      "receiptNumber": "N° de ticket",
+      "date": "Date",
+      "payment": "Paiement",
+      "cashier": "Caissier",
+      "customer": "Client",
+      "table": "Table {{number}}",
+      "notes": "Notes",
+      "items": "Articles",
+      "quantityFormat": "{{qty}} × {{price}}",
+      "discount": "remise {{amount}}",
+      "subtotal": "Sous-total",
+      "discountAmount": "Remise",
+      "total": "Total",
+      "remainingDebt": "Dette restante",
+      "paid": "Payé",
+      "change": "Monnaie rendue",
+      "profit": "Bénéfice",
+      "unpaidBill": "Note pas encore payée",
+      "continueInCashier": "Continuer à la caisse",
+      "viewReceipt": "Voir et imprimer le ticket",
+      "delete": "Supprimer la vente",
+      "noDeletePermission": "Vous n'avez pas la permission de supprimer des ventes"
+    },
+    "deleteDialog": {
+      "title": "Supprimer la vente ?",
+      "description": "La vente {{receiptNumber}} d'un montant de {{amount}} sera supprimée définitivement.",
+      "restoreStock": "Remettre les produits en stock",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "toast": {
+      "hasDebtPayments": "Cette vente ne peut pas être supprimée car des remboursements de dette ont déjà été enregistrés",
+      "deleteSuccess": "Vente supprimée",
+      "deleteFailed": "Impossible de supprimer la vente"
+    }
+  },
+  "supplier": {
+    "locked": {
+      "title": "Fournisseurs",
+      "permissionLabel": "Gérer les fournisseurs"
+    },
+    "title": "Fournisseurs",
+    "add": "Ajouter",
+    "searchPlaceholder": "Rechercher un fournisseur...",
+    "count_zero": "{{count}} fournisseurs",
+    "count_one": "{{count}} fournisseur",
+    "count_other": "{{count}} fournisseurs",
+    "empty": {
+      "title": "Aucun fournisseur pour le moment",
+      "add": "Ajouter un fournisseur"
+    },
+    "dialog": {
+      "addTitle": "Ajouter un fournisseur",
+      "editTitle": "Modifier le fournisseur",
+      "nameLabel": "Nom du fournisseur *",
+      "namePlaceholder": "ex. Établissements Sawadogo",
+      "phoneLabel": "Téléphone",
+      "phonePlaceholder": "70 12 34 56",
+      "addressLabel": "Adresse",
+      "addressPlaceholder": "Adresse du fournisseur",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Notes supplémentaires",
+      "save": "Enregistrer"
+    },
+    "deleteDialog": {
+      "title": "Supprimer le fournisseur ?",
+      "description": "Les données d'un fournisseur supprimé ne peuvent pas être récupérées.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "toast": {
+      "updated": "Fournisseur mis à jour",
+      "added": "Fournisseur ajouté",
+      "deleted": "Fournisseur supprimé"
+    }
+  },
+  "customers": {
+    "locked": {
+      "title": "Clients",
+      "permissionLabel": "Gérer les clients"
+    },
+    "title": "Clients",
+    "add": "Ajouter",
+    "searchPlaceholder": "Rechercher un client...",
+    "count_zero": "{{count}} clients",
+    "count_one": "{{count}} client",
+    "count_other": "{{count}} clients",
+    "empty": {
+      "title": "Aucun client pour le moment",
+      "add": "Ajouter un client"
+    },
+    "dialog": {
+      "addTitle": "Ajouter un client",
+      "editTitle": "Modifier le client",
+      "nameLabel": "Nom du client *",
+      "namePlaceholder": "ex. Issa Traoré",
+      "phoneLabel": "Numéro de téléphone",
+      "phonePlaceholder": "70 12 34 56",
+      "emailLabel": "E-mail",
+      "emailPlaceholder": "nom@email.com",
+      "addressLabel": "Adresse",
+      "addressPlaceholder": "Adresse du client",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Notes supplémentaires",
+      "save": "Enregistrer"
+    },
+    "deleteDialog": {
+      "title": "Supprimer le client ?",
+      "description": "Les données d'un client supprimé ne peuvent pas être récupérées. Les anciennes ventes gardent le nom du client.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "viewDialog": {
+      "summary": {
+        "totalTransactions": "Nombre de ventes",
+        "totalSpent": "Total dépensé",
+        "remainingDebt": "Dette restante"
+      },
+      "openDebts": "Ouvrir la liste des dettes",
+      "historyTitle": "Historique des ventes",
+      "loading": "Chargement...",
+      "empty": "Aucune vente pour le moment"
+    },
+    "toast": {
+      "updated": "Client mis à jour",
+      "added": "Client ajouté",
+      "deleted": "Client supprimé"
+    }
+  },
+  "debts": {
+    "locked": {
+      "title": "Liste des dettes",
+      "permissionLabel": "Gérer les clients"
+    },
+    "title": "Liste des dettes",
+    "summary": {
+      "totalReceivable": "Total à recevoir",
+      "activeDebts": "Dettes en cours"
+    },
+    "searchPlaceholder": "Rechercher un client ou un n° de ticket...",
+    "filters": {
+      "active": "Impayées",
+      "paid": "Payées",
+      "all": "Toutes"
+    },
+    "empty": "Aucune dette",
+    "labels": {
+      "originalAmount": "Dette initiale",
+      "paid": "Payé",
+      "remaining": "Reste à payer"
+    },
+    "recordPayment": "Enregistrer un paiement",
+    "deletedMethodFallback": "Mode supprimé",
+    "detail": {
+      "title": "Détail de la dette",
+      "status": {
+        "paid": "Payée",
+        "partial": "Partielle",
+        "unpaid": "Impayée"
+      },
+      "viewTransaction": "Voir la vente",
+      "paymentHistory": "Historique des paiements",
+      "noInstallments": "Aucun versement pour le moment"
+    },
+    "paymentDialog": {
+      "title": "Enregistrer un remboursement",
+      "remainingDebt": "Dette restante",
+      "amountLabel": "Montant payé",
+      "methodLabel": "Mode de paiement",
+      "methodPlaceholder": "Choisir un mode",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "ex. premier versement",
+      "saving": "Enregistrement...",
+      "save": "Enregistrer le paiement"
+    },
+    "toast": {
+      "invalidAmount": "Le montant payé doit être supérieur à 0 FCFA et ne pas dépasser la dette restante",
+      "selectMethod": "Choisissez un mode de paiement",
+      "paidOff": "Dette entièrement payée",
+      "recorded": "Remboursement enregistré",
+      "failed": "Impossible d'enregistrer le remboursement"
+    }
+  },
+  "stockIn": {
+    "locked": {
+      "title": "Entrées de stock",
+      "permissionLabel": "Entrées / sorties de stock"
+    },
+    "title": "Entrées de stock",
+    "add": "Ajouter",
+    "supplierFilter": {
+      "placeholder": "Filtrer par fournisseur",
+      "searchPlaceholder": "Rechercher un fournisseur...",
+      "all": "Tous les fournisseurs"
+    },
+    "count_zero": "{{count}} enregistrements",
+    "count_one": "{{count}} enregistrement",
+    "count_other": "{{count}} enregistrements",
+    "empty": "Aucune entrée de stock pour le moment",
+    "item": {
+      "fromSupplier": "de {{supplier}}",
+      "quantity": "+{{qty}}",
+      "unitPrice": "@ {{price}} FCFA"
+    },
+    "dialog": {
+      "title": "Ajouter une entrée de stock",
+      "productLabel": "Produit *",
+      "supplierLabel": "Fournisseur *",
+      "quantityLabel": "Quantité *",
+      "quantityPlaceholder": "10",
+      "buyPriceLabel": "Prix d'achat unitaire *",
+      "buyPricePlaceholder": "500",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Facultatif",
+      "total": "Total : {{amount}} FCFA",
+      "save": "Enregistrer l'entrée"
+    },
+    "toast": {
+      "fillAll": "Veuillez remplir tous les champs",
+      "success": "Stock de {{product}} augmenté de {{qty}}. Coût d'achat : {{hpp}} FCFA"
+    }
+  },
+  "stockOut": {
+    "locked": {
+      "title": "Sorties de stock",
+      "permissionLabel": "Entrées / sorties de stock"
+    },
+    "title": "Sorties de stock",
+    "add": "Ajouter",
+    "count_zero": "{{count}} enregistrements",
+    "count_one": "{{count}} enregistrement",
+    "count_other": "{{count}} enregistrements",
+    "empty": "Aucune sortie de stock pour le moment",
+    "item": {
+      "quantity": "-{{qty}}"
+    },
+    "dialog": {
+      "title": "Ajouter une sortie de stock",
+      "productLabel": "Produit *",
+      "quantityLabel": "Quantité *",
+      "quantityPlaceholder": "1",
+      "reasonLabel": "Motif *",
+      "reasonPlaceholder": "Choisir",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Facultatif",
+      "stockAfter": "Stock après : {{stock}} {{unit}}",
+      "save": "Enregistrer la sortie"
+    },
+    "reasons": {
+      "damaged": "Abîmé",
+      "lost": "Perdu",
+      "expired": "Périmé",
+      "returnSupplier": "Retour au fournisseur",
+      "ownUse": "Usage personnel",
+      "opname": "Inventaire",
+      "other": "Autre"
+    },
+    "toast": {
+      "fillAll": "Veuillez remplir tous les champs",
+      "exceedsStock": "La quantité dépasse le stock disponible",
+      "success": "Stock de {{product}} diminué de {{qty}}"
+    }
+  },
+  "expenses": {
+    "locked": {
+      "title": "Dépenses",
+      "permissionLabel": "Voir les dépenses"
+    },
+    "title": "Dépenses",
+    "add": "Ajouter",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "range": {
+      "today": "Aujourd'hui",
+      "last7": "7 jours",
+      "last30": "30 jours",
+      "thisMonth": "Ce mois-ci",
+      "all": "Tout"
+    },
+    "summary": {
+      "totalExpenses": "Total des dépenses ({{range}})",
+      "count_zero": "{{count}} enregistrements",
+      "count_one": "{{count}} enregistrement",
+      "count_other": "{{count}} enregistrements"
+    },
+    "categoryFilter": {
+      "placeholder": "Filtrer par catégorie",
+      "all": "Toutes les catégories"
+    },
+    "clearFilter": "Effacer le filtre",
+    "empty": {
+      "none": "Aucune dépense enregistrée pour le moment",
+      "filtered": "Aucune dépense ne correspond au filtre"
+    },
+    "dialog": {
+      "addTitle": "Ajouter une dépense",
+      "editTitle": "Modifier la dépense",
+      "missingCategories": "Aucune catégorie de dépense. Ajoutez-en d'abord dans les Paramètres.",
+      "missingPaymentMethods": "Aucun mode de paiement. Ajoutez-en d'abord dans les Paramètres.",
+      "titleLabel": "Intitulé *",
+      "titlePlaceholder": "ex. Facture d'électricité du mois",
+      "categoryLabel": "Catégorie *",
+      "categoryPlaceholder": "Choisir une catégorie",
+      "amountLabel": "Montant *",
+      "amountPlaceholder": "5000",
+      "dateLabel": "Date *",
+      "methodLabel": "Mode de paiement *",
+      "methodPlaceholder": "Choisir un mode",
+      "notesLabel": "Notes",
+      "notesPlaceholder": "Facultatif",
+      "addButton": "Enregistrer la dépense",
+      "saveButton": "Enregistrer les modifications"
+    },
+    "deleteDialog": {
+      "title": "Supprimer la dépense ?",
+      "description": "« {{title}} » d'un montant de {{amount}} sera supprimée. Cette écriture ne sera plus comptée dans les rapports.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "toast": {
+      "titleRequired": "L'intitulé de la dépense est obligatoire",
+      "categoryRequired": "Choisissez une catégorie",
+      "amountInvalid": "Le montant doit être supérieur à 0",
+      "methodRequired": "Choisissez un mode de paiement",
+      "dateRequired": "Choisissez une date",
+      "updated": "Dépense mise à jour",
+      "added": "Dépense enregistrée",
+      "saveFailed": "Impossible d'enregistrer la dépense",
+      "deleted": "Dépense supprimée"
+    }
+  },
+  "stockReport": {
+    "locked": {
+      "title": "Rapport de stock",
+      "permissionLabel": "Voir les rapports et le bénéfice"
+    },
+    "title": "Rapport de stock",
+    "period": {
+      "7days": "7 jours",
+      "30days": "30 jours"
+    },
+    "summary": {
+      "in": "Entrées",
+      "out": "Sorties",
+      "available": "Disponible"
+    },
+    "stockInValue": {
+      "title": "Valeur des entrées de stock",
+      "totalPurchase": "Total des achats",
+      "average": "Moyenne : {{avg}} par unité"
+    },
+    "movementChart": {
+      "title": "Mouvements de stock",
+      "in": "Entrées",
+      "out": "Sorties"
+    },
+    "reasons": {
+      "title": "Motifs de sortie de stock",
+      "damaged": "Abîmé",
+      "lost": "Perdu",
+      "return": "Retour",
+      "expired": "Périmé",
+      "sample": "Échantillon",
+      "opname": "Inventaire",
+      "other": "Autre",
+      "unit": "unité"
+    },
+    "lowStock": {
+      "title": "Stock bas ({{count}})",
+      "more_zero": "+{{count}} autres produits",
+      "more_one": "+{{count}} autre produit",
+      "more_other": "+{{count}} autres produits"
+    },
+    "outOfStock": {
+      "title": "En rupture de stock ({{count}})"
+    }
+  },
+  "backupRestore": {
+    "locked": {
+      "title": "Sauvegarde et restauration",
+      "permissionLabel": "Gérer les sauvegardes"
+    },
+    "title": "Sauvegarde et restauration",
+    "exportButton": "Exporter la sauvegarde (JSON)",
+    "importButton": "Importer / restaurer les données",
+    "lastBackup": "Dernière sauvegarde : {{time}}",
+    "emptyFile": "Fichier vide",
+    "restoreSuccess": "Données restaurées avec succès !",
+    "readError": "Impossible de lire le fichier"
+  },
+  "expenseCategory": {
+    "locked": {
+      "title": "Catégories de dépenses",
+      "permissionLabel": "Gérer les catégories et les paiements"
+    },
+    "title": "Catégories de dépenses",
+    "addButton": "Ajouter",
+    "empty": "Aucune catégorie de dépense pour le moment",
+    "dialog": {
+      "addTitle": "Ajouter une catégorie de dépense",
+      "editTitle": "Modifier la catégorie de dépense",
+      "nameLabel": "Nom de la catégorie",
+      "namePlaceholder": "ex. Internet, Publicité",
+      "iconLabel": "Icône",
+      "colorLabel": "Couleur",
+      "save": "Enregistrer"
+    },
+    "toast": {
+      "saved": "Catégorie de dépense enregistrée",
+      "deleted": "Catégorie de dépense supprimée",
+      "inUse": "Suppression impossible : utilisée par {{count}} dépenses"
+    }
+  },
+  "paymentMethod": {
+    "locked": {
+      "title": "Modes de paiement",
+      "permissionLabel": "Gérer les catégories et les paiements"
+    },
+    "title": "Modes de paiement",
+    "addButton": "Ajouter",
+    "empty": "Aucun mode de paiement pour le moment",
+    "dialog": {
+      "addTitle": "Ajouter un mode de paiement",
+      "editTitle": "Modifier le mode de paiement",
+      "nameLabel": "Nom",
+      "namePlaceholder": "ex. Orange Money",
+      "categoryLabel": "Catégorie",
+      "save": "Enregistrer"
+    },
+    "toast": {
+      "saved": "Mode de paiement enregistré",
+      "deleted": "Supprimé"
+    }
+  },
+  "productCategory": {
+    "locked": {
+      "title": "Catégories de produits",
+      "permissionLabel": "Gérer les catégories et les paiements"
+    },
+    "title": "Catégories de produits",
+    "addButton": "Ajouter",
+    "empty": "Aucune catégorie de produit pour le moment",
+    "dialog": {
+      "addTitle": "Ajouter une catégorie",
+      "editTitle": "Modifier la catégorie",
+      "nameLabel": "Nom de la catégorie",
+      "namePlaceholder": "ex. Boissons",
+      "iconLabel": "Icône",
+      "colorLabel": "Couleur",
+      "save": "Enregistrer"
+    },
+    "toast": {
+      "saved": "Catégorie enregistrée",
+      "deleted": "Supprimée"
+    }
+  },
+  "units": {
+    "title": "Unités",
+    "addButton": "Ajouter",
+    "empty": "Aucune unité pour le moment",
+    "dialog": {
+      "addTitle": "Ajouter une unité",
+      "editTitle": "Modifier l'unité",
+      "nameLabel": "Nom de l'unité",
+      "namePlaceholder": "ex. sachet, carton, tas",
+      "save": "Enregistrer",
+      "renameHint": "Tous les produits utilisant « {{old}} » seront renommés automatiquement en « {{new}} »."
+    },
+    "deleteDialog": {
+      "title": "Supprimer l'unité « {{name}} » ?",
+      "inUse": "Actuellement utilisée par {{count}} produits. Les produits existants gardent l'unité « {{name}} », mais elle n'apparaîtra plus dans les choix lors de l'ajout ou de la modification d'un produit.",
+      "safe": "Cette unité n'est utilisée par aucun produit. Vous pouvez la supprimer sans risque.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "toast": {
+      "saved": "Unité enregistrée",
+      "saveFailed": "Impossible d'enregistrer l'unité",
+      "deleted": "Unité supprimée",
+      "duplicate": "L'unité « {{name}} » existe déjà",
+      "wasDeleted": "L'unité « {{name}} » a déjà été supprimée. Utilisez un autre nom ou restaurez-la depuis une sauvegarde."
+    }
+  },
+  "cashier": {
+    "locked": {
+      "title": "Caisse",
+      "permissionLabel": "Créer une vente"
+    },
+    "title": "Caisse",
+    "editingBill": "Modification de la note",
+    "openBill": "Note en attente",
+    "searchPlaceholder": "Rechercher un produit...",
+    "scanPlaceholder": "Scannez ou saisissez la référence / le code-barres puis appuyez sur Entrée...",
+    "categoryAll": "Tous",
+    "empty": {
+      "outOfStock": "Tous les produits sont en rupture de stock. Ajoutez d'abord du stock dans le menu Entrées de stock.",
+      "noProducts": "Aucun produit pour le moment. Ajoutez d'abord des produits dans le menu Produits."
+    },
+    "productCard": {
+      "stock": "Stock : {{stock}} {{unit}}",
+      "alwaysAvailable": "Toujours disponible"
+    },
+    "cart": {
+      "title": "Panier ({{count}} article)",
+      "title_other": "Panier ({{count}} articles)",
+      "empty": "Le panier est vide",
+      "editLabel": "— modification",
+      "editOpenBillLabel": "— modification de la note"
+    },
+    "itemNotes": {
+      "add": "Ajouter une note",
+      "placeholder": "ex. sans sucre..."
+    },
+    "itemDiscount": {
+      "add": "Ajouter une remise",
+      "change": "Modifier la remise"
+    },
+    "cartDiscount": {
+      "label": "Remise",
+      "add": "Ajouter une remise",
+      "change": "Modifier",
+      "subtotal": "Sous-total",
+      "discount": "Remise",
+      "total": "Total"
+    },
+    "buttons": {
+      "saveBill": "Enregistrer la note",
+      "saveAndPrintKitchen": "Enregistrer et imprimer le bon de préparation",
+      "saveOnly": "Enregistrer seulement",
+      "printKitchen": "Imprimer le bon de préparation",
+      "pay": "Payer",
+      "cancelBill": "Annuler cette note",
+      "ok": "OK",
+      "cancel": "Annuler"
+    },
+    "checkout": {
+      "title": "Paiement",
+      "totalLabel": "Total à payer",
+      "debtLabel": "Payer à crédit",
+      "debtDesc": "Le paiement peut être partiellement ou totalement à crédit",
+      "paymentMethod": "Mode de paiement",
+      "amountLabel": {
+        "debt": "Acompte",
+        "full": "Montant payé"
+      },
+      "amountPlaceholder": "Saisissez le montant payé...",
+      "exactMoney": "Compte exact",
+      "reset": "Effacer",
+      "table": "Table",
+      "notes": "Notes supplémentaires (facultatif)",
+      "remainingDebt": "Dette restante",
+      "remainingDebtHint": "Le client doit être choisi dans la liste",
+      "changeLabel": "Monnaie à rendre",
+      "confirmButton": "Valider la vente"
+    },
+    "discountDialog": {
+      "title": "Remise sur la vente",
+      "typeLabel": "Type de remise",
+      "type": {
+        "nominal": "Montant ({{symbol}})",
+        "percentage": "Pourcentage (%)"
+      },
+      "amountLabel": {
+        "nominal": "Montant de la remise",
+        "percentage": "Pourcentage de remise"
+      },
+      "placeholder": {
+        "nominal": "ex. 500",
+        "percentage": "ex. 10"
+      },
+      "percentPreview": "= {{amount}} {{symbol}} sur {{subtotal}} {{symbol}}",
+      "delete": "Supprimer",
+      "save": "Enregistrer la remise"
+    },
+    "itemDiscountDialog": {
+      "title": "Remise sur l'article",
+      "itemLabel": "Article",
+      "typeLabel": "Type de remise",
+      "type": {
+        "nominal": "Montant ({{symbol}})",
+        "percentage": "Pourcentage (%)"
+      },
+      "amountLabel": {
+        "nominal": "Montant de la remise",
+        "percentage": "Pourcentage de remise"
+      },
+      "placeholder": {
+        "nominal": "ex. 500",
+        "percentage": "ex. 10"
+      },
+      "cappedPreview": {
+        "exceeds": "Plafonnée automatiquement à {{cap}}",
+        "normal": "Remise : -{{amount}} → sous-total {{subtotal}}"
+      },
+      "delete": "Supprimer",
+      "save": "Enregistrer la remise"
+    },
+    "openBillsSheet": {
+      "title": "Notes en attente ({{count}})",
+      "empty": "Aucune note en attente",
+      "continue": "Continuer",
+      "cancel": "Annuler",
+      "tablePrefix": "Table {{number}}"
+    },
+    "saveConfirmDialog": {
+      "title": "Enregistrer la note",
+      "description": "Voulez-vous imprimer un bon de préparation après l'enregistrement de cette note ?"
+    },
+    "cancelDialog": {
+      "title": "Annuler la note ?",
+      "description": "Cette note sera supprimée et le stock des produits sera remis.",
+      "no": "Non",
+      "yes": "Annuler la note"
+    },
+    "paymentMethod": {
+      "cash": "Espèces",
+      "debt": "Crédit",
+      "initialPayment": "Acompte"
+    },
+    "toast": {
+      "stockLow": "Stock insuffisant",
+      "stockLowWithMax": "Stock insuffisant, maximum {{max}}",
+      "addedToCart": "Ajouté : {{name}}",
+      "productNotFound": "Aucun produit avec la référence / le code-barres « {{code}} »",
+      "productOutOfStock": "{{name}} est en rupture de stock",
+      "billUpdated": "Note {{receiptNumber}} mise à jour !",
+      "billSaved": "Note {{receiptNumber}} enregistrée !",
+      "billCancelled": "Note {{receiptNumber}} annulée",
+      "transactionSuccess": "Vente réussie ! {{receiptNumber}}",
+      "cartEmpty": "Le panier est vide",
+      "selectCustomerForDebt": "Choisissez un client dans la liste pour une vente à crédit",
+      "paymentAmountRange": "Le montant payé doit être compris entre 0 {{symbol}} et le total de la vente",
+      "selectPaymentMethod": "Choisissez un mode pour l'acompte",
+      "productNotFoundLoadBill": "Produit « {{name}} » introuvable"
+    }
+  },
+  "loginScreen": {
+    "storeFallback": "Caisse Faso",
+    "continuePrompt": "Connectez-vous pour continuer",
+    "usernameLabel": "Identifiant",
+    "usernamePlaceholder": "ex. issa",
+    "pinLabel": "Code PIN",
+    "pinPlaceholder": "4 à 6 chiffres",
+    "showPin": "Afficher le code PIN",
+    "hidePin": "Masquer le code PIN",
+    "loginButton": "Se connecter",
+    "loggingIn": "Connexion…",
+    "loginFailed": "Échec de la connexion",
+    "forgotPin": "Code PIN oublié ? Demandez au propriétaire de la boutique de le réinitialiser.",
+    "logoAlt": "Logo"
+  },
+  "receipt": {
+    "title": "Ticket de caisse",
+    "logoAlt": "Logo",
+    "storeFallback": "Boutique",
+    "no": "N°",
+    "cashierLabel": "Caissier",
+    "customerLabel": "Client",
+    "tableLabel": "Table",
+    "notesLabel": "Notes",
+    "discountLabel": "Remise",
+    "subtotal": "Sous-total",
+    "discount": "Remise",
+    "total": "TOTAL",
+    "paid": "Payé",
+    "change": "Monnaie rendue",
+    "remainingDebt": "Reste à payer",
+    "footerFallback": "Merci de votre visite !",
+    "download": "Télécharger",
+    "share": "Partager",
+    "print": "Imprimer",
+    "printKitchen": "Bon de préparation",
+    "done": "Terminé",
+    "toast": {
+      "captureError": "Impossible de créer l'image du ticket",
+      "downloadSuccess": "Ticket téléchargé avec succès",
+      "shareFailed": "Impossible de partager le ticket",
+      "bluetoothUnavailable": "Le Bluetooth n'est pas disponible dans ce navigateur. Utilisez Chrome sur Android.",
+      "searchingPrinter": "Recherche de l'imprimante Bluetooth...",
+      "printSuccess": "Ticket imprimé avec succès !",
+      "printFailed": "Impression impossible. Vérifiez que l'imprimante Bluetooth est allumée."
+    },
+    "shareTitle": "Ticket {{receiptNumber}}",
+    "shareText": "Ticket de {{storeName}}",
+    "whatsappFallback": "*{{storeName}}*\nTicket : {{receiptNumber}}\nTotal : {{total}}\nDate : {{date}}"
+  },
+  "users": {
+    "notEnabled": {
+      "title": "Le mode multi-utilisateurs n'est pas activé",
+      "description": "Activez-le d'abord dans les Paramètres pour gérer les employés et leurs accès.",
+      "button": "Ouvrir les Paramètres"
+    },
+    "notOwner": "Seul le propriétaire de la boutique peut gérer les employés.",
+    "title": "Employés et accès",
+    "desc": "Gérez qui peut accéder à quoi dans votre boutique. Le propriétaire a toujours tous les droits.",
+    "addButton": "Ajouter un employé",
+    "card": {
+      "owner": "Propriétaire",
+      "you": "Vous",
+      "inactive": "Inactif",
+      "noAccess": "Aucun accès",
+      "accessCount_zero": "{{count}} droits d'accès accordés",
+      "accessCount_one": "{{count}} droit d'accès accordé",
+      "accessCount_other": "{{count}} droits d'accès accordés",
+      "lastLogin": "Dernière connexion : {{time}}",
+      "edit": "Modifier",
+      "resetPin": "Réinitialiser le PIN",
+      "activate": "Activer",
+      "deactivate": "Désactiver",
+      "delete": "Supprimer"
+    },
+    "dialog": {
+      "addTitle": "Ajouter un employé",
+      "editTitle": "Modifier l'employé",
+      "descAdd": "L'employé se connectera avec son identifiant et son code PIN.",
+      "descEdit": "Modifiez le nom et les accès. L'identifiant ne peut pas être changé ; utilisez le bouton de réinitialisation pour changer le code PIN.",
+      "nameLabel": "Nom complet *",
+      "namePlaceholder": "ex. Awa Ouédraogo",
+      "usernameLabel": "Identifiant *",
+      "usernamePlaceholder": "ex. awa",
+      "usernameHint": "3 à 20 caractères : lettres, chiffres ou tiret bas uniquement",
+      "pinLabel": "Code PIN *",
+      "pinPlaceholder": "4 à 6 chiffres",
+      "ownerNotice": "Le propriétaire a toujours accès à toutes les fonctions.",
+      "accessLabel": "Droits d'accès",
+      "saving": "Enregistrement…",
+      "saveAdd": "Ajouter l'employé",
+      "saveEdit": "Enregistrer les modifications"
+    },
+    "pinReset": {
+      "title": "Réinitialiser le PIN de {{name}}",
+      "desc": "Saisissez un nouveau code PIN. L'ancien sera remplacé immédiatement et {{name}} devra se reconnecter avec le nouveau.",
+      "placeholder": "4 à 6 chiffres",
+      "button": "Enregistrer le nouveau PIN"
+    },
+    "deleteDialog": {
+      "title": "Supprimer le compte de {{name}} ?",
+      "description": "Le compte sera supprimé définitivement. L'historique des ventes de ce compte n'est pas supprimé, mais le nom du caissier apparaîtra comme « — ».",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "toast": {
+      "nameRequired": "Le nom ne peut pas être vide",
+      "usernameInvalid": "L'identifiant doit comporter 3 à 20 caractères : lettres, chiffres ou tiret bas uniquement",
+      "pinInvalid": "Le code PIN doit comporter 4 à 6 chiffres",
+      "createFailed": "Impossible d'ajouter l'employé",
+      "staffCreated": "Employé « {{name}} » ajouté",
+      "staffUpdated": "Données de l'employé mises à jour",
+      "pinReset": "Code PIN de {{name}} réinitialisé",
+      "pinResetFailed": "Impossible de réinitialiser le code PIN",
+      "cannotSelfDisable": "Impossible de désactiver le compte actuellement connecté",
+      "ownerMinRequired": "Il faut au moins 1 propriétaire",
+      "cannotSelfDelete": "Impossible de supprimer votre propre compte",
+      "accountDisabled": "Compte désactivé",
+      "accountEnabled": "Compte activé",
+      "accountDeleted": "Compte « {{name}} » supprimé"
+    }
+  },
+  "backupReminder": {
+    "title": "Sauvegardez vos données",
+    "lastBackup": "Dernière sauvegarde : {{time}}",
+    "neverBackedUp": "Vous n'avez pas encore sauvegardé vos données",
+    "backupNow": "Sauvegarder maintenant",
+    "shareTitle": "Sauvegarde Caisse Faso",
+    "shareText": "Fichier de sauvegarde Caisse Faso (JSON)",
+    "shareDialogTitle": "Enregistrer / partager la sauvegarde",
+    "successCreated": "Sauvegarde créée avec succès !",
+    "successDownloaded": "Sauvegarde téléchargée avec succès",
+    "errorCreateShare": "Impossible de créer ou partager le fichier de sauvegarde"
+  },
+  "customerPicker": {
+    "placeholder": "Nom du client",
+    "addLabel": "Ajouter le client « {{name}} »",
+    "toastAdded": "Client « {{name}} » ajouté",
+    "toastFailed": "Impossible d'ajouter le client"
+  },
+  "searchableSelect": {
+    "placeholder": "Choisir...",
+    "searchPlaceholder": "Rechercher...",
+    "notFound": "Introuvable"
+  },
+  "productPicker": {
+    "placeholder": "Rechercher un nom, une référence ou un code-barres...",
+    "stockLabel": "stock :",
+    "hppLabel": "Dernier coût d'achat :",
+    "notFound": "Produit introuvable",
+    "skuBarcodeNotFound": "Aucun produit avec la référence / le code-barres « {{code}} »"
+  },
+  "stockOpname": {
+    "title": "Inventaire",
+    "initButton": "Démarrer un nouvel inventaire",
+    "historyTitle": "Historique des inventaires",
+    "noHistory": "Aucun inventaire pour le moment",
+    "emptyDraft": "Aucun produit n'est actuellement suivi en stock",
+    "differenceText": "Écart",
+    "systemStockText": "Stock système",
+    "realStockText": "Stock physique",
+    "status": {
+      "draft": "Brouillon",
+      "completed": "Terminé"
+    },
+    "excel": {
+      "downloadTemplate": "Télécharger le modèle Excel",
+      "uploadExcel": "Envoyer un fichier Excel",
+      "uploadSuccess": "{{count}} produits chargés depuis Excel",
+      "uploadError": "Format de fichier invalide ou lecture Excel impossible"
+    },
+    "dialog": {
+      "submitTitle": "Terminer l'inventaire ?",
+      "submitDescription": "Les stocks du système seront mis à jour définitivement pour correspondre à votre comptage physique. Les écarts seront enregistrés dans les mouvements de stock.",
+      "submitConfirm": "Terminer",
+      "submitCancel": "Annuler"
+    },
+    "toast": {
+      "draftStarted": "Nouvel inventaire démarré",
+      "saved": "Inventaire terminé avec succès",
+      "saveFailed": "Impossible de terminer l'inventaire",
+      "notesPlaceholder": "Notes de l'inventaire (facultatif)"
+    }
+  },
+  "receiptSettings": {
+    "title": "Paramètres du ticket",
+    "printLogoLabel": "Imprimer le logo de la boutique",
+    "printLogoDescription": "Imprime le logo tout en haut du ticket papier. Vérifiez que votre imprimante thermique sait imprimer des images.",
+    "footerLabel": "Message de bas de ticket",
+    "saveSuccess": "Paramètres du ticket enregistrés",
+    "saveFailed": "Impossible d'enregistrer les paramètres du ticket"
+  },
+  "kitchenTicket": {
+    "title": "Bon de préparation",
+    "done": "Terminé"
+  }
+}

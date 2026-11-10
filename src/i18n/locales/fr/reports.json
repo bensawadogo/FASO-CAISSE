@@ -1,0 +1,118 @@
+{
+  "title": "Rapports",
+  "export": "Exporter",
+  "locked": {
+    "title": "Rapports",
+    "permissionLabel": "Voir les rapports et le bénéfice"
+  },
+  "tabs": {
+    "daily": "Jour",
+    "7days": "7 jours",
+    "30days": "30 jours"
+  },
+  "daily": {
+    "reportDate": "Date du rapport",
+    "includeExpenses": "Inclure les dépenses",
+    "includeExpensesHint": "Les dépenses réduiront le bénéfice net",
+    "printClosingReport": "Imprimer le rapport de clôture",
+    "noSalesSelectedDate": "* Aucune vente à la date choisie"
+  },
+  "summary": {
+    "transactions": "Ventes",
+    "sales": "Chiffre d'affaires",
+    "profit": "Bénéfice"
+  },
+  "dailySales": {
+    "title": "Total des ventes par jour",
+    "grossSales": "Ventes brutes",
+    "cashIn": "Encaissé",
+    "avgTransaction": "Panier moyen",
+    "noSales": "Aucune vente pour le moment",
+    "transactionCount": "{{count}} ventes"
+  },
+  "pl": {
+    "title": "Pertes et profits",
+    "daily": "Pertes et profits du jour",
+    "grossRevenue": "Ventes brutes",
+    "discount": "Remises",
+    "netSales": "Ventes nettes",
+    "cogs": "Coût d'achat des produits vendus",
+    "grossProfit": "Marge brute",
+    "grossMargin": "Taux de marge brute",
+    "operationalExpenses": "Charges d'exploitation",
+    "notIncluded": " (non incluses)",
+    "netProfit": "Bénéfice net",
+    "netMargin": "Taux de marge nette"
+  },
+  "expenses": {
+    "title": "Dépenses par catégorie"
+  },
+  "chart": {
+    "title": "Évolution des ventes",
+    "tooltipLabel": "Ventes"
+  },
+  "products": {
+    "title": "Produits les plus vendus",
+    "daily": "Produits les plus vendus du jour",
+    "noData": "Aucune vente pour le moment",
+    "sold": "{{qty}} vendus · bénéfice {{profit}}"
+  },
+  "fallbacks": {
+    "uncategorized": "Sans catégorie",
+    "noMethod": "Aucun mode",
+    "deletedMethod": "Mode supprimé",
+    "owner": "Propriétaire"
+  },
+  "currency": "{{amount}} FCFA",
+  "exportDialog": {
+    "title": "Exporter le rapport vers Excel",
+    "description": "Choisissez une période. Le fichier contient les feuilles Résumé, Ventes, Détail des articles et Dépenses. Seules les ventes payées sont comptées.",
+    "fromDate": "Du",
+    "toDate": "Au",
+    "invalidRange": "La date de fin doit être égale ou postérieure à la date de début.",
+    "creating": "Création du fichier…",
+    "exportButton": "Exporter vers Excel",
+    "invalidRangeToast": "Période invalide",
+    "noDataToast": "Aucune donnée sur cette période — le fichier sera quand même créé (vide)",
+    "successToast": "Export réussi : {{txCount}} ventes, {{expenseCount}} dépenses",
+    "errorToast": "Impossible de créer le fichier Excel"
+  },
+  "dailyReceipt": {
+    "title": "Ticket de clôture",
+    "reportTitle": "RAPPORT DES VENTES DU JOUR",
+    "period": "Période",
+    "transactionCount": "Ventes",
+    "itemCount": "Articles vendus",
+    "sales": "VENTES",
+    "grossSales": "Ventes brutes",
+    "discount": "Remises",
+    "netSales": "Ventes nettes",
+    "expensesSection": "DÉPENSES ET BÉNÉFICE NET",
+    "expenses": "Dépenses",
+    "netProfit": "Bénéfice net",
+    "payment": "PAIEMENTS",
+    "noPayment": "Aucun paiement pour le moment",
+    "topProducts": "PRODUITS LES PLUS VENDUS",
+    "noSales": "Aucune vente pour le moment",
+    "endOfReport": "FIN DU RAPPORT",
+    "printedBy": "Imprimé par",
+    "download": "Télécharger",
+    "share": "Partager",
+    "print": "Imprimer",
+    "done": "Terminé",
+    "storeFallback": "Boutique",
+    "logoAlt": "Logo",
+    "captureError": "Impossible de créer l'image du rapport",
+    "downloadSuccess": "Rapport téléchargé avec succès",
+    "shareTitle": "Rapport de clôture",
+    "shareText": "Rapport de clôture de {{storeName}}",
+    "shareFallbackTitle": "RAPPORT DES VENTES DU JOUR - {{storeName}}",
+    "dateLabel": "Date",
+    "summary": "RÉSUMÉ",
+    "shareFailed": "Impossible de partager le ticket",
+    "bluetoothUnavailable": "Le Bluetooth n'est pas disponible dans ce navigateur. Utilisez Chrome sur Android.",
+    "searchingPrinter": "Recherche de l'imprimante Bluetooth...",
+    "printSuccess": "Rapport imprimé avec succès !",
+    "printFailed": "Impression impossible. Vérifiez que l'imprimante Bluetooth est allumée."
+  }
+}

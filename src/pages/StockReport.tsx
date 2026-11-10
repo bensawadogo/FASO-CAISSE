@@ -12,15 +12,15 @@ import LockedPage from '@/components/LockedPage';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-const CURRENCY_SYMBOL: Record<string, string> = { id: 'Rp', en: 'Rp', ms: 'Rp' };
-const NUMBER_LOCALES: Record<string, string> = { id: 'id-ID', en: 'en-US', ms: 'ms-MY' };
+const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 export default function StockReport() {
   const navigate = useNavigate();
   const { can } = useAuth();
   const { t, i18n } = useTranslation('settings');
-  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'id-ID';
-  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'Rp';
+  const numberLocale = NUMBER_LOCALES[i18n.language] ?? 'fr-FR';
+  const currencySymbol = CURRENCY_SYMBOL[i18n.language] ?? 'FCFA';
   const [period, setPeriod] = useState<'7' | '30'>('7');
   const days = Number(period);
   const since = startOfDay(subDays(new Date(), days));
@@ -86,7 +86,7 @@ export default function StockReport() {
     });
   })();
 
-  const rp = (n: number) => `${currencySymbol} ${n.toLocaleString(numberLocale)}`;
+  const rp = (n: number) => `${n.toLocaleString(numberLocale)} ${currencySymbol}`;
 
   const getReasonLabel = (reason: string) => {
     const keyMap: Record<string, string> = {

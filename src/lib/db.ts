@@ -166,7 +166,7 @@ export interface HppHistory {
 export interface PaymentMethod {
   id?: number;
   name: string;
-  category: string; // tunai, transfer, e-wallet, qris
+  category: string; // especes, mobile-money, virement, carte
   isDefault: boolean;
   createdAt: Date;
   updatedAt?: Date;
@@ -336,7 +336,7 @@ class PosDatabase extends Dexie {
   deletedRecords!: Table<DeletedRecord>;
 
   constructor() {
-    super('kasirgratisan-db');
+    super('caissefaso-db');
 
     // Version 1 — original schema (must remain for migration path)
     this.version(1).stores({
@@ -879,7 +879,6 @@ export function setupSyncHooks(db: PosDatabase) {
       if (obj.syncedAt === undefined) {
         obj.syncedAt = null;
       }
-      import('./sync').then(({ triggerBackgroundSync }) => triggerBackgroundSync());
     });
 
     table.hook('updating', (mods, primKey, obj) => {
@@ -888,7 +887,6 @@ export function setupSyncHooks(db: PosDatabase) {
         return;
       }
 
-      import('./sync').then(({ triggerBackgroundSync }) => triggerBackgroundSync());
 
       // Otherwise, it's a user modification: set updatedAt to now, and reset syncedAt to null
       return {
@@ -920,7 +918,6 @@ export function setupSyncHooks(db: PosDatabase) {
         }).catch((err) => {
           console.error(`Failed to record deletedRecord tombstone for ${tableName} (ID: ${primKey}):`, err);
         });
-        import('./sync').then(({ triggerBackgroundSync }) => triggerBackgroundSync());
       }, 0);
     });
   });
@@ -931,18 +928,19 @@ export async function seedDefaultData() {
   const categoryCount = await db.categories.count();
   if (categoryCount === 0) {
     await db.categories.bulkAdd([
-      { name: 'Makanan', color: '#FF6B35', icon: '🍕', createdAt: new Date(), isDeleted: 0, deletedAt: null },
-      { name: 'Minuman', color: '#4ECDC4', icon: '🥤', createdAt: new Date(), isDeleted: 0, deletedAt: null },
-      { name: 'Lainnya', color: '#95A5A6', icon: '📦', createdAt: new Date(), isDeleted: 0, deletedAt: null },
+      { name: 'Alimentation', color: '#FF6B35', icon: '🍚', createdAt: new Date(), isDeleted: 0, deletedAt: null },
+      { name: 'Boissons', color: '#4ECDC4', icon: '🥤', createdAt: new Date(), isDeleted: 0, deletedAt: null },
+      { name: 'Autres', color: '#95A5A6', icon: '📦', createdAt: new Date(), isDeleted: 0, deletedAt: null },
     ]);
   }
 
   const pmCount = await db.paymentMethods.count();
   if (pmCount === 0) {
     await db.paymentMethods.bulkAdd([
-      { name: 'Tunai', category: 'tunai', isDefault: true, createdAt: new Date() },
-      { name: 'Transfer Bank', category: 'transfer', isDefault: false, createdAt: new Date() },
-      { name: 'QRIS', category: 'qris', isDefault: false, createdAt: new Date() },
+      { name: 'Espèces', category: 'especes', isDefault: true, createdAt: new Date() },
+      { name: 'Orange Money', category: 'mobile-money', isDefault: false, createdAt: new Date() },
+      { name: 'Moov Money', category: 'mobile-money', isDefault: false, createdAt: new Date() },
+      { name: 'Virement bancaire', category: 'virement', isDefault: false, createdAt: new Date() },
     ]);
   }
 
@@ -950,25 +948,25 @@ export async function seedDefaultData() {
   if (unitCount === 0) {
     const now = new Date();
     await db.units.bulkAdd([
-      { name: 'pcs',     isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'pièce',   isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
       { name: 'kg',      isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'gram',    isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'liter',   isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'gramme',  isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'litre',   isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
       { name: 'ml',      isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'porsi',   isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'cup',     isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'botol',   isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'bungkus', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'sachet',  isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'paquet',  isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'bouteille', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'boîte',   isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
     ]);
   }
 
   const storeCount = await db.storeSettings.count();
   if (storeCount === 0) {
     await db.storeSettings.add({
-      storeName: 'Toko Saya',
+      storeName: 'Ma boutique',
       address: '',
       phone: '',
-      receiptFooter: 'Terima kasih atas kunjungan Anda!',
+      receiptFooter: 'Merci de votre visite !',
       printLogo: false,
       onboardingDone: false,
       lastBackupAt: null,
@@ -987,12 +985,12 @@ export async function seedDefaultData() {
   if (expenseCatCount === 0) {
     const now = new Date();
     await db.expenseCategories.bulkAdd([
-      { name: 'Listrik & Air',  color: '#FBBF24', icon: '💡', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Sewa',           color: '#8B5CF6', icon: '🏠', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Gaji',           color: '#10B981', icon: '👤', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Électricité et eau', color: '#FBBF24', icon: '💡', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Loyer',          color: '#8B5CF6', icon: '🏠', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Salaires',       color: '#10B981', icon: '👤', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
       { name: 'Transport',      color: '#3B82F6', icon: '🚚', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Operasional',    color: '#F97316', icon: '🧰', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Lainnya',        color: '#6B7280', icon: '📦', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Fonctionnement', color: '#F97316', icon: '🧰', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Autres',          color: '#6B7280', icon: '📦', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
     ]);
   }
 

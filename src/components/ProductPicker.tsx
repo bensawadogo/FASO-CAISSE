@@ -7,11 +7,7 @@ import type { Product } from '@/lib/db';
 import BarcodeScanner from '@/components/BarcodeScanner';
 import { useTranslation } from 'react-i18next';
 
-const NUMBER_LOCALES: Record<string, string> = {
-  id: 'id-ID',
-  en: 'en-US',
-  ms: 'id-ID',
-};
+const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
 interface ProductPickerProps {
   products: Product[];
@@ -31,7 +27,7 @@ export default function ProductPicker({
   showHpp = false,
 }: ProductPickerProps) {
   const { t, i18n } = useTranslation('settings');
-  const numberLocale = NUMBER_LOCALES[i18n.language] || 'id-ID';
+  const numberLocale = NUMBER_LOCALES[i18n.language] || 'fr-FR';
   const [query, setQuery] = useState('');
   const [scannerOpen, setScannerOpen] = useState(false);
 
@@ -67,7 +63,7 @@ export default function ProductPicker({
           </p>
           {showHpp && (
             <p className="text-xs text-muted-foreground">
-              {t('productPicker.hppLabel')} Rp {selected.hpp.toLocaleString(numberLocale)}
+              {t('productPicker.hppLabel')} {selected.hpp.toLocaleString(numberLocale)} FCFA
             </p>
           )}
         </div>

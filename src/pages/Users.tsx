@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type User, ALL_PERMISSIONS } from '@/lib/db';
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { id as idLocale, enUS, ms } from 'date-fns/locale';
+import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Plus, Edit2, Trash2, KeyRound, UserCircle2, ShieldCheck, UserCheck, UserX, Users as UsersIcon } from 'lucide-react';
@@ -28,13 +28,13 @@ import {
 } from '@/lib/auth';
 import { toast } from 'sonner';
 
-const LOCALES: Record<string, Locale> = { id: idLocale, en: enUS, ms };
+const LOCALES: Record<string, Locale> = { fr, en: enUS };
 
 export default function UsersPage() {
   const navigate = useNavigate();
   const { currentUser, isOwner, multiUserEnabled, refresh } = useAuth();
   const { t, i18n } = useTranslation('settings');
-  const dateLocale = LOCALES[i18n.language] ?? idLocale;
+  const dateLocale = LOCALES[i18n.language] ?? fr;
   const users = useLiveQuery(() => db.users.toArray());
 
   // Add/edit dialog

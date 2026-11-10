@@ -1,0 +1,94 @@
+{
+  "app": {
+    "name": "Caisse Faso",
+    "tagline": "Caisse simple, qui marche même sans Internet 🇧🇫"
+  },
+  "nav": {
+    "home": "Accueil",
+    "products": "Produits",
+    "cashier": "Caisse",
+    "reports": "Rapports",
+    "more": "Plus"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "back": "Retour",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "all": "Tout",
+    "add": "Ajouter",
+    "yes": "Oui",
+    "no": "Non",
+    "active": "Actif",
+    "inactive": "Inactif",
+    "required": "*",
+    "optional": "Facultatif",
+    "loading": "Chargement...",
+    "noData": "Aucune donnée pour le moment",
+    "confirm": "Confirmer",
+    "success": "Succès",
+    "error": "Échec",
+    "name": "Nom",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "notes": "Notes",
+    "date": "Date",
+    "total": "Total",
+    "price": "Prix",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "customer": "Client",
+    "supplier": "Fournisseur",
+    "product": "Produit",
+    "stock": "Stock",
+    "payment": "Paiement",
+    "category": "Catégorie",
+    "setting": "Paramètres",
+    "locked": {
+      "accessDenied": "Accès refusé",
+      "ownerMessage": "Votre compte devrait avoir un accès complet. Essayez de relancer l'application ou vérifiez les paramètres de votre compte.",
+      "staffNoPermission": "Vous n'avez pas la permission d'ouvrir",
+      "contactOwner": "Contactez le propriétaire de la boutique si vous pensez que c'est une erreur.",
+      "backToHome": "Retour à l'accueil"
+    },
+    "notFound": "Introuvable",
+    "selectPlaceholder": "Choisir...",
+    "searchPlaceholder": "Rechercher...",
+    "installApp": "Installer l'application",
+    "installHint": "Ouvrez-la directement depuis l'écran d'accueil, sans navigateur",
+    "howToInstall": "Comment installer",
+    "storageUsed": "Espace utilisé"
+  },
+  "error": {
+    "title": "Une erreur est survenue",
+    "description": "L'application a rencontré une erreur inattendue. Essayez de recharger la page. Si le problème continue, copiez les détails ci-dessous et envoyez-les au développeur.",
+    "details": "Détails de l'erreur",
+    "reload": "Recharger",
+    "goHome": "Aller à l'accueil",
+    "copyDetails": "Copier les détails",
+    "copyPrompt": "Copiez les détails de l'erreur suivants :"
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Oups ! Page introuvable",
+    "returnHome": "Retour à l'accueil"
+  },
+  "index": {
+    "title": "Bienvenue",
+    "description": "Commencez ici."
+  },
+  "themeColors": {
+    "blue": "Bleu",
+    "orange": "Orange",
+    "green": "Vert",
+    "purple": "Violet",
+    "red": "Rouge",
+    "pink": "Rose",
+    "teal": "Turquoise",
+    "yellow": "Jaune"
+  }
+}
