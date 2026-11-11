@@ -955,7 +955,7 @@ export default function Kasir() {
                   {t('cashier.buttons.saveBill')}
                 </Button>
                 <Button
-                  className="flex-[1.6] h-14 text-lg font-extrabold bg-green-600 hover:bg-green-700 text-white"
+                  className="btn-3d flex-[1.6] h-14 mb-1.5 text-lg font-extrabold bg-green-600 hover:bg-green-600 text-white"
                   onClick={() => { setCheckoutOpen(true); setUseDebt(false); setPaymentMethodId(paymentMethods?.[0]?.id?.toString() ?? ''); setPaymentAmount(total.toString()); setIsQuickAdding(false); }}
                 >
                   <CreditCard className="w-4 h-4 mr-2" />
@@ -1166,7 +1166,7 @@ export default function Kasir() {
                   {t('cashier.buttons.saveBill')}
                 </Button>
                 <Button
-                  className="flex-[1.6] h-14 text-lg font-extrabold bg-green-600 hover:bg-green-700 text-white"
+                  className="btn-3d flex-[1.6] h-14 mb-1.5 text-lg font-extrabold bg-green-600 hover:bg-green-600 text-white"
                   onClick={() => { setCheckoutOpen(true); setUseDebt(false); setPaymentMethodId(paymentMethods?.[0]?.id?.toString() ?? ''); setPaymentAmount(total.toString()); setIsQuickAdding(false); }}
                 >
                   <CreditCard className="w-4 h-4 mr-2" />
@@ -1380,7 +1380,7 @@ export default function Kasir() {
             )}
 
             <Button
-              className="w-full h-16 text-xl font-extrabold shrink-0 bg-green-600 hover:bg-green-700 text-white"
+              className="btn-3d w-full h-16 mb-2 text-xl font-extrabold shrink-0 bg-green-600 hover:bg-green-600 text-white"
               onClick={handleCheckout}
               disabled={
                 useDebt

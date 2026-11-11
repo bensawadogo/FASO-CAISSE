@@ -40,7 +40,7 @@ export default function BottomNav() {
               isCta ? (
                 <>
                   <div className={cn(
-                    'w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform active:scale-95',
+                    'btn-3d btn-3d-sm w-14 h-14 rounded-full flex items-center justify-center',
                     'bg-green-600 text-white',
                     isActive && 'ring-4 ring-primary/20'
                   )}>

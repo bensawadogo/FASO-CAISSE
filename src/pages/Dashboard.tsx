@@ -135,7 +135,7 @@ export default function Dashboard() {
         <Link
           to="/cashier"
           className={cn(
-            'flex items-center justify-center gap-4 rounded-3xl bg-green-600 text-white shadow-lg active:scale-[0.98] transition-transform py-7',
+            'btn-3d flex items-center justify-center gap-4 rounded-3xl bg-green-600 text-white py-7 mb-1.5',
             firstTime && 'animate-breathe',
           )}
         >

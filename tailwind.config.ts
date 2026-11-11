@@ -94,8 +94,8 @@ export default {
         },
         // Invitation lente (remplace le clignotement) : l'ombre gonfle puis revient
         breathe: {
-          "0%, 100%": { transform: "scale(1)", boxShadow: "0 0 0 0 rgba(22,163,74,0.35)" },
-          "50%": { transform: "scale(1.015)", boxShadow: "0 0 0 10px rgba(22,163,74,0)" },
+          "0%, 100%": { filter: "brightness(1)" },
+          "50%": { filter: "brightness(1.1)" },
         },
         "accordion-down": {
           from: {
