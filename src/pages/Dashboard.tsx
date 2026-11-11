@@ -12,6 +12,7 @@ import type { PermissionKey } from '@/lib/db';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { speak } from '@/lib/speech';
+import { useCountUp } from '@/hooks/use-count-up';
 
 const LOCALES: Record<string, Locale> = { fr, en: enUS };
 const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
@@ -55,6 +56,8 @@ export default function Dashboard() {
     db.products.filter((p) => p.isDeleted === 0 && isStockManaged(p) && p.stock <= 5).toArray(),
   );
 
+  const salesTotalLive = todayTransactions?.reduce((sum, tx) => sum + tx.total, 0) ?? 0;
+  const salesShown = useCountUp(salesTotalLive);
   const salesEver = useLiveQuery(() => db.transactions.count(), []);
   const productCount = useLiveQuery(() => db.products.filter((p) => p.isDeleted === 0).count());
 
@@ -132,7 +135,7 @@ export default function Dashboard() {
           to="/cashier"
           className={cn(
             'flex items-center justify-center gap-4 rounded-3xl bg-green-600 text-white shadow-lg active:scale-[0.98] transition-transform py-7',
-            firstTime && 'animate-pulse ring-4 ring-green-300',
+            firstTime && 'animate-breathe',
           )}
         >
           <ShoppingCart className="w-12 h-12" strokeWidth={2.25} aria-hidden />
@@ -165,7 +168,7 @@ export default function Dashboard() {
       {/* Ventes du jour */}
       <div className="rounded-3xl bg-card shadow-sm border p-5">
         <p className="text-base text-muted-foreground">{t('home.soldToday')}</p>
-        <p className="text-4xl font-black mt-1 text-foreground">{money(totalSales)}</p>
+        <p className="text-4xl font-black mt-1 text-foreground tabular-nums">{money(salesShown)}</p>
         <p className="text-base text-muted-foreground mt-1">{t('home.salesCount', { count: txCount })}</p>
         {can('view_reports') && txCount > 0 && (
           <p className="mt-3 flex items-center gap-2 text-lg font-bold text-green-700 dark:text-green-400">
@@ -209,16 +212,17 @@ export default function Dashboard() {
 
       {/* Grosses tuiles */}
       <div className="grid grid-cols-2 gap-3">
-        {tiles.map((tile) => {
+        {tiles.map((tile, i) => {
           const Icon = tile.icon;
           return (
           <Link
             key={tile.to}
             to={tile.to}
             className={cn(
-              'rounded-3xl p-4 min-h-[128px] flex flex-col items-center justify-center gap-2 text-center shadow-sm active:scale-95 transition-transform',
+              'rounded-3xl p-4 min-h-[128px] flex flex-col items-center justify-center gap-2 text-center shadow-sm active:scale-95 transition-transform hover:-translate-y-0.5 animate-rise',
               tile.color,
             )}
+            style={{ animationDelay: `${120 + i * 60}ms` }}
           >
             <span className="flex items-center justify-center w-16 h-16 rounded-2xl bg-white/70 dark:bg-white/10">
               <Icon className="w-9 h-9" strokeWidth={2} aria-hidden />

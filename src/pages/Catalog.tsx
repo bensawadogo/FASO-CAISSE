@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Check, ListChecks } from 'lucide-react';
@@ -25,16 +25,15 @@ export default function Catalog() {
   const storeSettings = useLiveQuery(() => db.storeSettings.toCollection().first());
   const existingProducts = useLiveQuery(() => db.products.filter(p => p.isDeleted === 0).toArray());
 
-  const [typeId, setTypeId] = useState<string>('epicerie');
+  const [pickedType, setPickedType] = useState<string | null>(null);
   const [picks, setPicks] = useState<Record<string, Pick>>({});
   const [saving, setSaving] = useState(false);
 
-  // Commence sur le type de commerce déjà choisi à l'installation
-  useEffect(() => {
-    if (storeSettings?.businessType && getPreset(storeSettings.businessType)) {
-      setTypeId(storeSettings.businessType === 'autre' ? 'epicerie' : storeSettings.businessType);
-    }
-  }, [storeSettings?.businessType]);
+  // Type affiché : celui que l'utilisateur vient de toucher, sinon celui choisi à l'installation
+  const savedType = storeSettings?.businessType && storeSettings.businessType !== 'autre' && getPreset(storeSettings.businessType)
+    ? storeSettings.businessType
+    : 'epicerie';
+  const typeId = pickedType ?? savedType;
 
   const preset = getPreset(typeId)!;
   const existingNames = useMemo(
@@ -152,6 +151,8 @@ export default function Catalog() {
     }
   };
 
+  if (storeSettings === undefined) return null;
+
   return (
     <div className="px-4 pt-5 pb-40 max-w-lg mx-auto">
       <h1 className="text-2xl font-extrabold flex items-center gap-2">
@@ -170,7 +171,7 @@ export default function Catalog() {
             <button
               key={p.id}
               type="button"
-              onClick={() => setTypeId(p.id)}
+              onClick={() => setPickedType(p.id)}
               className={cn(
                 'shrink-0 flex flex-col items-center gap-1.5 w-28 rounded-2xl border-2 px-2 py-3 text-center transition-colors active:scale-95',
                 active ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-card text-foreground',
@@ -216,7 +217,7 @@ export default function Catalog() {
                           pick ? 'bg-primary border-primary text-primary-foreground' : 'border-muted-foreground/40',
                         )}
                       >
-                        {pick && <Check className="w-5 h-5" strokeWidth={3} />}
+                        {pick && <Check className="w-5 h-5 animate-pop-in" strokeWidth={3} />}
                       </span>
                       <span className="flex-1 min-w-0">
                         <span className="block text-base font-bold leading-tight">{it.name}</span>
@@ -226,7 +227,7 @@ export default function Catalog() {
                       </span>
                     </button>
                     {pick && (
-                      <div className={cn('grid gap-2 px-3 pb-3', it.trackStock ? 'grid-cols-2' : 'grid-cols-1')}>
+                      <div className={cn('grid gap-2 px-3 pb-3 animate-in fade-in slide-in-from-top-1 duration-200', it.trackStock ? 'grid-cols-2' : 'grid-cols-1')}>
                         <div className="relative">
                           <Input
                             autoFocus

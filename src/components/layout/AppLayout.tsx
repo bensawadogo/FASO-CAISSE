@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, seedDefaultData } from '@/lib/db';
 import { useEffect } from 'react';
@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 export default function AppLayout() {
   const {} = useTranslation();
   useThemeColor(); // Apply saved theme color on mount
+  const location = useLocation();
   const { multiUserEnabled, currentUser, loading } = useAuth();
 
   useEffect(() => {
@@ -36,7 +37,9 @@ export default function AppLayout() {
   return (
     <div className="min-h-screen bg-background max-w-lg md:max-w-6xl mx-auto relative">
       <main className="pb-20">
-        <Outlet />
+        <div key={location.pathname} className="animate-fade">
+          <Outlet />
+        </div>
       </main>
       <BottomNav />
     </div>

@@ -73,6 +73,30 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        // Fondu simple, sans transformation : ne casse pas les éléments en position fixe
+        fade: { from: { opacity: "0" }, to: { opacity: "1" } },
+        // Apparition douce : monte de 10 px en fondu
+        rise: {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        // Petit rebond pour valider (coche, ajout au panier)
+        "pop-in": {
+          "0%": { opacity: "0", transform: "scale(0.6)" },
+          "70%": { opacity: "1", transform: "scale(1.08)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
+        // Pastille du panier qui "respire" quand on ajoute un article
+        bump: {
+          "0%": { transform: "scale(1)" },
+          "40%": { transform: "scale(1.08)" },
+          "100%": { transform: "scale(1)" },
+        },
+        // Invitation lente (remplace le clignotement) : l'ombre gonfle puis revient
+        breathe: {
+          "0%, 100%": { transform: "scale(1)", boxShadow: "0 0 0 0 rgba(22,163,74,0.35)" },
+          "50%": { transform: "scale(1.015)", boxShadow: "0 0 0 10px rgba(22,163,74,0)" },
+        },
         "accordion-down": {
           from: {
             height: "0",
@@ -91,6 +115,11 @@ export default {
         },
       },
       animation: {
+        fade: "fade 0.25s ease-out backwards",
+        rise: "rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards",
+        "pop-in": "pop-in 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) backwards",
+        bump: "bump 0.28s ease-out",
+        breathe: "breathe 3s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },

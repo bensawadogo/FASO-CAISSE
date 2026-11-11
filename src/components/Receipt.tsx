@@ -3,7 +3,7 @@ import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
 import html2canvas from 'html2canvas';
-import { Download, Share2, Printer, Utensils } from 'lucide-react';
+import { Download, Share2, Printer, Utensils, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -24,9 +24,11 @@ interface ReceiptProps {
   storeSettings: StoreSettings | undefined;
   paymentMethodName: string;
   cashierName?: string;
+  /** true juste après une vente : affiche une coche de réussite */
+  celebrate?: boolean;
 }
 
-export default function Receipt({ open, onClose, transaction, items, storeSettings, paymentMethodName, cashierName }: ReceiptProps) {
+export default function Receipt({ open, onClose, transaction, items, storeSettings, paymentMethodName, cashierName, celebrate }: ReceiptProps) {
   const { t, i18n } = useTranslation('settings');
   const receiptRef = useRef<HTMLDivElement>(null);
   const [generating, setGenerating] = useState(false);
@@ -215,6 +217,11 @@ export default function Receipt({ open, onClose, transaction, items, storeSettin
     <Dialog open={open} onOpenChange={v => !v && onClose()}>
       <DialogContent className="max-w-[95vw] max-h-[90vh] overflow-y-auto rounded-xl p-4">
         <DialogHeader>
+          {celebrate && (
+            <div className="mx-auto mb-1 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 text-green-600 animate-pop-in">
+              <Check className="h-9 w-9" strokeWidth={3} />
+            </div>
+          )}
           <DialogTitle className="text-center">{t('receipt.title')}</DialogTitle>
         </DialogHeader>
 

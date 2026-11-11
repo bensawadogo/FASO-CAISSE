@@ -751,8 +751,8 @@ export default function Kasir() {
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-            {filtered.map(p => (
-              <Card key={p.id} className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow active:scale-[0.98]" onClick={() => addToCart(p)}>
+            {filtered.map((p, idx) => (
+              <Card key={p.id} className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-all active:scale-[0.97] animate-rise" style={{ animationDelay: `${Math.min(idx, 12) * 35}ms` }} onClick={() => addToCart(p)}>
                 <CardContent className="p-0">
                   <div className="w-full aspect-[4/3] bg-muted rounded-t-lg overflow-hidden flex items-center justify-center" style={!p.photo ? { backgroundColor: (categories?.find(c => c.id === p.categoryId)?.color ?? '#94a3b8') + '33' } : undefined}>
                     {p.photo ? (
@@ -982,8 +982,9 @@ export default function Kasir() {
       {/* Cart FAB (mobile only) */}
       {cartCount > 0 && (
         <button
+          key={cartCount}
           onClick={() => setCartOpen(true)}
-          className="md:hidden fixed right-4 flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-full shadow-xl active:scale-95 transition-transform z-40"
+          className="md:hidden fixed right-4 flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-full shadow-xl active:scale-95 transition-transform z-40 animate-bump"
           style={{ bottom: 'calc(6rem + env(safe-area-inset-bottom, 0px))' }}
         >
           <ShoppingCart className="w-5 h-5" />
@@ -1548,6 +1549,7 @@ export default function Kasir() {
       {/* Receipt Dialog */}
       {lastTransaction && (
         <Receipt
+          celebrate
           open={receiptOpen}
           onClose={() => setReceiptOpen(false)}
           transaction={lastTransaction}
