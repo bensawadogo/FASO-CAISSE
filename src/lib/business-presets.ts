@@ -1,5 +1,5 @@
 import {
-  Store, Smartphone, Shirt, Utensils, Beer, Hammer, Sparkles, Croissant, PencilRuler, ShoppingBasket,
+  Store, Smartphone, Shirt, Utensils, Drumstick, Beer, Hammer, Sparkles, Croissant, PencilRuler, ShoppingBasket,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -80,6 +80,21 @@ export const BUSINESS_PRESETS: BusinessPreset[] = [
       { name: 'Plats', items: [['Riz gras', 'plat', false], ['Riz sauce', 'plat', false], ['Tô sauce', 'plat', false], ['Haricot', 'plat', false], ['Spaghetti', 'plat', false], ['Poulet braisé', 'plat', false], ['Poisson braisé', 'plat', false], ['Brochettes', 'plat', false], ['Alloco', 'plat', false], ['Frites', 'plat', false], ['Attiéké', 'plat', false], ['Salade', 'plat', false]] },
       { name: 'Boissons', items: [['Eau', 'bouteille'], ['Bissap', 'bouteille'], ['Jus de gingembre', 'bouteille'], ['Zoom-koom', 'bouteille'], ['Boisson gazeuse', 'bouteille'], ['Bière', 'bouteille'], ['Dolo', 'calebasse', false], ['Café', 'tasse', false], ['Thé', 'tasse', false]] },
       { name: 'Suppléments', items: [['Pain', 'pièce', false], ['Œuf', 'pièce', false], ['Sauce supplémentaire', 'portion', false]] },
+    ],
+  },
+  {
+    id: 'fastfood',
+    label: 'Fast-food, snack',
+    hint: 'Burgers, poulet frit, frites, shawarma, menus…',
+    icon: Drumstick,
+    categories: [
+      { name: 'Sandwichs et burgers', items: [['Burger', 'pièce', false], ['Cheeseburger', 'pièce', false], ['Sandwich poulet', 'pièce', false], ['Hot-dog', 'pièce', false], ['Shawarma', 'pièce', false], ['Tacos', 'pièce', false], ['Panini', 'pièce', false]] },
+      { name: 'Poulet et frites', items: [['Poulet frit (morceau)', 'pièce', false], ['Ailes de poulet', 'portion', false], ['Nuggets', 'portion', false], ['Frites', 'portion', false], ['Alloco', 'portion', false], ['Brochettes', 'portion', false]] },
+      { name: 'Pizzas', items: [['Pizza petite', 'pièce', false], ['Pizza moyenne', 'pièce', false], ['Pizza grande', 'pièce', false]] },
+      { name: 'Menus', items: [['Menu burger', 'menu', false], ['Menu poulet', 'menu', false], ['Menu shawarma', 'menu', false], ['Menu enfant', 'menu', false]] },
+      { name: 'Suppléments', items: [['Fromage en plus', 'portion', false], ['Œuf', 'pièce', false], ['Sauce', 'portion', false], ['Salade', 'portion', false]] },
+      { name: 'Boissons', items: [['Boisson gazeuse', 'bouteille'], ['Eau', 'bouteille'], ['Jus', 'bouteille'], ['Bissap', 'bouteille'], ['Jus de gingembre', 'bouteille'], ['Café', 'tasse', false]] },
+      { name: 'Desserts', items: [['Glace', 'boule', false], ['Beignet', 'pièce', false], ['Gâteau', 'pièce', false], ['Crêpe', 'pièce', false]] },
     ],
   },
   {
