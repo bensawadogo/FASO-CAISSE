@@ -242,7 +242,7 @@ export default function ExpensesPage() {
             </Button>
           </Link>
           <h1 className="text-xl font-bold flex items-center gap-2">
-            <Wallet className="w-5 h-5 text-warning" />
+            <Wallet className="w-5 h-5 text-foreground" />
             {t('expenses.title')}
           </h1>
         </div>
@@ -271,9 +271,9 @@ export default function ExpensesPage() {
       </div>
 
       {/* Total summary */}
-      <Card className="border-0 shadow-sm bg-warning/5">
+      <Card className="border-0 shadow-sm bg-muted/50">
         <CardContent className="p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-warning/15 text-warning flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-muted text-foreground flex items-center justify-center shrink-0">
             <Receipt className="w-5 h-5" />
           </div>
           <div className="flex-1 min-w-0">
@@ -348,7 +348,7 @@ export default function ExpensesPage() {
                             {cat?.name ?? '—'} · {getPaymentName(exp.paymentMethodId)}
                           </p>
                         </div>
-                        <p className="text-sm font-bold text-warning shrink-0">
+                        <p className="text-sm font-bold text-foreground shrink-0">
                           -{rp(exp.amount)}
                         </p>
                       </div>
@@ -400,7 +400,7 @@ export default function ExpensesPage() {
           </DialogHeader>
 
           {(noCategories || noPaymentMethods) && (
-            <div className="rounded-xl bg-warning/10 border border-warning/30 p-3 text-xs text-foreground">
+            <div className="rounded-xl bg-muted/60 border border-warning/30 p-3 text-xs text-foreground">
               {noCategories && (
                 <p>{t('expenses.dialog.missingCategories')}</p>
               )}

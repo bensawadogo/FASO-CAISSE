@@ -81,7 +81,7 @@ export default function CountStock() {
       </div>
       <p className="text-base text-muted-foreground mt-2">{t('count.subtitle')}</p>
       {toCount > 0 && (
-        <p className="mt-3 rounded-2xl bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100 px-4 py-3 text-base font-semibold">
+        <p className="mt-3 rounded-2xl bg-primary/10 text-foreground px-4 py-3 text-base font-semibold">
           {t('count.toCount', { count: toCount })}
         </p>
       )}

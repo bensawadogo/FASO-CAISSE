@@ -40,7 +40,7 @@ export default function LockedPage({ title, permissionLabel }: LockedPageProps) 
 
       <Card className="border-0 shadow-sm">
         <CardContent className="p-6 flex flex-col items-center text-center gap-3">
-          <div className="w-16 h-16 rounded-2xl bg-warning/10 text-warning flex items-center justify-center">
+          <div className="w-16 h-16 rounded-2xl bg-muted text-foreground flex items-center justify-center">
             <ShieldAlert className="w-8 h-8" />
           </div>
           <div className="space-y-1.5">

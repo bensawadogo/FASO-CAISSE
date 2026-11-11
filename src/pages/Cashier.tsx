@@ -724,7 +724,7 @@ export default function Kasir() {
                     {p.photo ? (
                       <img src={p.photo} alt={p.name} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-2xl font-black" style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden>{p.name.trim().charAt(0).toUpperCase()}</span>
+                      <span className="text-2xl font-black text-primary" aria-hidden>{p.name.trim().charAt(0).toUpperCase()}</span>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -754,11 +754,11 @@ export default function Kasir() {
             {filtered.map((p, idx) => (
               <Card key={p.id} className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-all active:scale-[0.97] animate-rise" style={{ animationDelay: `${Math.min(idx, 12) * 35}ms` }} onClick={() => addToCart(p)}>
                 <CardContent className="p-0">
-                  <div className="w-full aspect-[4/3] bg-muted rounded-t-lg overflow-hidden flex items-center justify-center" style={!p.photo ? { backgroundColor: (categories?.find(c => c.id === p.categoryId)?.color ?? '#94a3b8') + '33' } : undefined}>
+                  <div className="w-full aspect-[4/3] bg-muted rounded-t-lg overflow-hidden flex items-center justify-center">
                     {p.photo ? (
                       <img src={p.photo} alt={p.name} className="w-full h-full object-cover" />
                     ) : (
-                      <span className="text-6xl font-black" style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden>{p.name.trim().charAt(0).toUpperCase()}</span>
+                      <span className="text-6xl font-black text-primary" aria-hidden>{p.name.trim().charAt(0).toUpperCase()}</span>
                     )}
                   </div>
                   <div className="p-2.5">
@@ -846,7 +846,7 @@ export default function Kasir() {
                   <div className="flex items-center gap-2 flex-wrap">
                     {item.notes ? (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-accent bg-accent/10 px-2 py-0.5 rounded-full"
+                        className="flex items-center gap-1 text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded-full"
                         onClick={() => { setEditingItemNotes(item.product.id!); setTempItemNotes(item.notes || ''); }}
                       >
                         <Pencil className="w-2.5 h-2.5" />
@@ -984,7 +984,7 @@ export default function Kasir() {
         <button
           key={cartCount}
           onClick={() => setCartOpen(true)}
-          className="md:hidden fixed right-4 flex items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-full shadow-xl active:scale-95 transition-transform z-40 animate-bump"
+          className="md:hidden fixed right-4 flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-full shadow-xl active:scale-95 transition-transform z-40 animate-bump"
           style={{ bottom: 'calc(6rem + env(safe-area-inset-bottom, 0px))' }}
         >
           <ShoppingCart className="w-5 h-5" />
@@ -1053,7 +1053,7 @@ export default function Kasir() {
                   <div className="flex items-center gap-2 flex-wrap">
                     {item.notes ? (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-accent bg-accent/10 px-2 py-0.5 rounded-full"
+                        className="flex items-center gap-1 text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded-full"
                         onClick={() => { setEditingItemNotes(item.product.id!); setTempItemNotes(item.notes || ''); }}
                       >
                         <Pencil className="w-2.5 h-2.5" />
@@ -1363,12 +1363,12 @@ export default function Kasir() {
             </div>
 
             {useDebt && debtAmount > 0 && (
-              <div className="flex justify-between items-center bg-warning/10 p-3 rounded-lg">
+              <div className="flex justify-between items-center bg-muted/60 p-3 rounded-lg">
                 <div>
                   <p className="text-sm font-medium">{t('cashier.checkout.remainingDebt')}</p>
                   <p className="text-[10px] text-muted-foreground">{t('cashier.checkout.remainingDebtHint')}</p>
                 </div>
-                <span className="text-lg font-bold text-warning">{rp(debtAmount)}</span>
+                <span className="text-lg font-bold text-foreground">{rp(debtAmount)}</span>
               </div>
             )}
 

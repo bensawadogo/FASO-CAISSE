@@ -618,7 +618,7 @@ export default function Produk() {
 
       {canManage && (
         <>
-        <Link to="/count-stock" className="flex items-center justify-center gap-2 h-12 rounded-xl bg-amber-100 text-amber-900 text-base font-bold active:scale-[0.98] transition-transform mb-2">
+        <Link to="/count-stock" className="flex items-center justify-center gap-2 h-12 rounded-xl bg-muted text-foreground text-base font-bold active:scale-[0.98] transition-transform mb-2">
           <Boxes className="w-5 h-5" />
           {t('count.link')}
         </Link>
@@ -675,7 +675,7 @@ export default function Produk() {
                     </div>
                     <div className="flex items-center gap-2 mt-1">
                       {isStockManaged(p) ? (
-                        <span className={cn('text-sm font-semibold px-2 py-0.5 rounded', p.stock <= 5 ? 'bg-destructive/10 text-destructive' : 'bg-success/10 text-success')}>
+                        <span className={cn('text-sm font-semibold px-2 py-0.5 rounded', p.stock <= 5 ? 'bg-destructive/10 text-destructive' : 'bg-muted text-foreground')}>
                           {t('card.stock')}: {p.stock} {p.unit}
                         </span>
                       ) : (
@@ -951,7 +951,7 @@ export default function Produk() {
               <div className="space-y-4">
                 {/* 100 row limit warning */}
                 {hasMoreThan100 && (
-                  <div className="flex items-start gap-2.5 rounded-xl border border-warning/30 bg-warning/10 p-3 text-warning">
+                  <div className="flex items-start gap-2.5 rounded-xl border border-border bg-muted p-3 text-foreground">
                     <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <p className="text-xs font-semibold">{t('excel.rowLimitWarning')}</p>

@@ -595,7 +595,7 @@ export default function StockOpnamePage() {
                       {opname.notes && <p className="text-[10px] text-muted-foreground italic truncate max-w-[280px]">{opname.notes}</p>}
                     </div>
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                      opname.status === 'completed' ? 'bg-success/15 text-success' : 'bg-warning/15 text-warning'
+                      opname.status === 'completed' ? 'bg-success/15 text-success' : 'bg-muted text-foreground'
                     }`}>
                       {t(`stockOpname.status.${opname.status}`)}
                     </span>
@@ -619,7 +619,7 @@ export default function StockOpnamePage() {
         <DialogContent className="max-w-[95vw] rounded-xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-base">
-              <AlertCircle className="w-5 h-5 text-warning" />
+              <AlertCircle className="w-5 h-5 text-foreground" />
               {t('stockOpname.dialog.submitTitle')}
             </DialogTitle>
             <DialogDescription className="text-xs pt-1.5">

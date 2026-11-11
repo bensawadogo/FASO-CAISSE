@@ -30,10 +30,10 @@ export default function BackupReminder({ lastBackupAt, onDismiss, onBackup }: Ba
     : null;
 
   return (
-    <Card className="border-warning/30 bg-warning/5 shadow-sm">
+    <Card className="border-primary/20 bg-primary/5 shadow-sm">
       <CardContent className="p-3">
         <div className="flex items-start gap-3">
-          <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-9 h-9 rounded-lg bg-muted text-foreground flex items-center justify-center shrink-0 mt-0.5">
             <Download className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
@@ -53,7 +53,7 @@ export default function BackupReminder({ lastBackupAt, onDismiss, onBackup }: Ba
         <Button
           size="sm"
           variant="outline"
-          className="w-full mt-2 h-8 text-xs font-semibold border-warning/30 text-warning hover:bg-warning/10"
+          className="w-full mt-2 h-8 text-xs font-semibold border-primary/30 text-primary hover:bg-primary/10"
           onClick={onBackup}
         >
           <Download className="w-3.5 h-3.5 mr-1" />

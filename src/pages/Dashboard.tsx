@@ -17,15 +17,15 @@ import { useCountUp } from '@/hooks/use-count-up';
 const LOCALES: Record<string, Locale> = { fr, en: enUS };
 const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
 
-type Tile = { to: string; icon: LucideIcon; labelKey: string; color: string; perm?: PermissionKey; anyOf?: PermissionKey[] };
+type Tile = { to: string; icon: LucideIcon; labelKey: string; perm?: PermissionKey; anyOf?: PermissionKey[] };
 
 const TILES: Tile[] = [
-  { to: '/products', icon: Package, labelKey: 'home.tiles.products', color: 'bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-100', perm: 'manage_products' },
-  { to: '/stock-in', icon: Truck, labelKey: 'home.tiles.stockIn', color: 'bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100', perm: 'manage_stock_inout' },
-  { to: '/debts', icon: HandCoins, labelKey: 'home.tiles.debts', color: 'bg-rose-100 text-rose-900 dark:bg-rose-950 dark:text-rose-100', perm: 'manage_customers' },
-  { to: '/expenses', icon: Wallet, labelKey: 'home.tiles.expenses', color: 'bg-violet-100 text-violet-900 dark:bg-violet-950 dark:text-violet-100', anyOf: ['view_expenses', 'manage_expenses'] },
-  { to: '/reports', icon: BarChart3, labelKey: 'home.tiles.reports', color: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100', perm: 'view_reports' },
-  { to: '/history', icon: History, labelKey: 'home.tiles.history', color: 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-100' },
+  { to: '/products', icon: Package, labelKey: 'home.tiles.products', perm: 'manage_products' },
+  { to: '/stock-in', icon: Truck, labelKey: 'home.tiles.stockIn', perm: 'manage_stock_inout' },
+  { to: '/debts', icon: HandCoins, labelKey: 'home.tiles.debts', perm: 'manage_customers' },
+  { to: '/expenses', icon: Wallet, labelKey: 'home.tiles.expenses', anyOf: ['view_expenses', 'manage_expenses'] },
+  { to: '/reports', icon: BarChart3, labelKey: 'home.tiles.reports', perm: 'view_reports' },
+  { to: '/history', icon: History, labelKey: 'home.tiles.history' },
 ];
 
 export default function Dashboard() {
@@ -170,9 +170,9 @@ export default function Dashboard() {
       {(uncountedCount ?? 0) > 0 && (productCount ?? 0) > 0 && can('manage_products') && (
         <Link
           to="/count-stock"
-          className="flex items-center gap-4 rounded-3xl bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100 p-5 shadow-sm active:scale-[0.98] transition-transform animate-rise"
+          className="flex items-center gap-4 rounded-3xl bg-primary/10 text-foreground p-5 active:scale-[0.98] transition-transform animate-rise"
         >
-          <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-white/70 dark:bg-white/10 shrink-0">
+          <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/15 text-primary shrink-0">
             <Boxes className="w-8 h-8" />
           </span>
           <span className="flex-1">
@@ -201,9 +201,9 @@ export default function Dashboard() {
         <Link
           to="/cashier"
           state={{ openBills: true }}
-          className="flex items-center gap-3 rounded-2xl bg-amber-100 text-amber-900 p-4 active:scale-[0.98] transition-transform"
+          className="flex items-center gap-3 rounded-2xl bg-primary/10 text-foreground p-4 active:scale-[0.98] transition-transform"
         >
-          <Clock className="w-8 h-8 shrink-0" aria-hidden />
+          <Clock className="w-8 h-8 shrink-0 text-primary" aria-hidden />
           <span className="text-base font-bold">{t('home.openBills', { count: openBillsCount })}</span>
         </Link>
       )}
@@ -237,12 +237,11 @@ export default function Dashboard() {
             key={tile.to}
             to={tile.to}
             className={cn(
-              'rounded-3xl p-4 min-h-[128px] flex flex-col items-center justify-center gap-2 text-center shadow-sm active:scale-95 transition-transform hover:-translate-y-0.5 animate-rise',
-              tile.color,
+              'rounded-3xl p-4 min-h-[128px] flex flex-col items-center justify-center gap-2 text-center border bg-card text-foreground shadow-sm active:scale-95 transition-transform hover:-translate-y-0.5 animate-rise',
             )}
             style={{ animationDelay: `${120 + i * 60}ms` }}
           >
-            <span className="flex items-center justify-center w-16 h-16 rounded-2xl bg-white/70 dark:bg-white/10">
+            <span className="flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary">
               <Icon className="w-9 h-9" strokeWidth={2} aria-hidden />
             </span>
             <span className="text-base font-extrabold leading-tight">{t(tile.labelKey)}</span>

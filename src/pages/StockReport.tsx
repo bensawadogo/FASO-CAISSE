@@ -216,7 +216,7 @@ export default function StockReport() {
       {lowStockProducts.length > 0 && (
         <Card className="border-0 shadow-sm border-warning/50">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-1.5 text-warning">
+            <CardTitle className="text-sm flex items-center gap-1.5 text-foreground">
               <AlertTriangle className="w-4 h-4" />
               {t('stockReport.lowStock.title', { count: lowStockProducts.length })}
             </CardTitle>
@@ -225,7 +225,7 @@ export default function StockReport() {
             {lowStockProducts.slice(0, 5).map(p => (
               <div key={p.id} className="flex items-center justify-between">
                 <span className="text-sm truncate flex-1">{p.name}</span>
-                <span className="text-sm font-bold text-warning">{p.stock} {p.unit}</span>
+                <span className="text-sm font-bold text-foreground">{p.stock} {p.unit}</span>
               </div>
             ))}
             {lowStockProducts.length > 5 && (

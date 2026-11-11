@@ -77,7 +77,7 @@ export default function ExpenseCategoriesSettings() {
             <Button variant="ghost" size="icon" className="h-8 w-8"><ChevronLeft className="w-4 h-4" /></Button>
           </Link>
           <h1 className="text-xl font-bold flex items-center gap-2">
-            <Wallet className="w-5 h-5 text-warning" />
+            <Wallet className="w-5 h-5 text-foreground" />
             {t('expenseCategory.title')}
           </h1>
         </div>

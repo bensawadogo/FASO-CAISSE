@@ -148,7 +148,7 @@ export default function DebtsPage() {
       {(debts?.length ?? 0) === 0 ? (
         /* Aucune dette encore : on explique, avec un seul bouton */
         <div className="rounded-3xl border bg-card p-6 text-center space-y-4 animate-rise">
-          <div className="mx-auto w-20 h-20 rounded-3xl bg-rose-100 text-rose-900 flex items-center justify-center">
+          <div className="mx-auto w-20 h-20 rounded-3xl bg-primary/10 text-primary flex items-center justify-center">
             <Smile className="w-10 h-10" aria-hidden />
           </div>
           <p className="text-xl font-extrabold">{t('debts.firstTitle')}</p>
@@ -184,9 +184,9 @@ export default function DebtsPage() {
       ) : (
         <>
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-warning/10 p-4 rounded-2xl">
+        <div className="bg-muted/60 p-4 rounded-2xl">
           <p className="text-sm text-muted-foreground">{t('debts.summary.totalReceivable')}</p>
-          <p className="text-2xl font-black text-warning tabular-nums">{rp(totalReceivable)}</p>
+          <p className="text-2xl font-black text-foreground tabular-nums">{rp(totalReceivable)}</p>
         </div>
         <div className="bg-muted/50 p-4 rounded-2xl">
           <p className="text-sm text-muted-foreground">{t('debts.summary.activeDebts')}</p>
@@ -255,7 +255,7 @@ export default function DebtsPage() {
                       </div>
                       <div className="text-right">
                         <p className="text-sm text-muted-foreground">{t('debts.labels.remaining')}</p>
-                        <p className={`text-base font-black ${debt.status === 'paid' ? 'text-success' : 'text-warning'}`}>{rp(debt.remainingAmount)}</p>
+                        <p className={`text-base font-black ${debt.status === 'paid' ? 'text-success' : 'text-foreground'}`}>{rp(debt.remainingAmount)}</p>
                       </div>
                     </div>
                   </button>
@@ -305,7 +305,7 @@ export default function DebtsPage() {
                     </div>
                     <div className="rounded-lg border p-3">
                       <p className="text-sm text-muted-foreground">{t('debts.labels.remaining')}</p>
-                      <p className="text-lg font-black text-warning">{rp(selectedDebt.remainingAmount)}</p>
+                      <p className="text-lg font-black text-foreground">{rp(selectedDebt.remainingAmount)}</p>
                     </div>
                   </div>
 
@@ -346,9 +346,9 @@ export default function DebtsPage() {
             <DialogTitle>{t('debts.paymentDialog.title')}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-2">
-            <div className="rounded-lg bg-warning/10 p-3 flex justify-between items-center">
+            <div className="rounded-lg bg-muted/60 p-3 flex justify-between items-center">
               <span className="text-sm">{t('debts.paymentDialog.remainingDebt')}</span>
-              <span className="font-bold text-warning">{rp(selectedDebt?.remainingAmount ?? 0)}</span>
+              <span className="font-bold text-foreground">{rp(selectedDebt?.remainingAmount ?? 0)}</span>
             </div>
             <div className="space-y-1.5">
               <Label>{t('debts.paymentDialog.amountLabel')}</Label>

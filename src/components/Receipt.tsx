@@ -348,7 +348,7 @@ export default function Receipt({ open, onClose, transaction, items, storeSettin
             <span className="text-[9px]">{t('receipt.print')}</span>
           </Button>
           <Button variant="outline" className="flex flex-col items-center gap-1 h-auto py-3 px-1" onClick={handlePrintKitchenTicket} disabled={generating}>
-            <Utensils className="w-4 h-4 text-orange-600" />
+            <Utensils className="w-4 h-4 text-muted-foreground" />
             <span className="text-[9px]">{t('receipt.printKitchen')}</span>
           </Button>
         </div>

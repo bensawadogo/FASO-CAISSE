@@ -44,13 +44,13 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
       icon: Package,
       title: t('slides.stock.title'),
       description: t('slides.stock.description'),
-      color: 'text-accent bg-accent/10',
+      color: 'text-primary bg-primary/10',
     },
     {
       icon: Shield,
       title: t('slides.data.title'),
       description: t('slides.data.description'),
-      color: 'text-warning bg-warning/10',
+      color: 'text-foreground bg-muted/60',
     },
   ], [t]);
   // Web/PWA: tutorial slides (0-3), install (4), store setup (5)
@@ -497,7 +497,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               {/* Dummy data toggle */}
               <div className="flex items-center justify-between p-3 rounded-xl bg-muted/50 border border-border">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-accent/10 text-accent flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                     <Database className="w-4 h-4" />
                   </div>
                   <div>

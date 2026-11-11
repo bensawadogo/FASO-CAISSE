@@ -249,9 +249,9 @@ export default function CustomersPage() {
                       <p className="text-[10px] text-muted-foreground">{t('customers.viewDialog.summary.totalSpent')}</p>
                       <p className="text-sm font-bold text-primary">{totalSpent.toLocaleString(numberLocale)} {currencySymbol}</p>
                     </div>
-                    <div className="rounded-xl bg-warning/10 p-3">
+                    <div className="rounded-xl bg-muted/60 p-3">
                       <p className="text-[10px] text-muted-foreground">{t('customers.viewDialog.summary.remainingDebt')}</p>
-                      <p className="text-sm font-bold text-warning">{remainingDebt.toLocaleString(numberLocale)} {currencySymbol}</p>
+                      <p className="text-sm font-bold text-foreground">{remainingDebt.toLocaleString(numberLocale)} {currencySymbol}</p>
                     </div>
                   </div>
                 );
@@ -291,10 +291,10 @@ export default function CustomersPage() {
                           <div className="flex items-center gap-2 min-w-0">
                             <Badge variant="secondary" className="text-[10px] shrink-0">{tx.receiptNumber}</Badge>
                             {tx.status === 'open' && (
-                              <Badge className="text-[9px] bg-warning/15 text-warning shrink-0">{t('transactionHistory.badges.open')}</Badge>
+                              <Badge className="text-[9px] bg-muted text-foreground shrink-0">{t('transactionHistory.badges.open')}</Badge>
                             )}
                             {debts?.some((debt) => debt.transactionId === tx.id && debt.status !== 'paid') && (
-                              <Badge className="text-[9px] bg-warning/15 text-warning shrink-0">{t('transactionHistory.badges.debt')}</Badge>
+                              <Badge className="text-[9px] bg-muted text-foreground shrink-0">{t('transactionHistory.badges.debt')}</Badge>
                             )}
                           </div>
                           <span className="text-sm font-bold text-primary shrink-0">{tx.total.toLocaleString(numberLocale)} {currencySymbol}</span>

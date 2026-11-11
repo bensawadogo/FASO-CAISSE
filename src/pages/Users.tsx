@@ -258,7 +258,7 @@ export default function UsersPage() {
               <div className="flex items-start gap-3">
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                    user.role === 'owner' ? 'bg-primary/10 text-primary' : 'bg-accent/10 text-accent'
+                    user.role === 'owner' ? 'bg-primary/10 text-primary' : 'bg-primary/10 text-primary'
                   }`}
                 >
                   {user.role === 'owner' ? <ShieldCheck className="w-5 h-5" /> : <UserCircle2 className="w-5 h-5" />}

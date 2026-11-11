@@ -319,7 +319,7 @@ export default function Pengaturan() {
       {multiUserEnabled && currentUser ? (
         <Card className="border-0 shadow-sm">
           <CardContent className="p-4 flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${currentUser.role === 'owner' ? 'bg-primary/10 text-primary' : 'bg-accent/10 text-accent'}`}>
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${currentUser.role === 'owner' ? 'bg-primary/10 text-primary' : 'bg-primary/10 text-primary'}`}>
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
@@ -367,7 +367,7 @@ export default function Pengaturan() {
         {can('manage_store_settings') && (
           <Card className="border-0 shadow-sm mb-2">
             <CardContent className="p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
+              <div className="w-9 h-9 rounded-lg bg-muted text-foreground flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
               <div className="flex-1">
                 <p className="text-base font-semibold">{t('masterData.allowDebt.title')}</p>
                 <p className="text-sm text-muted-foreground">{t('masterData.allowDebt.description')}</p>
@@ -462,7 +462,7 @@ export default function Pengaturan() {
           <Link to="/supplier">
             <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
               <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Truck className="w-4 h-4" /></div>
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Truck className="w-4 h-4" /></div>
                 <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.supplier.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.supplier.description')}</p></div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground" />
               </CardContent>
@@ -484,7 +484,7 @@ export default function Pengaturan() {
           <Link to="/debts">
             <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
               <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
+                <div className="w-9 h-9 rounded-lg bg-muted text-foreground flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
                 <div className="flex-1">
                   <p className="text-base font-semibold">{t('transactionsAndStock.debts.title')}</p>
                   <p className="text-sm text-muted-foreground">{t('transactionsAndStock.debts.description', { count: activeDebts?.length ?? 0 })}</p>
@@ -508,7 +508,7 @@ export default function Pengaturan() {
             <Link to="/stock-out">
               <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
                 <CardContent className="p-3 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center"><ArrowUpFromLine className="w-4 h-4" /></div>
+                  <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><ArrowUpFromLine className="w-4 h-4" /></div>
                   <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.stockOut.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.stockOut.description')}</p></div>
                   <ChevronRight className="w-4 h-4 text-muted-foreground" />
                 </CardContent>
@@ -520,7 +520,7 @@ export default function Pengaturan() {
           <Link to="/expenses">
             <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
               <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
+                <div className="w-9 h-9 rounded-lg bg-muted text-foreground flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
                 <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.expenses.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.expenses.description')}</p></div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground" />
               </CardContent>
@@ -613,7 +613,7 @@ export default function Pengaturan() {
           <Link to="/settings/product-category" className="block">
             <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
               <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Tag className="w-4 h-4" /></div>
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Tag className="w-4 h-4" /></div>
                 <div className="flex-1"><p className="text-base font-semibold">{t('masterData.productCategory.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.productCategory.description', { count: categories?.length ?? 0 })}</p></div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground" />
               </CardContent>
@@ -625,7 +625,7 @@ export default function Pengaturan() {
           <Link to="/settings/expense-category" className="block">
             <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
               <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
+                <div className="w-9 h-9 rounded-lg bg-muted text-foreground flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
                 <div className="flex-1"><p className="text-base font-semibold">{t('masterData.expenseCategory.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.expenseCategory.description', { count: expenseCategories?.length ?? 0 })}</p></div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground" />
               </CardContent>
@@ -671,7 +671,7 @@ export default function Pengaturan() {
           <Link to="/settings/theme" className="block">
             <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
               <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Palette className="w-4 h-4" /></div>
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Palette className="w-4 h-4" /></div>
                 <div className="flex-1"><p className="text-base font-semibold">{t('masterData.theme.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.theme.description')}</p></div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground" />
               </CardContent>
@@ -917,7 +917,7 @@ export default function Pengaturan() {
                 className="h-11 font-mono text-center tracking-widest"
               />
             </div>
-            <div className="bg-warning/10 border border-warning/30 rounded-xl p-3 text-xs text-foreground">
+            <div className="bg-muted/60 border border-warning/30 rounded-xl p-3 text-xs text-foreground">
               <p className="font-semibold mb-1">{t('employees.activateDialog.warningTitle')}</p>
               <p className="text-muted-foreground">
                 {t('employees.activateDialog.warningText')}

@@ -284,7 +284,7 @@ export default function Laporan() {
         </Card>
         <Card className="border-0 shadow-sm">
           <CardContent className="p-3 text-center">
-            <TrendingUp className="w-4 h-4 mx-auto text-accent mb-1" />
+            <TrendingUp className="w-4 h-4 mx-auto text-primary mb-1" />
             <p className="text-sm font-bold">{rp(totalProfit)}</p>
             <p className="text-[10px] text-muted-foreground">{t('summary.profit')}</p>
           </CardContent>
@@ -375,7 +375,7 @@ export default function Laporan() {
             <span className="font-semibold">{marginPercent.toFixed(1)}%</span>
           </div>
           {totalExpenses > 0 && (
-            <div className={`flex justify-between items-center text-sm ${includeExpenses ? 'text-warning' : 'text-muted-foreground'}`}>
+            <div className={`flex justify-between items-center text-sm ${includeExpenses ? 'text-foreground' : 'text-muted-foreground'}`}>
               <div className="flex items-center gap-2">
                 <Wallet className="w-3.5 h-3.5" />
                 <span>{t('pl.operationalExpenses')}{!includeExpenses ? t('pl.notIncluded') : ''}</span>

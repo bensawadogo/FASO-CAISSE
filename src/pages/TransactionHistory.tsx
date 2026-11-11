@@ -339,7 +339,7 @@ export default function TransactionHistory() {
                     onClick={() => openDetail(tx)}
                   >
                     <CardContent className="p-3 flex items-center gap-3">
-                      <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center shrink-0', tx.status === 'open' ? 'bg-warning/10 text-warning' : 'bg-primary/10 text-primary')}>
+                      <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center shrink-0', tx.status === 'open' ? 'bg-muted text-foreground' : 'bg-primary/10 text-primary')}>
                         {tx.status === 'open' ? <ShoppingCart className="w-4 h-4" /> : <ReceiptIcon className="w-4 h-4" />}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -347,9 +347,9 @@ export default function TransactionHistory() {
                           <div className="flex items-center gap-1.5">
                             <p className="text-xs font-mono text-muted-foreground truncate">{tx.receiptNumber}</p>
                             {tx.status === 'open' ? (
-                              <Badge variant="secondary" className="text-[9px] h-4 px-1.5 bg-warning/20 text-warning border-warning/30">{t('transactionHistory.badges.open')}</Badge>
+                              <Badge variant="secondary" className="text-[9px] h-4 px-1.5 bg-warning/20 text-foreground border-warning/30">{t('transactionHistory.badges.open')}</Badge>
                             ) : getDebt(tx.id)?.status !== undefined && getDebt(tx.id)?.status !== 'paid' ? (
-                              <Badge variant="secondary" className="text-[9px] h-4 px-1.5 bg-warning/20 text-warning border-warning/30">{t('transactionHistory.badges.debt')}</Badge>
+                              <Badge variant="secondary" className="text-[9px] h-4 px-1.5 bg-warning/20 text-foreground border-warning/30">{t('transactionHistory.badges.debt')}</Badge>
                             ) : (
                               <Badge variant="secondary" className="text-[9px] h-4 px-1.5 bg-success/20 text-success border-success/30">{t('transactionHistory.badges.paid')}</Badge>
                             )}
@@ -393,7 +393,7 @@ export default function TransactionHistory() {
               <div className="bg-muted/50 rounded-xl p-3 space-y-1">
                 <div className="flex justify-between text-xs">
                   <span className="text-muted-foreground">{t('transactionHistory.detail.status.label')}</span>
-                  <span className={cn('font-semibold', selectedTx.status === 'open' ? 'text-warning' : 'text-success')}>
+                  <span className={cn('font-semibold', selectedTx.status === 'open' ? 'text-foreground' : 'text-success')}>
                     {selectedTx.status === 'open' ? t('transactionHistory.detail.status.open') : t('transactionHistory.detail.status.paid')}
                   </span>
                 </div>
@@ -455,7 +455,7 @@ export default function TransactionHistory() {
                         {item.discountAmount > 0 && ` (${t('transactionHistory.detail.discount', { amount: rp(item.discountAmount) })})`}
                       </p>
                       {item.notes && (
-                        <p className="text-xs text-accent mt-0.5 inline-flex items-center gap-1"><StickyNote className="w-3 h-3" />{item.notes}</p>
+                        <p className="text-xs text-primary mt-0.5 inline-flex items-center gap-1"><StickyNote className="w-3 h-3" />{item.notes}</p>
                       )}
                     </div>
                     <p className="text-sm font-semibold">{rp(item.subtotal)}</p>
@@ -481,7 +481,7 @@ export default function TransactionHistory() {
                 {getDebt(selectedTx.id) && (
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">{t('transactionHistory.detail.remainingDebt')}</span>
-                    <span className={getDebt(selectedTx.id)?.status === 'paid' ? 'text-success font-medium' : 'text-warning font-medium'}>
+                    <span className={getDebt(selectedTx.id)?.status === 'paid' ? 'text-success font-medium' : 'text-foreground font-medium'}>
                       {rp(getDebt(selectedTx.id)?.remainingAmount ?? 0)}
                     </span>
                   </div>
@@ -504,7 +504,7 @@ export default function TransactionHistory() {
                     </div>
                   </>
                 ) : (
-                  <p className="text-xs text-warning italic">{t('transactionHistory.detail.unpaidBill')}</p>
+                  <p className="text-xs text-foreground italic">{t('transactionHistory.detail.unpaidBill')}</p>
                 )}
               </div>
 
