@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { useRef, useState } from 'react';
 import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
@@ -68,7 +69,7 @@ export default function KitchenTicket({ open, onClose, transaction, items, store
       toast.success(t('receipt.toast.downloadSuccess'));
     } catch (err) {
       console.error(err);
-      toast.error('Gagal mengunduh tiket dapur');
+      toast.error(i18n.t('settings:messages.kitchenTicketFailed'));
     }
   };
 

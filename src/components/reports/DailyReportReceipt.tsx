@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { useRef, useState } from 'react';
 import html2canvas from 'html2canvas';
 import { Download, Share2, Printer } from 'lucide-react';
@@ -61,7 +62,7 @@ export default function DailyReportReceipt({ open, onClose, data }: DailyReportR
       toast.success(t('dailyReceipt.downloadSuccess'));
     } catch (err) {
       console.error(err);
-      toast.error('Gagal mengunduh laporan');
+      toast.error(i18n.t('settings:messages.reportFailed'));
     }
   };
 

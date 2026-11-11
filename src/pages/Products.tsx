@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, isStockManaged, type Product, type Category } from '@/lib/db';
 import { useState, useRef } from 'react';
@@ -304,13 +305,13 @@ export default function Produk() {
       await downloadOrShareFile(buffer as ArrayBuffer, {
         fileName: 'Template_Import_Produk.xlsx',
         mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        dialogTitle: 'Simpan / Bagikan Template',
-        shareTitle: 'Template Import Produk',
+        dialogTitle: i18n.t('settings:messages.templateDialog'),
+        shareTitle: i18n.t('settings:messages.templateShareTitle'),
       });
-      toast.success('Template berhasil diunduh!');
+      toast.success(i18n.t('settings:messages.templateDone'));
     } catch (err) {
       console.error(err);
-      toast.error('Gagal mengunduh template');
+      toast.error(i18n.t('settings:messages.templateFailed'));
     }
   };
 
@@ -335,7 +336,7 @@ export default function Produk() {
 
           const worksheet = workbook.worksheets[0];
           if (!worksheet) {
-            toast.error('File Excel kosong atau tidak valid.');
+            toast.error(i18n.t('settings:messages.excelEmpty'));
             setIsValidating(false);
             return;
           }
@@ -477,7 +478,7 @@ export default function Produk() {
             let trackStock = true;
             if (trackStockStr) {
               const lower = trackStockStr.toLowerCase();
-              if (lower === 'tidak' || lower === 'no' || lower === 'false' || lower === '0' || lower === 'salah') {
+              if (lower === 'non' || lower === 'no' || lower === 'false' || lower === '0' || lower === 'salah') {
                 trackStock = false;
               }
             }
@@ -507,20 +508,20 @@ export default function Produk() {
           setIsValidating(false);
         } catch (err) {
           console.error(err);
-          toast.error('Gagal membaca file Excel.');
+          toast.error(i18n.t('settings:messages.excelReadFailed'));
           setIsValidating(false);
         }
       };
 
       reader.onerror = () => {
-        toast.error('Gagal membaca file.');
+        toast.error(i18n.t('settings:messages.fileReadFailed'));
         setIsValidating(false);
       };
 
       reader.readAsArrayBuffer(file);
     } catch (err) {
       console.error(err);
-      toast.error('Gagal memproses file.');
+      toast.error(i18n.t('settings:messages.fileProcessFailed'));
       setIsValidating(false);
     }
   };
@@ -528,7 +529,7 @@ export default function Produk() {
   const handleSaveImport = async () => {
     const validRows = importRows.filter(r => r.isValid);
     if (validRows.length === 0) {
-      toast.error('Tidak ada data valid yang bisa disimpan.');
+      toast.error(i18n.t('settings:messages.noValidRows'));
       return;
     }
 
@@ -569,7 +570,7 @@ export default function Produk() {
       setImportFile(null);
     } catch (err) {
       console.error(err);
-      toast.error('Gagal menyimpan produk ke database.');
+      toast.error(i18n.t('settings:messages.saveProductsFailed'));
     }
   };
 

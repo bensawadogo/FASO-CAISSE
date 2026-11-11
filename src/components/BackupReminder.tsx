@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { X, Download } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -88,15 +89,15 @@ export async function exportBackupData() {
 
       // Share the written file using Android system share dialog
       await Share.share({
-        title: 'Backup FreeKasir',
-        text: 'File backup data FreeKasir (JSON)',
+        title: i18n.t('settings:backupReminder.shareTitle'),
+        text: i18n.t('settings:backupReminder.shareText'),
         url: result.uri,
-        dialogTitle: 'Simpan / Bagikan Backup',
+        dialogTitle: i18n.t('settings:backupReminder.shareDialogTitle'),
       });
 
-      toast.success('Backup berhasil dibuat!');
+      toast.success(i18n.t('settings:backupReminder.successCreated'));
     } catch {
-      toast.error('Gagal membuat / membagikan file backup');
+      toast.error(i18n.t('settings:backupReminder.errorCreateShare'));
     }
   } else {
     const blob = new Blob([jsonString], { type: 'application/json' });
@@ -106,7 +107,7 @@ export async function exportBackupData() {
     a.download = fileName;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success('Backup berhasil diunduh');
+    toast.success(i18n.t('settings:backupReminder.successDownloaded'));
   }
 
   // Update last backup time

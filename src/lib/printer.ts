@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { Capacitor } from '@capacitor/core';
 import { format } from 'date-fns';
 import type { Transaction, StoreSettings, TransactionItemRecord } from './db';
@@ -71,7 +72,7 @@ export const listPairedBluetoothDevices = async (): Promise<BluetoothPrinter[]> 
           err => reject(new Error(err)),
         );
       },
-      () => reject(new Error('Bluetooth tidak aktif')),
+      () => reject(new Error(i18n.t('settings:messages.bluetoothOff'))),
     );
   });
 };
@@ -352,31 +353,31 @@ export const printRawNativeBluetooth = async (
   toast: { info: (m: string) => void; success: (m: string) => void; error: (m: string) => void }
 ): Promise<boolean> => {
   if (!window.bluetoothSerial) {
-    toast.error('Plugin Bluetooth tidak tersedia.');
+    toast.error(i18n.t('settings:messages.bluetoothMissing'));
     return false;
   }
 
   const defaultPrinter = getDefaultBluetoothPrinter();
   if (!defaultPrinter) {
-    toast.error('Printer default belum dipilih. Silakan atur printer di menu Pengaturan terlebih dahulu.');
+    toast.error(i18n.t('settings:messages.printerDefaultMissing'));
     return false;
   }
 
   return new Promise((resolve) => {
     window.bluetoothSerial?.isEnabled(
       () => {
-        toast.info('Mencari printer Bluetooth berpasangan...');
+        toast.info(i18n.t('settings:messages.searchingPrinters'));
         window.bluetoothSerial?.list(
           async (devices) => {
             if (devices.length === 0) {
-              toast.error('Tidak ada printer Bluetooth yang dipasangkan (paired). Hubungkan di Pengaturan Android dulu.');
+              toast.error(i18n.t('settings:messages.noPairedPrinter'));
               resolve(false);
               return;
             }
 
             const printer = devices.find(d => d.address === defaultPrinter.address);
             if (!printer) {
-              toast.error(`Printer "${defaultPrinter.name}" tidak terdeteksi. Pastikan printer menyala dan terhubung.`);
+              toast.error(i18n.t('settings:messages.printerNotFound', { name: defaultPrinter.name }));
               resolve(false);
               return;
             }
@@ -385,7 +386,7 @@ export const printRawNativeBluetooth = async (
             window.bluetoothSerial?.connect(
               printer.address,
               () => {
-                toast.info('Mencetak...');
+                toast.info(i18n.t('settings:messages.printing'));
                 const data = typeof rawText === 'string'
                   ? new TextEncoder().encode(rawText)
                   : rawText;
@@ -393,31 +394,31 @@ export const printRawNativeBluetooth = async (
                 window.bluetoothSerial?.write(
                   data,
                   () => {
-                    toast.success('Berhasil dicetak!');
+                    toast.success(i18n.t('settings:messages.printed'));
                     window.bluetoothSerial?.disconnect(() => {}, () => {});
                     resolve(true);
                   },
                   (err) => {
-                    toast.error(`Gagal mencetak: ${err}`);
+                    toast.error(i18n.t('settings:messages.printFailed', { error: String(err) }));
                     window.bluetoothSerial?.disconnect(() => {}, () => {});
                     resolve(false);
                   }
                 );
               },
               (err) => {
-                toast.error(`Koneksi gagal: ${err}`);
+                toast.error(i18n.t('settings:messages.connectFailed', { error: String(err) }));
                 resolve(false);
               }
             );
           },
           (err) => {
-            toast.error(`Gagal mendapatkan daftar printer: ${err}`);
+            toast.error(i18n.t('settings:messages.listFailed', { error: String(err) }));
             resolve(false);
           }
         );
       },
       () => {
-        toast.error('Bluetooth tidak aktif. Silakan aktifkan Bluetooth.');
+        toast.error(i18n.t('settings:messages.bluetoothOff'));
         resolve(false);
       }
     );

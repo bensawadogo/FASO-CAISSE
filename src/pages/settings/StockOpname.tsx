@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -143,7 +144,7 @@ export default function StockOpnamePage() {
       toast.success(t('stockOpname.toast.draftStarted'));
     } catch (err) {
       console.error(err);
-      toast.error('Gagal memulai sesi stock opname');
+      toast.error(i18n.t('settings:messages.opnameStartFailed'));
     }
   };
 
@@ -253,13 +254,13 @@ export default function StockOpnamePage() {
       await downloadOrShareFile(buffer as ArrayBuffer, {
         fileName,
         mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        dialogTitle: 'Simpan / Bagikan Templat',
+        dialogTitle: i18n.t('settings:messages.templateDialog'),
         shareTitle: 'Templat Stock Opname',
       });
-      toast.success('Templat Excel berhasil diunduh');
+      toast.success(i18n.t('settings:messages.templateDone'));
     } catch (err) {
       console.error(err);
-      toast.error('Gagal mengunduh templat');
+      toast.error(i18n.t('settings:messages.templateFailed'));
     }
   };
 
@@ -338,10 +339,10 @@ export default function StockOpnamePage() {
         });
         setActiveOpname(null);
         setDraftItems([]);
-        toast.info('Sesi stock opname dibatalkan');
+        toast.info(i18n.t('settings:messages.opnameCancelled'));
       } catch (err) {
         console.error(err);
-        toast.error('Gagal membatalkan sesi');
+        toast.error(i18n.t('settings:messages.opnameCancelFailed'));
       }
     }
   };
@@ -434,7 +435,7 @@ export default function StockOpnamePage() {
       setHistoryDetailOpen(true);
     } catch (err) {
       console.error(err);
-      toast.error('Gagal membaca detail riwayat');
+      toast.error(i18n.t('settings:messages.opnameDetailFailed'));
     }
   };
 

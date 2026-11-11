@@ -3,8 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
-import { ArrowLeft, Banknote, CheckCircle2, ChevronRight, CreditCard, Receipt, Search, UserRound } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowLeft, Banknote, ChevronRight, HandCoins, Receipt, Search, ShoppingCart, UserRound, ListChecks, Smile } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { db, type Debt } from '@/lib/db';
 import { useAuth } from '@/hooks/use-auth';
@@ -47,6 +47,7 @@ export default function DebtsPage() {
   const payments = useLiveQuery(() => db.debtPayments.orderBy('date').reverse().toArray());
   const transactions = useLiveQuery(() => db.transactions.toArray());
   const paymentMethods = useLiveQuery(() => db.paymentMethods.toArray());
+  const storeSettings = useLiveQuery(() => db.storeSettings.toCollection().first());
 
   const txById = useMemo(
     () => new Map((transactions ?? []).map((tx) => [tx.id, tx])),
@@ -66,6 +67,7 @@ export default function DebtsPage() {
     return <LockedPage title={t('debts.locked.title')} permissionLabel={t('debts.locked.permissionLabel')} />;
   }
 
+  if (debts === undefined) return null; // chargement
   const activeDebts = debts?.filter((debt) => debt.status !== 'paid') ?? [];
   const totalReceivable = activeDebts.reduce((sum, debt) => sum + debt.remainingAmount, 0);
   const filteredDebts = (debts ?? []).filter((debt) => {
@@ -132,39 +134,77 @@ export default function DebtsPage() {
   };
 
   return (
-    <div className="px-4 pt-6 pb-4 space-y-4">
+    <div className="px-4 pt-6 pb-4 space-y-4 max-w-lg mx-auto">
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(-1)}>
-          <ArrowLeft className="w-4 h-4" />
+        <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate(-1)} aria-label={t('debts.back')}>
+          <ArrowLeft className="w-6 h-6" />
         </Button>
-        <h1 className="text-xl font-bold flex items-center gap-2">
-          <CreditCard className="w-5 h-5 text-primary" />
+        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+          <HandCoins className="w-6 h-6 text-primary" />
           {t('debts.title')}
         </h1>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        <div className="bg-warning/10 p-3 rounded-lg">
-          <p className="text-[10px] text-muted-foreground">{t('debts.summary.totalReceivable')}</p>
-          <p className="text-lg font-bold text-warning">{rp(totalReceivable)}</p>
+      {(debts?.length ?? 0) === 0 ? (
+        /* Aucune dette encore : on explique, avec un seul bouton */
+        <div className="rounded-3xl border bg-card p-6 text-center space-y-4 animate-rise">
+          <div className="mx-auto w-20 h-20 rounded-3xl bg-rose-100 text-rose-900 flex items-center justify-center">
+            <Smile className="w-10 h-10" aria-hidden />
+          </div>
+          <p className="text-xl font-extrabold">{t('debts.firstTitle')}</p>
+          <p className="text-base text-muted-foreground">{t('debts.firstHow')}</p>
+          <ol className="text-left text-base space-y-2 max-w-xs mx-auto">
+            {(['step1', 'step2', 'step3'] as const).map((k, i) => (
+              <li key={k} className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-sm font-bold">{i + 1}</span>
+                <span>{t(`debts.${k}`)}</span>
+              </li>
+            ))}
+          </ol>
+          {storeSettings && storeSettings.allowDebt === false && (
+            <Button
+              variant="outline"
+              className="w-full h-12 text-base font-bold"
+              onClick={async () => {
+                if (storeSettings.id) await db.storeSettings.update(storeSettings.id, { allowDebt: true });
+                toast.success(t('debts.enabled'));
+              }}
+            >
+              <ListChecks className="w-5 h-5 mr-2" />
+              {t('debts.enable')}
+            </Button>
+          )}
+          <Button asChild className="w-full h-14 text-lg font-extrabold bg-green-600 hover:bg-green-700 text-white">
+            <Link to="/cashier">
+              <ShoppingCart className="w-6 h-6 mr-2" />
+              {t('debts.goSell')}
+            </Link>
+          </Button>
         </div>
-        <div className="bg-muted/50 p-3 rounded-lg">
-          <p className="text-[10px] text-muted-foreground">{t('debts.summary.activeDebts')}</p>
-          <p className="text-lg font-bold">{activeDebts.length}</p>
+      ) : (
+        <>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="bg-warning/10 p-4 rounded-2xl">
+          <p className="text-sm text-muted-foreground">{t('debts.summary.totalReceivable')}</p>
+          <p className="text-2xl font-black text-warning tabular-nums">{rp(totalReceivable)}</p>
+        </div>
+        <div className="bg-muted/50 p-4 rounded-2xl">
+          <p className="text-sm text-muted-foreground">{t('debts.summary.activeDebts')}</p>
+          <p className="text-2xl font-black tabular-nums">{activeDebts.length}</p>
         </div>
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         <Input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t('debts.searchPlaceholder')}
-          className="pl-9 h-10"
+          className="pl-10 h-12 text-base"
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1">
         {([
           ['active', t('debts.filters.active')],
           ['paid', t('debts.filters.paid')],
@@ -174,7 +214,7 @@ export default function DebtsPage() {
             key={value}
             type="button"
             onClick={() => setFilter(value)}
-            className={`h-9 rounded-md text-xs font-semibold transition-colors ${filter === value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground'}`}
+            className={`h-11 rounded-lg text-base font-bold transition-colors ${filter === value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground'}`}
           >
             {label}
           </button>
@@ -183,8 +223,8 @@ export default function DebtsPage() {
 
       {filteredDebts.length === 0 ? (
         <div className="text-center py-12">
-          <CheckCircle2 className="w-12 h-12 mx-auto text-muted-foreground/30 mb-3" />
-          <p className="text-sm text-muted-foreground">{t('debts.empty')}</p>
+          <Smile className="w-12 h-12 mx-auto text-muted-foreground/40 mb-3" />
+          <p className="text-base text-muted-foreground">{t('debts.empty')}</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -192,36 +232,36 @@ export default function DebtsPage() {
             const tx = txById.get(debt.transactionId);
             const paid = debt.originalAmount - debt.remainingAmount;
             return (
-              <Card key={debt.id} className="border-0 shadow-sm">
-                <CardContent className="p-3">
+              <Card key={debt.id} className="border-0 shadow-sm animate-rise">
+                <CardContent className="p-4">
                   <button type="button" className="w-full text-left" onClick={() => setSelectedDebt(debt)}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold truncate">{debt.customerName}</p>
-                        <p className="text-[10px] text-muted-foreground mt-0.5">
+                        <p className="text-lg font-bold truncate">{debt.customerName}</p>
+                        <p className="text-sm text-muted-foreground mt-0.5">
                           {tx?.receiptNumber ?? '-'} · {format(new Date(debt.createdAt), 'dd MMM yyyy, HH:mm', { locale: dateLocale })}
                         </p>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                      <ChevronRight className="w-5 h-5 text-muted-foreground shrink-0" />
                     </div>
                     <div className="grid grid-cols-3 gap-2 mt-3">
                       <div>
-                        <p className="text-[9px] text-muted-foreground">{t('debts.labels.originalAmount')}</p>
-                        <p className="text-xs font-semibold">{rp(debt.originalAmount)}</p>
+                        <p className="text-sm text-muted-foreground">{t('debts.labels.originalAmount')}</p>
+                        <p className="text-base font-semibold">{rp(debt.originalAmount)}</p>
                       </div>
                       <div>
-                        <p className="text-[9px] text-muted-foreground">{t('debts.labels.paid')}</p>
-                        <p className="text-xs font-semibold text-success">{rp(paid)}</p>
+                        <p className="text-sm text-muted-foreground">{t('debts.labels.paid')}</p>
+                        <p className="text-base font-semibold text-success">{rp(paid)}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-[9px] text-muted-foreground">{t('debts.labels.remaining')}</p>
-                        <p className={`text-xs font-bold ${debt.status === 'paid' ? 'text-success' : 'text-warning'}`}>{rp(debt.remainingAmount)}</p>
+                        <p className="text-sm text-muted-foreground">{t('debts.labels.remaining')}</p>
+                        <p className={`text-base font-black ${debt.status === 'paid' ? 'text-success' : 'text-warning'}`}>{rp(debt.remainingAmount)}</p>
                       </div>
                     </div>
                   </button>
                   {debt.status !== 'paid' && (
-                    <Button className="w-full h-9 mt-3" onClick={() => openPayment(debt)}>
-                      <Banknote className="w-4 h-4 mr-2" />
+                    <Button className="w-full h-12 mt-3 text-base font-bold" onClick={() => openPayment(debt)}>
+                      <Banknote className="w-5 h-5 mr-2" />
                       {t('debts.recordPayment')}
                     </Button>
                   )}
@@ -230,6 +270,8 @@ export default function DebtsPage() {
             );
           })}
         </div>
+      )}
+        </>
       )}
 
       <Sheet open={!!selectedDebt && !paymentOpen} onOpenChange={(open) => { if (!open) setSelectedDebt(null); }}>
@@ -258,25 +300,25 @@ export default function DebtsPage() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="rounded-lg border p-3">
-                      <p className="text-[10px] text-muted-foreground">{t('debts.labels.originalAmount')}</p>
-                      <p className="text-base font-bold">{rp(selectedDebt.originalAmount)}</p>
+                      <p className="text-sm text-muted-foreground">{t('debts.labels.originalAmount')}</p>
+                      <p className="text-lg font-bold">{rp(selectedDebt.originalAmount)}</p>
                     </div>
                     <div className="rounded-lg border p-3">
-                      <p className="text-[10px] text-muted-foreground">{t('debts.labels.remaining')}</p>
-                      <p className="text-base font-bold text-warning">{rp(selectedDebt.remainingAmount)}</p>
+                      <p className="text-sm text-muted-foreground">{t('debts.labels.remaining')}</p>
+                      <p className="text-lg font-black text-warning">{rp(selectedDebt.remainingAmount)}</p>
                     </div>
                   </div>
 
                   <div className="space-y-2">
                     <p className="text-sm font-semibold">{t('debts.detail.paymentHistory')}</p>
                     {debtPayments.length === 0 ? (
-                      <p className="text-xs text-muted-foreground py-4 text-center">{t('debts.detail.noInstallments')}</p>
+                      <p className="text-base text-muted-foreground py-4 text-center">{t('debts.detail.noInstallments')}</p>
                     ) : debtPayments.map((payment) => (
                       <div key={payment.id} className="rounded-lg border p-3">
                         <div className="flex justify-between gap-3">
                           <div>
-                            <p className="text-xs font-semibold">{getPaymentName(payment.paymentMethodId)}</p>
-                            <p className="text-[10px] text-muted-foreground">{format(new Date(payment.date), 'dd MMM yyyy, HH:mm', { locale: dateLocale })}</p>
+                            <p className="text-base font-semibold">{getPaymentName(payment.paymentMethodId)}</p>
+                            <p className="text-sm text-muted-foreground">{format(new Date(payment.date), 'dd MMM yyyy, HH:mm', { locale: dateLocale })}</p>
                           </div>
                           <p className="text-sm font-bold text-success">{rp(payment.amount)}</p>
                         </div>
@@ -286,8 +328,8 @@ export default function DebtsPage() {
                   </div>
 
                   {selectedDebt.status !== 'paid' && (
-                    <Button className="w-full h-11" onClick={() => openPayment(selectedDebt)}>
-                      <Banknote className="w-4 h-4 mr-2" />
+                    <Button className="w-full h-14 text-lg font-bold" onClick={() => openPayment(selectedDebt)}>
+                      <Banknote className="w-5 h-5 mr-2" />
                       {t('debts.recordPayment')}
                     </Button>
                   )}
@@ -338,7 +380,7 @@ export default function DebtsPage() {
                 rows={3}
               />
             </div>
-            <Button className="w-full h-11" onClick={savePayment} disabled={saving || !paymentMethodId || Number(paymentAmount) <= 0}>
+            <Button className="w-full h-14 text-lg font-bold" onClick={savePayment} disabled={saving || !paymentMethodId || Number(paymentAmount) <= 0}>
               {saving ? t('debts.paymentDialog.saving') : t('debts.paymentDialog.save')}
             </Button>
           </div>

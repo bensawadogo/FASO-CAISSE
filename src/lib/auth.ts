@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { db, type User, type PermissionKey, ALL_PERMISSIONS } from './db';
 
 // === PIN hashing (SHA-256, hex) ===
@@ -102,17 +103,17 @@ export interface LoginResult {
 
 export async function login(username: string, pin: string): Promise<LoginResult> {
   const trimmed = username.trim().toLowerCase();
-  if (!trimmed || !pin) return { ok: false, error: 'Username dan PIN wajib diisi' };
+  if (!trimmed || !pin) return { ok: false, error: i18n.t('settings:messages.usernameAndPinRequired') };
 
   const settings = await db.storeSettings.toCollection().first();
-  if (!settings?.deviceId) return { ok: false, error: 'Pengaturan toko belum siap' };
+  if (!settings?.deviceId) return { ok: false, error: i18n.t('settings:messages.storeNotReady') };
 
   const user = await db.users.where('username').equals(trimmed).first();
-  if (!user) return { ok: false, error: 'Username atau PIN salah' };
-  if (!user.isActive) return { ok: false, error: 'Akun ini dinonaktifkan' };
+  if (!user) return { ok: false, error: i18n.t('settings:messages.badCredentials') };
+  if (!user.isActive) return { ok: false, error: i18n.t('settings:messages.accountDisabled') };
 
   const hash = await hashPin(pin, settings.deviceId);
-  if (hash !== user.pinHash) return { ok: false, error: 'Username atau PIN salah' };
+  if (hash !== user.pinHash) return { ok: false, error: i18n.t('settings:messages.badCredentials') };
 
   // Update lastLoginAt (best-effort, non-blocking semantics OK)
   await db.users.update(user.id!, { lastLoginAt: new Date() });
@@ -183,20 +184,20 @@ export async function createUser(input: {
 }): Promise<{ ok: boolean; userId?: number; error?: string }> {
   const username = input.username.trim().toLowerCase();
   if (!isValidUsername(username)) {
-    return { ok: false, error: 'Username 3-20 karakter, hanya huruf/angka/underscore' };
+    return { ok: false, error: i18n.t('settings:messages.usernameInvalid') };
   }
   if (!isValidPin(input.pin)) {
-    return { ok: false, error: 'PIN harus 4-6 digit angka' };
+    return { ok: false, error: i18n.t('settings:messages.pinInvalid') };
   }
   if (!input.name.trim()) {
-    return { ok: false, error: 'Nama tidak boleh kosong' };
+    return { ok: false, error: i18n.t('settings:messages.nameRequired') };
   }
 
   const settings = await db.storeSettings.toCollection().first();
-  if (!settings?.deviceId) return { ok: false, error: 'Pengaturan toko belum siap' };
+  if (!settings?.deviceId) return { ok: false, error: i18n.t('settings:messages.storeNotReady') };
 
   const existing = await db.users.where('username').equals(username).first();
-  if (existing) return { ok: false, error: `Username "${username}" sudah dipakai` };
+  if (existing) return { ok: false, error: i18n.t('settings:messages.usernameTaken', { username }) };
 
   const pinHash = await hashPin(input.pin, settings.deviceId);
   const userId = await db.users.add({
@@ -214,9 +215,9 @@ export async function createUser(input: {
 }
 
 export async function updateUserPin(userId: number, newPin: string): Promise<{ ok: boolean; error?: string }> {
-  if (!isValidPin(newPin)) return { ok: false, error: 'PIN harus 4-6 digit angka' };
+  if (!isValidPin(newPin)) return { ok: false, error: i18n.t('settings:messages.pinInvalid') };
   const settings = await db.storeSettings.toCollection().first();
-  if (!settings?.deviceId) return { ok: false, error: 'Pengaturan toko belum siap' };
+  if (!settings?.deviceId) return { ok: false, error: i18n.t('settings:messages.storeNotReady') };
   const pinHash = await hashPin(newPin, settings.deviceId);
   await db.users.update(userId, { pinHash });
   return { ok: true };

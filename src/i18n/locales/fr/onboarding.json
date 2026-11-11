@@ -2,23 +2,23 @@
   "slides": {
     "welcome": {
       "title": "Bienvenue sur Caisse Faso",
-      "description": "Une application de caisse gratuite. Gérez vos ventes, votre stock et vos rapports financiers depuis votre téléphone, simplement."
+      "description": "Une caisse gratuite pour votre boutique. Vous vendez, elle compte pour vous. Pas besoin d'Internet."
     },
     "cashier": {
-      "title": "Une caisse rapide et facile",
-      "description": "Encaissez vite. Choisissez les produits, appliquez des remises et choisissez le mode de paiement en quelques secondes."
+      "title": "Vendre en quelques touches",
+      "description": "Touchez les produits, touchez PAYER, c'est fini. Le ticket se partage sur WhatsApp ou s'imprime."
     },
     "stock": {
-      "title": "Stock géré automatiquement",
-      "description": "Enregistrez les arrivages de vos fournisseurs ; le stock diminue à chaque vente et le coût d'achat est calculé automatiquement."
+      "title": "Votre stock se met à jour tout seul",
+      "description": "À chaque vente, la quantité baisse. Vous voyez ce qui va manquer avant la rupture."
     },
     "reports": {
       "title": "Des rapports complets",
       "description": "Suivez les ventes du jour, le bénéfice et les produits les plus vendus, avec des graphiques faciles à lire."
     },
     "data": {
-      "title": "Vos données restent sur votre téléphone",
-      "description": "Toutes les données sont enregistrées sur votre appareil. Pas besoin d'Internet ni de serveur : tout marche pendant les coupures."
+      "title": "Tout reste sur votre téléphone",
+      "description": "Pas d'Internet nécessaire : la caisse marche même pendant les coupures."
     }
   },
   "install": {
@@ -29,7 +29,8 @@
     "button": "Installer l'application",
     "continueBrowser": "Continuer dans le navigateur",
     "chromeHint": "Pour installer, ouvrez dans Chrome, puis touchez le menu (⋮) → « Ajouter à l'écran d'accueil » ou « Installer l'application ».",
-    "safariHint": "Sur Safari (iOS) : touchez le bouton Partager (↑) → « Sur l'écran d'accueil »"
+    "safariHint": "Sur Safari (iOS) : touchez le bouton Partager (↑) → « Sur l'écran d'accueil »",
+    "success": "Caisse Faso est installée !"
   },
   "store": {
     "title": "Configurez votre boutique",
@@ -51,15 +52,16 @@
     "lessInfo": "Moins d'infos"
   },
   "restore": {
-    "title": "Vous avez déjà une sauvegarde ?",
-    "desc": "Restaurez un fichier JSON de votre ancien appareil, sans reconfigurer la boutique.",
-    "backupButton": "Restaurer la boutique depuis une sauvegarde",
+    "title": "Vous changez de téléphone ?",
+    "desc": "Vous avez déjà une sauvegarde ? Reprenez votre boutique telle quelle.",
+    "backupButton": "Reprendre depuis une sauvegarde",
     "restoring": "Restauration des données..."
   },
   "navigation": {
     "next": "Suivant",
     "finish": "Commencer à vendre !",
-    "saving": "Enregistrement..."
+    "saving": "Enregistrement...",
+    "skip": "Passer"
   },
   "toast": {
     "restoreInvalidFile": "Fichier de sauvegarde invalide",

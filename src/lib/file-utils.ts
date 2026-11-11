@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { Capacitor } from '@capacitor/core';
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
@@ -36,8 +37,8 @@ export async function downloadOrShareFile(
 ): Promise<void> {
   const {
     fileName,
-    dialogTitle = 'Simpan / Bagikan File',
-    shareTitle = 'Bagikan File',
+    dialogTitle = i18n.t('settings:messages.fileDialogTitle'),
+    shareTitle = i18n.t('settings:messages.fileShareTitle'),
     shareText = fileName,
     mimeType = 'application/octet-stream',
   } = options;

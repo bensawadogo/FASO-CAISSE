@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { db, type Product, sanitizeDatabaseDates } from '@/lib/db';
 
 /**
@@ -56,13 +57,13 @@ export async function buildBackupJsonString(): Promise<string> {
  * Validasi isi file backup. Lempar Error dengan pesan siap-tampil bila tidak valid.
  */
 export function validateBackupData(data: unknown): asserts data is BackupData {
-  if (!data || typeof data !== 'object') throw new Error('File tidak valid');
+  if (!data || typeof data !== 'object') throw new Error(i18n.t('settings:messages.backupInvalid'));
   const d = data as BackupData;
-  if (!d.version) throw new Error('File tidak valid');
+  if (!d.version) throw new Error(i18n.t('settings:messages.backupInvalid'));
   const hasSomeData = ['categories', 'products', 'suppliers', 'transactions', 'paymentMethods'].some(
     (key) => Array.isArray(d[key]) && d[key].length > 0,
   );
-  if (!hasSomeData) throw new Error('File backup tidak berisi data');
+  if (!hasSomeData) throw new Error(i18n.t('settings:messages.backupEmpty'));
 }
 
 async function clearAllTables(includeConditional: BackupData) {
@@ -247,8 +248,8 @@ export async function restoreFromBackupData(data: unknown): Promise<void> {
       if (snapshot.stockOpnameItems.length) await db.stockOpnameItems.bulkAdd(snapshot.stockOpnameItems);
       if (snapshot.deletedRecords.length) await db.deletedRecords.bulkAdd(snapshot.deletedRecords);
     } catch {
-      throw new Error('Import gagal dan rollback gagal. Coba restore dari file backup.');
+      throw new Error(i18n.t('settings:messages.importRollbackFailed'));
     }
-    throw new Error('Import gagal, data dikembalikan');
+    throw new Error(i18n.t('settings:messages.importFailed'));
   }
 }

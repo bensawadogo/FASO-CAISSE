@@ -374,7 +374,7 @@
       "title": "Debt List",
       "permissionLabel": "Manage Customers"
     },
-    "title": "Debt List",
+    "title": "Who owes me",
     "summary": {
       "totalReceivable": "Total Receivable",
       "activeDebts": "Active Debts"
@@ -421,7 +421,16 @@
       "paidOff": "Debt paid off successfully",
       "recorded": "Debt payment recorded",
       "failed": "Failed to record debt payment"
-    }
+    },
+    "back": "Back",
+    "firstTitle": "Nobody owes you money",
+    "firstHow": "When a customer cannot pay right now, note it here. You will know who owes how much.",
+    "step1": "Make your sale as usual, then tap PAY.",
+    "step2": "Turn on \"Pays later\".",
+    "step3": "Pick the customer: the debt is saved here.",
+    "goSell": "Go and sell",
+    "enable": "Turn on credit sales",
+    "enabled": "Credit sales are on"
   },
   "stockIn": {
     "locked": {
@@ -1014,7 +1023,8 @@
     "placeholder": "Customer name",
     "addLabel": "Add customer \"{{name}}\"",
     "toastAdded": "Customer \"{{name}}\" added",
-    "toastFailed": "Failed to add customer"
+    "toastFailed": "Failed to add customer",
+    "pickContact": "Pick from my contacts"
   },
   "searchableSelect": {
     "placeholder": "Select...",
@@ -1071,5 +1081,51 @@
   "kitchenTicket": {
     "title": "Kitchen Ticket",
     "done": "Done"
+  },
+  "messages": {
+    "usernameAndPinRequired": "Enter the username and PIN",
+    "storeNotReady": "The shop is not ready yet",
+    "badCredentials": "Wrong username or PIN",
+    "accountDisabled": "This account is disabled",
+    "usernameInvalid": "Username: 3 to 20 characters (letters, digits or _)",
+    "pinInvalid": "The PIN must have 4 to 6 digits",
+    "nameRequired": "The name cannot be empty",
+    "usernameTaken": "The name \"{{username}}\" is already in use",
+    "backupInvalid": "Invalid file",
+    "backupEmpty": "The backup file contains no data",
+    "importRollbackFailed": "Restore failed. Try again with your backup file.",
+    "importFailed": "Restore failed, your current data is unchanged",
+    "kitchenTicketFailed": "Could not download the kitchen ticket",
+    "receiptFailed": "Could not download the receipt",
+    "reportFailed": "Could not download the report",
+    "reportShareTitle": "Excel report",
+    "reportDialogTitle": "Save / share the report",
+    "fileDialogTitle": "Save / share the file",
+    "fileShareTitle": "Share the file",
+    "bluetoothOff": "Bluetooth is off. Turn it on and try again.",
+    "bluetoothMissing": "Bluetooth is not available on this device.",
+    "printerDefaultMissing": "No printer chosen. Pick one in Settings.",
+    "searchingPrinters": "Looking for Bluetooth printers...",
+    "noPairedPrinter": "No paired printer. Pair it first in the phone's Bluetooth settings.",
+    "printerNotFound": "Printer \"{{name}}\" not found. Check that it is on.",
+    "printing": "Printing...",
+    "printed": "Receipt printed!",
+    "printFailed": "Could not print: {{error}}",
+    "connectFailed": "Could not connect: {{error}}",
+    "listFailed": "Could not list printers: {{error}}",
+    "templateDialog": "Save / share the template",
+    "templateShareTitle": "Product import template",
+    "templateDone": "Template downloaded!",
+    "templateFailed": "Could not download the template",
+    "excelEmpty": "The Excel file is empty or invalid.",
+    "excelReadFailed": "Could not read the Excel file.",
+    "fileReadFailed": "Could not read the file.",
+    "fileProcessFailed": "Could not process the file.",
+    "noValidRows": "No valid row to save.",
+    "saveProductsFailed": "Could not save the products.",
+    "opnameStartFailed": "Could not start the stock count",
+    "opnameCancelled": "Stock count cancelled",
+    "opnameCancelFailed": "Could not cancel the stock count",
+    "opnameDetailFailed": "Could not read the details"
   }
 }

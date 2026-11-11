@@ -105,8 +105,8 @@
   "masterData": {
     "sectionTitle": "Données de base et préférences",
     "allowDebt": {
-      "title": "Autoriser les dettes",
-      "description": "La caisse peut accepter un paiement partiel ou total à crédit"
+      "title": "Ventes à crédit",
+      "description": "Un client peut payer plus tard. Vous notez ce qu'il vous doit."
     },
     "paymentMethods": {
       "title": "Modes de paiement",
@@ -374,24 +374,24 @@
       "title": "Liste des dettes",
       "permissionLabel": "Gérer les clients"
     },
-    "title": "Liste des dettes",
+    "title": "Ils me doivent",
     "summary": {
-      "totalReceivable": "Total à recevoir",
-      "activeDebts": "Dettes en cours"
+      "totalReceivable": "On me doit",
+      "activeDebts": "Personnes"
     },
-    "searchPlaceholder": "Rechercher un client ou un n° de ticket...",
+    "searchPlaceholder": "Chercher un nom...",
     "filters": {
-      "active": "Impayées",
+      "active": "À payer",
       "paid": "Payées",
       "all": "Toutes"
     },
-    "empty": "Aucune dette",
+    "empty": "Rien à afficher ici",
     "labels": {
-      "originalAmount": "Dette initiale",
-      "paid": "Payé",
+      "originalAmount": "Total",
+      "paid": "Déjà payé",
       "remaining": "Reste à payer"
     },
-    "recordPayment": "Enregistrer un paiement",
+    "recordPayment": "Il me paie",
     "deletedMethodFallback": "Mode supprimé",
     "detail": {
       "title": "Détail de la dette",
@@ -405,15 +405,15 @@
       "noInstallments": "Aucun versement pour le moment"
     },
     "paymentDialog": {
-      "title": "Enregistrer un remboursement",
-      "remainingDebt": "Dette restante",
-      "amountLabel": "Montant payé",
-      "methodLabel": "Mode de paiement",
+      "title": "Il me paie",
+      "remainingDebt": "Reste à payer",
+      "amountLabel": "Combien il me donne ?",
+      "methodLabel": "Comment ?",
       "methodPlaceholder": "Choisir un mode",
       "notesLabel": "Notes",
       "notesPlaceholder": "ex. premier versement",
       "saving": "Enregistrement...",
-      "save": "Enregistrer le paiement"
+      "save": "Valider"
     },
     "toast": {
       "invalidAmount": "Le montant payé doit être supérieur à 0 FCFA et ne pas dépasser la dette restante",
@@ -421,7 +421,16 @@
       "paidOff": "Dette entièrement payée",
       "recorded": "Remboursement enregistré",
       "failed": "Impossible d'enregistrer le remboursement"
-    }
+    },
+    "back": "Retour",
+    "firstTitle": "Personne ne vous doit d'argent",
+    "firstHow": "Quand un client ne peut pas payer tout de suite, notez-le ici. Vous saurez qui vous doit combien.",
+    "step1": "Faites votre vente comme d'habitude, puis touchez PAYER.",
+    "step2": "Activez « Il paiera plus tard ».",
+    "step3": "Choisissez le client : la dette est notée ici.",
+    "goSell": "Aller vendre",
+    "enable": "Activer les ventes à crédit",
+    "enabled": "Ventes à crédit activées"
   },
   "stockIn": {
     "locked": {
@@ -1014,7 +1023,8 @@
     "placeholder": "Nom du client",
     "addLabel": "Ajouter le client « {{name}} »",
     "toastAdded": "Client « {{name}} » ajouté",
-    "toastFailed": "Impossible d'ajouter le client"
+    "toastFailed": "Impossible d'ajouter le client",
+    "pickContact": "Choisir dans mes contacts"
   },
   "searchableSelect": {
     "placeholder": "Choisir...",
@@ -1071,5 +1081,51 @@
   "kitchenTicket": {
     "title": "Bon de préparation",
     "done": "Terminé"
+  },
+  "messages": {
+    "usernameAndPinRequired": "Entrez le nom d'utilisateur et le code PIN",
+    "storeNotReady": "La boutique n'est pas encore prête",
+    "badCredentials": "Nom d'utilisateur ou code PIN incorrect",
+    "accountDisabled": "Ce compte est désactivé",
+    "usernameInvalid": "Nom d'utilisateur : 3 à 20 caractères (lettres, chiffres ou _)",
+    "pinInvalid": "Le code PIN doit avoir 4 à 6 chiffres",
+    "nameRequired": "Le nom ne peut pas être vide",
+    "usernameTaken": "Le nom « {{username}} » est déjà utilisé",
+    "backupInvalid": "Fichier invalide",
+    "backupEmpty": "Le fichier de sauvegarde ne contient aucune donnée",
+    "importRollbackFailed": "La restauration a échoué. Réessayez avec votre fichier de sauvegarde.",
+    "importFailed": "La restauration a échoué, vos données actuelles sont conservées",
+    "kitchenTicketFailed": "Impossible de télécharger le ticket cuisine",
+    "receiptFailed": "Impossible de télécharger le ticket",
+    "reportFailed": "Impossible de télécharger le rapport",
+    "reportShareTitle": "Rapport Excel",
+    "reportDialogTitle": "Enregistrer / partager le rapport",
+    "fileDialogTitle": "Enregistrer / partager le fichier",
+    "fileShareTitle": "Partager le fichier",
+    "bluetoothOff": "Le Bluetooth est éteint. Allumez-le puis réessayez.",
+    "bluetoothMissing": "Le Bluetooth n'est pas disponible sur cet appareil.",
+    "printerDefaultMissing": "Aucune imprimante choisie. Choisissez-en une dans les Réglages.",
+    "searchingPrinters": "Recherche des imprimantes Bluetooth...",
+    "noPairedPrinter": "Aucune imprimante associée. Associez-la d'abord dans les réglages Bluetooth du téléphone.",
+    "printerNotFound": "Imprimante « {{name}} » introuvable. Vérifiez qu'elle est allumée.",
+    "printing": "Impression en cours...",
+    "printed": "Ticket imprimé !",
+    "printFailed": "Impression impossible : {{error}}",
+    "connectFailed": "Connexion impossible : {{error}}",
+    "listFailed": "Liste des imprimantes introuvable : {{error}}",
+    "templateDialog": "Enregistrer / partager le modèle",
+    "templateShareTitle": "Modèle d'import des produits",
+    "templateDone": "Modèle téléchargé !",
+    "templateFailed": "Impossible de télécharger le modèle",
+    "excelEmpty": "Le fichier Excel est vide ou invalide.",
+    "excelReadFailed": "Impossible de lire le fichier Excel.",
+    "fileReadFailed": "Impossible de lire le fichier.",
+    "fileProcessFailed": "Impossible de traiter le fichier.",
+    "noValidRows": "Aucune ligne valide à enregistrer.",
+    "saveProductsFailed": "Impossible d'enregistrer les produits.",
+    "opnameStartFailed": "Impossible de démarrer l'inventaire",
+    "opnameCancelled": "Inventaire annulé",
+    "opnameCancelFailed": "Impossible d'annuler l'inventaire",
+    "opnameDetailFailed": "Impossible de lire le détail"
   }
 }

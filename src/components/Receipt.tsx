@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { useRef, useState } from 'react';
 import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
@@ -75,7 +76,7 @@ export default function Receipt({ open, onClose, transaction, items, storeSettin
       toast.success(t('receipt.toast.downloadSuccess'));
     } catch (err) {
       console.error(err);
-      toast.error('Gagal mengunduh struk');
+      toast.error(i18n.t('settings:messages.receiptFailed'));
     }
   };
 

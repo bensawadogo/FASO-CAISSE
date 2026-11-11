@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { BUSINESS_PRESETS, CATEGORY_COLORS, getPreset } from '@/lib/business-presets';
 import { useState, useMemo, useEffect } from 'react';
-import { Store, MapPin, Phone, ChevronRight, ChevronLeft, ShoppingCart, Package, BarChart3, Shield, Database, Palette, Download, CheckCircle2, Globe, Upload } from 'lucide-react';
+import { Store, MapPin, Phone, ChevronRight, ChevronLeft, ShoppingCart, Package, Shield, Database, Palette, Download, CheckCircle2, Globe, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -45,12 +45,6 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
       title: t('slides.stock.title'),
       description: t('slides.stock.description'),
       color: 'text-accent bg-accent/10',
-    },
-    {
-      icon: BarChart3,
-      title: t('slides.reports.title'),
-      description: t('slides.reports.description'),
-      color: 'text-success bg-success/10',
     },
     {
       icon: Shield,
@@ -220,6 +214,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
           onboardingDone: true,
           themeColor,
           businessType: businessType || undefined,
+          allowDebt: existing.allowDebt ?? true,
         });
       } else {
         await db.storeSettings.add({
@@ -232,6 +227,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
           lastBackupAt: null,
           themeColor,
           businessType: businessType || undefined,
+          allowDebt: true,
           deviceId: crypto.randomUUID(),
         });
       }
@@ -271,7 +267,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
   return (
     <div className="fixed inset-x-0 top-0 z-[100] bg-background max-w-lg md:max-w-6xl mx-auto overflow-y-auto" style={{ height: '100dvh', WebkitOverflowScrolling: 'touch' }}>
       <div className="min-h-full flex flex-col">
-        <div className="flex items-center justify-center gap-2 pt-8 pb-4">
+        <div className="relative flex items-center justify-center gap-2 pt-8 pb-4">
           {Array.from({ length: totalSteps }).map((_, i) => (
             <div
               key={i}
@@ -281,6 +277,15 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               )}
             />
           ))}
+          {isTutorialStep && (
+            <button
+              type="button"
+              onClick={() => setStep(tutorialSlides.length + (hasInstallStep ? 1 : 0))}
+              className="absolute right-4 top-6 h-10 px-3 rounded-lg text-base font-semibold text-muted-foreground active:bg-muted"
+            >
+              {t('navigation.skip')}
+            </button>
+          )}
         </div>
 
       <div className="flex-1 flex flex-col px-4">
@@ -296,7 +301,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                     <>
                       <img
                         src="/header-icon.png"
-                        alt="FreeKasir"
+                        alt="Caisse Faso"
                         className="w-28 h-28 object-contain"
                       />
                       <div className="space-y-3">
@@ -307,7 +312,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                       <div className="w-full max-w-xs space-y-2">
                         <p className="text-xs text-muted-foreground font-medium">{t('language.title')}</p>
                         <div className="grid grid-cols-3 gap-2">
-                          {SUPPORTED_LANGUAGES.map(({ code, label, flag }) => (
+                          {SUPPORTED_LANGUAGES.map(({ code, label }) => (
                             <button
                               key={code}
                               type="button"
@@ -319,9 +324,9 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                                   : 'border-border hover:border-primary/30 hover:bg-muted/50'
                               )}
                             >
-                              <span className="text-2xl">{flag}</span>
+                              <Globe className="w-6 h-6 text-primary" aria-hidden />
                               <span className={cn(
-                                'text-[11px] font-semibold leading-tight text-center',
+                                'text-sm font-semibold leading-tight text-center',
                                 i18n.language === code ? 'text-primary' : 'text-foreground'
                               )}>
                                 {label}
@@ -374,7 +379,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                       const ok = await install();
                       if (ok) {
                         setInstallDone(true);
-                        toast.success('Berhasil install FreeKasir!');
+                        toast.success(t('install.success'));
                       }
                     }}
                   >
@@ -410,22 +415,6 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               </div>
               <h2 className="text-2xl font-bold tracking-tight">{t('store.title')}</h2>
               <p className="text-sm text-muted-foreground">{t('store.subtitle')}</p>
-            </div>
-
-            <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 space-y-2">
-              <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <Upload className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold">{t('restore.title')}</p>
-                  <p className="text-[11px] text-muted-foreground leading-snug">{t('restore.desc')}</p>
-                </div>
-              </div>
-              <Button variant="outline" className="w-full h-10 text-sm gap-2" onClick={handleRestore} disabled={restoring}>
-                <Upload className="w-4 h-4" />
-                {restoring ? t('restore.restoring') : t('restore.backupButton')}
-              </Button>
             </div>
 
             <div className="space-y-4">
@@ -540,6 +529,15 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               </div>
                 </div>
               )}
+            </div>
+
+            {/* Restaurer une sauvegarde : en bas, pour ceux qui changent de téléphone */}
+            <div className="border-t pt-4 text-center">
+              <p className="text-sm text-muted-foreground">{t('restore.desc')}</p>
+              <Button variant="ghost" className="mt-1 h-12 text-base gap-2 text-primary" onClick={handleRestore} disabled={restoring}>
+                <Upload className="w-5 h-5" />
+                {restoring ? t('restore.restoring') : t('restore.backupButton')}
+              </Button>
             </div>
           </div>
         )}

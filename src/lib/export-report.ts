@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { format, endOfDay, startOfDay } from 'date-fns';
 import type * as ExcelJSTypes from 'exceljs';
 import { Capacitor } from '@capacitor/core';
@@ -52,10 +53,10 @@ async function saveFile(buffer: ArrayBuffer, fileName: string): Promise<void> {
       directory: Directory.Cache,
     });
     await Share.share({
-      title: 'Laporan Excel',
+      title: i18n.t('settings:messages.reportShareTitle'),
       text: fileName,
       url: result.uri,
-      dialogTitle: 'Simpan / Bagikan Laporan',
+      dialogTitle: i18n.t('settings:messages.reportDialogTitle'),
     });
     return;
   }

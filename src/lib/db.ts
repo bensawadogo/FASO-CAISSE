@@ -971,6 +971,7 @@ export async function seedDefaultData() {
       printLogo: false,
       onboardingDone: false,
       lastBackupAt: null,
+      allowDebt: true,
       deviceId: crypto.randomUUID(),
     });
   } else {
