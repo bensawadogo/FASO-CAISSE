@@ -665,8 +665,8 @@ export default function Kasir() {
         <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
           {/* Header */}
       <div className="flex items-center justify-between mb-4 pt-1">
-        <h1 className="text-xl font-bold flex items-center gap-2">
-          <ShoppingCart className="w-5 h-5 text-primary" />
+        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+          <ShoppingCart className="w-6 h-6 text-primary" />
           {t('cashier.title')}
           {editingTxId && (
             <Badge variant="secondary" className="text-[10px] font-normal">
@@ -677,7 +677,7 @@ export default function Kasir() {
         <Button
           variant="ghost"
           size="sm"
-          className="h-9 gap-1.5 text-xs relative"
+          className="h-11 gap-2 text-sm font-semibold relative"
           onClick={() => setOpenBillsOpen(true)}
         >
           <ClipboardList className="w-4 h-4" />
@@ -689,25 +689,7 @@ export default function Kasir() {
       <div className="flex gap-2 mb-3 px-1">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input placeholder={t('cashier.searchPlaceholder')} value={search} onChange={e => setSearch(e.target.value)} className="pl-9 h-10" />
-        </div>
-        <Button variant="outline" size="icon" className="h-10 w-10 shrink-0" onClick={() => setScannerOpen(true)}>
-          <ScanBarcode className="w-5 h-5" />
-        </Button>
-      </div>
-
-      {/* SKU / Barcode scan input */}
-      <div className="flex gap-2 mb-3 px-1">
-        <div className="relative flex-1">
-          <Barcode className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            ref={scanInputRef}
-            placeholder={t('cashier.scanPlaceholder')}
-            value={scanInput}
-            onChange={e => setScanInput(e.target.value)}
-            onKeyDown={handleScanKeyDown}
-            className="pl-9 h-10 text-sm"
-          />
+          <Input placeholder={t('cashier.searchPlaceholder')} value={search} onChange={e => setSearch(e.target.value)} className="pl-10 h-12 text-base" />
         </div>
       </div>
 
@@ -742,7 +724,7 @@ export default function Kasir() {
                     {p.photo ? (
                       <img src={p.photo} alt={p.name} className="w-full h-full object-cover" />
                     ) : (
-                      <PackageIcon className="w-6 h-6" strokeWidth={1.75} style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden />
+                      <span className="text-2xl font-black" style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden>{p.name.trim().charAt(0).toUpperCase()}</span>
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -776,7 +758,7 @@ export default function Kasir() {
                     {p.photo ? (
                       <img src={p.photo} alt={p.name} className="w-full h-full object-cover" />
                     ) : (
-                      <PackageIcon className="w-12 h-12" strokeWidth={1.5} style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden />
+                      <span className="text-6xl font-black" style={{ color: categories?.find(c => c.id === p.categoryId)?.color ?? '#64748b' }} aria-hidden>{p.name.trim().charAt(0).toUpperCase()}</span>
                     )}
                   </div>
                   <div className="p-2.5">
@@ -821,7 +803,7 @@ export default function Kasir() {
                 <div key={item.product.id} className="bg-muted/50 p-3 rounded-xl space-y-1.5">
                   <div className="flex items-center gap-3">
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold truncate">{item.product.name}</p>
+                      <p className="text-base font-bold truncate">{item.product.name}</p>
                       <p className="text-xs text-muted-foreground">{rp(item.product.price)} × {item.qty}</p>
                       {item.discountType && getItemDiscountAmount(item) > 0 && (
                         <p className="text-[10px] text-destructive">
@@ -831,8 +813,8 @@ export default function Kasir() {
                       <p className="text-sm font-bold text-primary">{rp(getItemSubtotal(item))}</p>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => item.qty === 1 ? removeFromCart(item.product.id!) : updateQty(item.product.id!, -1)}>
-                        {item.qty === 1 ? <X className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                      <Button variant="outline" size="icon" className="h-11 w-11 rounded-full" onClick={() => item.qty === 1 ? removeFromCart(item.product.id!) : updateQty(item.product.id!, -1)}>
+                        {item.qty === 1 ? <Trash2 className="w-5 h-5 text-destructive" /> : <Minus className="w-5 h-5" />}
                       </Button>
                       <input
                         key={item.qty}
@@ -854,10 +836,10 @@ export default function Kasir() {
                           }
                         }}
                         onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                        className="w-10 h-8 text-center text-sm font-bold bg-transparent border border-input rounded-md focus:outline-none focus:ring-1 focus:ring-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="w-12 h-11 text-center text-base font-bold bg-transparent border border-input rounded-md focus:outline-none focus:ring-1 focus:ring-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
-                      <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateQty(item.product.id!, 1)}>
-                        <Plus className="w-3 h-3" />
+                      <Button variant="outline" size="icon" className="h-11 w-11 rounded-full" onClick={() => updateQty(item.product.id!, 1)}>
+                        <Plus className="w-5 h-5" />
                       </Button>
                     </div>
                   </div>
@@ -872,7 +854,7 @@ export default function Kasir() {
                       </button>
                     ) : (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
+                        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                         onClick={() => { setEditingItemNotes(item.product.id!); setTempItemNotes(''); }}
                       >
                         <Pencil className="w-2.5 h-2.5" />
@@ -889,7 +871,7 @@ export default function Kasir() {
                       </button>
                     ) : (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
+                        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                         onClick={() => openItemDiscount(item)}
                       >
                         <Tag className="w-2.5 h-2.5" />
@@ -923,17 +905,8 @@ export default function Kasir() {
                 value={customerName}
                 customerId={customerId}
                 onChange={(name, id) => { setCustomerName(name); setCustomerId(id); }}
-                className="flex-1 [&_input]:h-9 [&_input]:text-xs"
+                className="flex-1 [&_input]:h-12 [&_input]:text-base"
               />
-              <div className="relative flex-[0.6]">
-                <Hash className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                <Input
-                  placeholder={t('cashier.checkout.table')}
-                  value={tableNumber}
-                  onChange={e => setTableNumber(e.target.value)}
-                  className="pl-8 h-9 text-xs"
-                />
-              </div>
             </div>
 
             <div className="border-t pt-4 space-y-3 px-4 pb-4">
@@ -982,7 +955,7 @@ export default function Kasir() {
                   {t('cashier.buttons.saveBill')}
                 </Button>
                 <Button
-                  className="flex-1 h-12 text-sm font-semibold"
+                  className="flex-[1.6] h-14 text-lg font-extrabold bg-green-600 hover:bg-green-700 text-white"
                   onClick={() => { setCheckoutOpen(true); setUseDebt(false); setPaymentMethodId(paymentMethods?.[0]?.id?.toString() ?? ''); setPaymentAmount(total.toString()); setIsQuickAdding(false); }}
                 >
                   <CreditCard className="w-4 h-4 mr-2" />
@@ -1035,7 +1008,7 @@ export default function Kasir() {
                 <div key={item.product.id} className="bg-muted/50 p-3 rounded-xl space-y-1.5">
                   <div className="flex items-center gap-3">
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold truncate">{item.product.name}</p>
+                      <p className="text-base font-bold truncate">{item.product.name}</p>
                       <p className="text-xs text-muted-foreground">{rp(item.product.price)} × {item.qty}</p>
                       {item.discountType && getItemDiscountAmount(item) > 0 && (
                         <p className="text-[10px] text-destructive">
@@ -1045,8 +1018,8 @@ export default function Kasir() {
                       <p className="text-sm font-bold text-primary">{rp(getItemSubtotal(item))}</p>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => item.qty === 1 ? removeFromCart(item.product.id!) : updateQty(item.product.id!, -1)}>
-                        {item.qty === 1 ? <X className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
+                      <Button variant="outline" size="icon" className="h-11 w-11 rounded-full" onClick={() => item.qty === 1 ? removeFromCart(item.product.id!) : updateQty(item.product.id!, -1)}>
+                        {item.qty === 1 ? <Trash2 className="w-5 h-5 text-destructive" /> : <Minus className="w-5 h-5" />}
                       </Button>
                       <input
                         key={item.qty}
@@ -1068,10 +1041,10 @@ export default function Kasir() {
                           }
                         }}
                         onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-                        className="w-10 h-8 text-center text-sm font-bold bg-transparent border border-input rounded-md focus:outline-none focus:ring-1 focus:ring-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="w-12 h-11 text-center text-base font-bold bg-transparent border border-input rounded-md focus:outline-none focus:ring-1 focus:ring-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       />
-                      <Button variant="outline" size="icon" className="h-8 w-8 rounded-full" onClick={() => updateQty(item.product.id!, 1)}>
-                        <Plus className="w-3 h-3" />
+                      <Button variant="outline" size="icon" className="h-11 w-11 rounded-full" onClick={() => updateQty(item.product.id!, 1)}>
+                        <Plus className="w-5 h-5" />
                       </Button>
                     </div>
                   </div>
@@ -1087,7 +1060,7 @@ export default function Kasir() {
                       </button>
                     ) : (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
+                        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                         onClick={() => { setEditingItemNotes(item.product.id!); setTempItemNotes(''); }}
                       >
                         <Pencil className="w-2.5 h-2.5" />
@@ -1104,7 +1077,7 @@ export default function Kasir() {
                       </button>
                     ) : (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
+                        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                         onClick={() => openItemDiscount(item)}
                       >
                         <Tag className="w-2.5 h-2.5" />
@@ -1140,17 +1113,8 @@ export default function Kasir() {
                 value={customerName}
                 customerId={customerId}
                 onChange={(name, id) => { setCustomerName(name); setCustomerId(id); }}
-                className="flex-1 [&_input]:h-9 [&_input]:text-xs"
+                className="flex-1 [&_input]:h-12 [&_input]:text-base"
               />
-              <div className="relative flex-[0.6]">
-                <Hash className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                <Input
-                  placeholder={t('cashier.checkout.table')}
-                  value={tableNumber}
-                  onChange={e => setTableNumber(e.target.value)}
-                  className="pl-8 h-9 text-xs"
-                />
-              </div>
             </div>
 
             {/* Summary */}
@@ -1201,7 +1165,7 @@ export default function Kasir() {
                   {t('cashier.buttons.saveBill')}
                 </Button>
                 <Button
-                  className="flex-1 h-12 text-sm font-semibold"
+                  className="flex-[1.6] h-14 text-lg font-extrabold bg-green-600 hover:bg-green-700 text-white"
                   onClick={() => { setCheckoutOpen(true); setUseDebt(false); setPaymentMethodId(paymentMethods?.[0]?.id?.toString() ?? ''); setPaymentAmount(total.toString()); setIsQuickAdding(false); }}
                 >
                   <CreditCard className="w-4 h-4 mr-2" />
@@ -1305,15 +1269,15 @@ export default function Kasir() {
           </DialogHeader>
           <div className="flex-1 overflow-y-auto p-6 pt-0 space-y-4">
             <div className="text-center py-3 bg-primary/5 rounded-xl">
-              <p className="text-sm text-muted-foreground">{t('cashier.checkout.totalLabel')}</p>
-              <p className="text-3xl font-bold text-primary">{rp(total)}</p>
+              <p className="text-base font-semibold text-muted-foreground">{t('cashier.checkout.totalLabel')}</p>
+              <p className="text-5xl font-black text-primary">{rp(total)}</p>
             </div>
 
             {storeSettings?.allowDebt && (
               <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-3">
                 <div>
-                  <p className="text-sm font-semibold">{t('cashier.checkout.debtLabel')}</p>
-                  <p className="text-[10px] text-muted-foreground">{t('cashier.checkout.debtDesc')}</p>
+                  <p className="text-base font-bold">{t('cashier.checkout.debtLabel')}</p>
+                  <p className="text-sm text-muted-foreground">{t('cashier.checkout.debtDesc')}</p>
                 </div>
                 <Switch
                   checked={useDebt}
@@ -1327,10 +1291,10 @@ export default function Kasir() {
             )}
 
             <div className="space-y-1.5">
-              <p className="text-sm font-medium">{t('cashier.checkout.paymentMethod')}</p>
+              <p className="text-base font-bold">{t('cashier.checkout.paymentMethod')}</p>
               <div className="grid grid-cols-3 gap-2">
                 {paymentMethods?.map(pm => (
-                  <button key={pm.id} onClick={() => setPaymentMethodId(pm.id!.toString())} className={cn('p-3 rounded-xl text-xs font-semibold border-2 transition-colors', paymentMethodId === pm.id!.toString() ? 'border-primary bg-primary/5 text-primary' : 'border-muted bg-muted/50 text-muted-foreground')}>
+                  <button key={pm.id} onClick={() => setPaymentMethodId(pm.id!.toString())} className={cn('p-4 rounded-xl text-sm font-bold border-2 transition-colors', paymentMethodId === pm.id!.toString() ? 'border-primary bg-primary/5 text-primary' : 'border-muted bg-muted/50 text-muted-foreground')}>
                     {pm.name}
                   </button>
                 ))}
@@ -1338,14 +1302,14 @@ export default function Kasir() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-sm font-medium">{useDebt ? t('cashier.checkout.amountLabel.debt') : t('cashier.checkout.amountLabel.full')}</p>
+              <p className="text-base font-bold">{useDebt ? t('cashier.checkout.amountLabel.debt') : t('cashier.checkout.amountLabel.full')}</p>
               <Input
                 type="number"
                 inputMode="numeric"
                 value={paymentAmount === '0' ? '' : paymentAmount}
                 onChange={e => { setPaymentAmount(e.target.value || '0'); setIsQuickAdding(true); }}
                 placeholder={t('cashier.checkout.amountPlaceholder')}
-                className="h-12 text-lg font-bold text-center"
+                className="h-16 text-3xl font-black text-center"
               />
               <div className="flex flex-wrap gap-1.5">
                 {[1000, 2000, 5000, 10000, 20000, 50000, 100000].map(nom => (
@@ -1359,21 +1323,21 @@ export default function Kasir() {
                         setPaymentAmount(prev => String((Number(prev) || 0) + nom));
                       }
                     }}
-                    className="flex-1 min-w-[calc(25%-6px)] h-9 rounded-lg border border-border bg-muted/50 text-xs font-semibold text-foreground hover:bg-primary/10 hover:border-primary hover:text-primary active:scale-95 transition-all"
+                    className="flex-1 min-w-[calc(25%-6px)] h-12 rounded-xl border border-border bg-muted/50 text-sm font-bold text-foreground hover:bg-primary/10 hover:border-primary hover:text-primary active:scale-95 transition-all"
                   >
-                    {nom >= 1000 ? `${(nom / 1000)}K` : nom}
+                    {nom.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ')}
                   </button>
                 ))}
                 <button
                   onClick={() => { setPaymentAmount(total.toString()); setIsQuickAdding(false); }}
-                  className="flex-1 min-w-[calc(25%-6px)] h-9 rounded-lg border border-primary/30 bg-primary/5 text-xs font-semibold text-primary hover:bg-primary/10 active:scale-95 transition-all"
+                  className="flex-1 min-w-[calc(25%-6px)] h-12 rounded-xl border border-primary/30 bg-primary/5 text-sm font-bold text-primary hover:bg-primary/10 active:scale-95 transition-all"
                 >
                   {t('cashier.checkout.exactMoney')}
                 </button>
               </div>
               <button
                 onClick={() => { setPaymentAmount('0'); setIsQuickAdding(false); }}
-                className="w-full text-xs text-muted-foreground hover:text-destructive transition-colors py-1"
+                className="w-full text-sm text-muted-foreground hover:text-destructive transition-colors py-2"
               >
                 {t('cashier.checkout.reset')}
               </button>
@@ -1386,17 +1350,8 @@ export default function Kasir() {
                   value={customerName}
                   customerId={customerId}
                   onChange={(name, id) => { setCustomerName(name); setCustomerId(id); }}
-                  className="flex-1 [&_input]:h-10 [&_input]:text-sm"
+                  className="flex-1 [&_input]:h-12 [&_input]:text-base"
                 />
-                <div className="relative flex-[0.7]">
-                  <Hash className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                  <Input
-                    placeholder={t('cashier.checkout.table')}
-                    value={tableNumber}
-                    onChange={e => setTableNumber(e.target.value)}
-                    className="pl-8 h-10 text-sm"
-                  />
-                </div>
               </div>
               <Input
                 placeholder={t('cashier.checkout.notes')}
@@ -1417,14 +1372,14 @@ export default function Kasir() {
             )}
 
             {paidAmount >= total && (
-              <div className="flex justify-between items-center bg-success/10 p-3 rounded-xl">
-                <span className="text-sm font-medium">{t('cashier.checkout.changeLabel')}</span>
-                <span className="text-lg font-bold text-success">{rp(change)}</span>
+              <div className="flex justify-between items-center bg-success/10 p-4 rounded-2xl">
+                <span className="text-lg font-bold">{t('cashier.checkout.changeLabel')}</span>
+                <span className="text-3xl font-black text-success">{rp(change)}</span>
               </div>
             )}
 
             <Button
-              className="w-full h-12 text-base font-semibold shrink-0"
+              className="w-full h-16 text-xl font-extrabold shrink-0 bg-green-600 hover:bg-green-700 text-white"
               onClick={handleCheckout}
               disabled={
                 useDebt

@@ -48,7 +48,13 @@
     "descriptionLabel": "Description",
     "descriptionPlaceholder": "Additional notes/info, e.g.: contains 5 pcs, spice level, supplier",
     "descriptionCounter": "/500",
-    "skuPlaceholder": "e.g. RZ001"
+    "skuPlaceholder": "e.g. RZ001",
+    "photoTake": "Take a photo",
+    "photoGallery": "Choose from gallery",
+    "moreOptions": "More options",
+    "lessOptions": "Fewer options",
+    "hppHint": "What this product cost me. Used to compute my profit.",
+    "skuHint": "Optional. Created automatically if left empty."
   },
   "saveButton": {
     "edit": "Save Changes",

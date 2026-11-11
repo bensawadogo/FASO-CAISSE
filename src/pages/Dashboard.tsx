@@ -11,23 +11,10 @@ import { useAuth } from '@/hooks/use-auth';
 import type { PermissionKey } from '@/lib/db';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
+import { speak } from '@/lib/speech';
 
 const LOCALES: Record<string, Locale> = { fr, en: enUS };
 const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
-
-/** Lit un texte à voix haute (utile pour ceux qui lisent peu). Ne fait rien si le téléphone n'a pas de voix. */
-function speak(text: string, lang: string) {
-  try {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang === 'en' ? 'en-US' : 'fr-FR';
-    u.rate = 0.9;
-    window.speechSynthesis.speak(u);
-  } catch {
-    /* pas de voix disponible : on ignore */
-  }
-}
 
 type Tile = { to: string; icon: LucideIcon; labelKey: string; color: string; perm?: PermissionKey; anyOf?: PermissionKey[] };
 
@@ -121,7 +108,7 @@ export default function Dashboard() {
         </div>
         <button
           type="button"
-          onClick={() => speak(summarySpeech, i18n.language)}
+          onClick={() => speak(summarySpeech, i18n.language === 'en' ? 'en' : 'fr')}
           aria-label={t('home.listen')}
           className="shrink-0 flex flex-col items-center gap-1 rounded-2xl bg-primary/10 text-primary px-3 py-2 active:scale-95 transition-transform"
         >

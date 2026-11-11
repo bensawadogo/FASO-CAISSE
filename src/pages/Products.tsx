@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, isStockManaged, type Product, type Category } from '@/lib/db';
 import { useState, useRef } from 'react';
-import { Plus, Search, Edit2, Trash2, Package as PackageIcon, Camera, X, Copy, Infinity as InfinityIcon, ScanLine, Upload, Download, AlertTriangle, CheckCircle2, XCircle, Loader2, FileSpreadsheet } from 'lucide-react';
+import { Plus, Search, Edit2, Trash2, Package as PackageIcon, Camera, X, Copy, Infinity as InfinityIcon, ScanLine, Upload, Download, ChevronDown, ChevronUp, Image as ImageIcon, AlertTriangle, CheckCircle2, XCircle, Loader2, FileSpreadsheet } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -75,6 +75,8 @@ export default function Produk() {
   const [barcode, setBarcode] = useState('');
   const [description, setDescription] = useState('');
   const [photo, setPhoto] = useState<string | undefined>(undefined);
+  const [showMore, setShowMore] = useState(false);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const products = useLiveQuery(() => db.products.where('isDeleted').equals(0).toArray());
@@ -109,13 +111,15 @@ export default function Produk() {
       return;
     }
     setEditProduct(null);
-    setName(''); setSku(''); setCategoryId(categories[0]?.id?.toString() ?? ''); setPrice(''); setHpp(''); setStock(''); setTrackStock(true); setUnit('pcs'); setBarcode(''); setDescription(''); setPhoto(undefined);
+    setName(''); setSku(''); setCategoryId(categories[0]?.id?.toString() ?? ''); setPrice(''); setHpp(''); setStock(''); setTrackStock(true); setUnit(unitOptions.includes('pièce') ? 'pièce' : (unitOptions[0] ?? 'pièce')); setBarcode(''); setDescription(''); setPhoto(undefined);
+    setShowMore(false);
     setDialogOpen(true);
   };
 
   const openEdit = (p: Product) => {
     setEditProduct(p);
     setName(p.name); setSku(p.sku); setCategoryId(p.categoryId.toString()); setPrice(p.price.toString()); setHpp(p.hpp.toString()); setStock(p.stock.toString()); setTrackStock(isStockManaged(p)); setUnit(p.unit); setBarcode(p.barcode ?? ''); setDescription(p.description ?? ''); setPhoto(p.photo);
+    setShowMore(false);
     setDialogOpen(true);
   };
 
@@ -134,31 +138,40 @@ export default function Produk() {
     }
     // Reset input so same file can be selected again
     if (fileInputRef.current) fileInputRef.current.value = '';
+    if (cameraInputRef.current) cameraInputRef.current.value = '';
   };
 
   const handleSave = async () => {
-    if (!name.trim() || !categoryId || !sku.trim()) return;
+    if (!name.trim() || !categoryId || !price) return;
 
-    // Check SKU uniqueness
-    const existing = await db.products
-      .where('sku')
-      .equals(sku.trim())
-      .filter(p => p.isDeleted === 0)
-      .first();
-    if (existing && existing.id !== editProduct?.id) {
-      toast.error(t('toast.skuExists', { sku: sku.trim(), name: existing.name }));
-      return;
+    // Le commerçant n'a pas à inventer une référence : on la crée si elle est vide.
+    let finalSku = sku.trim();
+    if (!finalSku) {
+      do {
+        finalSku = 'P' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      } while (await db.products.where('sku').equals(finalSku).first());
+    } else {
+      // Référence saisie à la main : doit rester unique
+      const existing = await db.products
+        .where('sku')
+        .equals(finalSku)
+        .filter(p => p.isDeleted === 0)
+        .first();
+      if (existing && existing.id !== editProduct?.id) {
+        toast.error(t('toast.skuExists', { sku: finalSku, name: existing.name }));
+        return;
+      }
     }
 
     const data = {
       name: name.trim(),
-      sku: sku.trim(),
+      sku: finalSku,
       categoryId: Number(categoryId),
       price: Number(price) || 0,
       hpp: Number(hpp) || 0,
       stock: Number(stock) || 0,
       trackStock,
-      unit: unit.trim() || 'pcs',
+      unit: unit.trim() || 'pièce',
       description: description.trim() || undefined,
       barcode: barcode.trim() || undefined,
       photo: photo || undefined,
@@ -563,18 +576,14 @@ export default function Produk() {
     <div className="px-4 pt-6 pb-4 space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-bold flex items-center gap-2">
-          <PackageIcon className="w-5 h-5 text-primary" />
+        <h1 className="text-2xl font-extrabold flex items-center gap-2">
+          <PackageIcon className="w-6 h-6 text-primary" />
           {t('title')}
         </h1>
         {canManage && (
           <div className="flex gap-2">
-            <Button size="sm" variant="outline" onClick={() => setImportDialogOpen(true)} className="h-9 gap-1.5">
-              <Upload className="w-4 h-4" />
-              {t('excel.importButton')}
-            </Button>
-            <Button size="sm" onClick={openAdd} className="h-9 gap-1.5">
-              <Plus className="w-4 h-4" />
+            <Button onClick={openAdd} className="h-12 px-5 gap-2 text-base font-bold">
+              <Plus className="w-5 h-5" />
               {t('addButton')}
             </Button>
           </div>
@@ -635,24 +644,23 @@ export default function Produk() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-semibold truncate">{p.name}</h3>
-                      <Badge variant="outline" className="text-[10px] shrink-0" style={{ borderColor: getCategoryColor(p.categoryId), color: getCategoryColor(p.categoryId) }}>
+                      <h3 className="text-base font-bold truncate">{p.name}</h3>
+                      <Badge variant="outline" className="text-xs shrink-0" style={{ borderColor: getCategoryColor(p.categoryId), color: getCategoryColor(p.categoryId) }}>
                         {getCategoryName(p.categoryId)}
                       </Badge>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-0.5">{t('card.sku')}: {p.sku || '-'}</p>
-                    {p.description && (
+                                        {p.description && (
                       <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2 whitespace-pre-line">
                         {p.description}
                       </p>
                     )}
                     <div className="flex items-center gap-3 mt-1.5">
-                      <span className="text-sm font-bold text-primary">{rp(p.price)}</span>
-                      <span className="text-xs text-muted-foreground">{t('card.hpp')}: {rp(p.hpp)}</span>
+                      <span className="text-lg font-black text-primary">{rp(p.price)}</span>
+                      {p.hpp > 0 && <span className="text-sm text-muted-foreground">{t('card.hpp')} : {rp(p.hpp)}</span>}
                     </div>
                     <div className="flex items-center gap-2 mt-1">
                       {isStockManaged(p) ? (
-                        <span className={cn('text-xs font-medium px-1.5 py-0.5 rounded', p.stock <= 5 ? 'bg-destructive/10 text-destructive' : 'bg-success/10 text-success')}>
+                        <span className={cn('text-sm font-semibold px-2 py-0.5 rounded', p.stock <= 5 ? 'bg-destructive/10 text-destructive' : 'bg-success/10 text-success')}>
                           {t('card.stock')}: {p.stock} {p.unit}
                         </span>
                       ) : (
@@ -663,14 +671,14 @@ export default function Produk() {
                       )}
                     </div>
                   </div>
-                  <div className="flex flex-col gap-1">
+                  <div className="flex flex-col gap-3">
                     {canManage ? (
                       <>
-                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(p)}>
-                          <Edit2 className="w-3.5 h-3.5" />
+                        <Button variant="secondary" size="icon" className="h-11 w-11 rounded-xl" aria-label={t('dialog.titleEdit')} onClick={() => openEdit(p)}>
+                          <Edit2 className="w-5 h-5" />
                         </Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setDeleteId(p.id!)}>
-                          <Trash2 className="w-3.5 h-3.5" />
+                        <Button variant="ghost" size="icon" className="h-11 w-11 rounded-xl text-destructive" aria-label={t('deleteDialog.confirm')} onClick={() => setDeleteId(p.id!)}>
+                          <Trash2 className="w-5 h-5" />
                         </Button>
                       </>
                     ) : null}
@@ -682,176 +690,160 @@ export default function Produk() {
         </div>
       )}
 
+      {canManage && (
+        <div className="text-center pt-2">
+          <button type="button" onClick={() => setImportDialogOpen(true)} className="text-sm text-muted-foreground underline underline-offset-4">
+            {t('excel.importButton')}
+          </button>
+        </div>
+      )}
+
       {/* Add/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-w-[95vw] rounded-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editProduct ? t('dialog.titleEdit') : t('dialog.titleAdd')}</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 mt-2">
-            {/* Photo picker */}
-            <div className="space-y-1.5">
-              <Label>{t('dialog.photoLabel')}</Label>
+          <div className="space-y-5 mt-2">
+            {/* 1. Photo */}
+            <div className="space-y-2">
+              <Label className="text-base font-bold">{t('dialog.photoLabel')}</Label>
               <div className="flex items-center gap-3">
                 <div
-                  className="w-20 h-20 rounded-xl bg-muted border-2 border-dashed border-border flex items-center justify-center overflow-hidden cursor-pointer hover:border-primary/50 transition-colors"
-                  onClick={() => fileInputRef.current?.click()}
+                  className="w-24 h-24 rounded-2xl bg-muted border-2 border-dashed border-border flex items-center justify-center overflow-hidden cursor-pointer active:scale-95 transition-transform shrink-0"
+                  onClick={() => cameraInputRef.current?.click()}
                 >
                   {photo ? (
                     <img src={photo} alt={t('dialog.photoPreviewAlt')} className="w-full h-full object-cover" />
                   ) : (
-                    <Camera className="w-6 h-6 text-muted-foreground/50" />
+                    <Camera className="w-9 h-9 text-muted-foreground/60" />
                   )}
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-8 text-xs gap-1.5"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <Camera className="w-3.5 h-3.5" />
-                    {photo ? t('dialog.photoChange') : t('dialog.photoSelect')}
+                <div className="flex flex-col gap-2 flex-1">
+                  <Button type="button" className="h-11 gap-2 text-base font-semibold" onClick={() => cameraInputRef.current?.click()}>
+                    <Camera className="w-5 h-5" />
+                    {t('dialog.photoTake')}
+                  </Button>
+                  <Button type="button" variant="outline" className="h-11 gap-2 text-base" onClick={() => fileInputRef.current?.click()}>
+                    <ImageIcon className="w-5 h-5" />
+                    {t('dialog.photoGallery')}
                   </Button>
                   {photo && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="h-8 text-xs text-destructive gap-1.5"
-                      onClick={() => setPhoto(undefined)}
-                    >
-                      <X className="w-3.5 h-3.5" />
+                    <button type="button" className="text-sm text-destructive underline underline-offset-4 text-left" onClick={() => setPhoto(undefined)}>
                       {t('dialog.photoRemove')}
-                    </Button>
+                    </button>
                   )}
                 </div>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handlePhotoSelect}
-                />
+                <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handlePhotoSelect} />
+                <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handlePhotoSelect} />
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label>{t('dialog.nameLabel')} *</Label>
-              <Input value={name} onChange={e => setName(e.target.value)} placeholder={t('dialog.namePlaceholder')} className="h-11" />
+            {/* 2. Nom */}
+            <div className="space-y-2">
+              <Label className="text-base font-bold">{t('dialog.nameLabel')}</Label>
+              <Input value={name} onChange={e => setName(e.target.value)} placeholder={t('dialog.namePlaceholder')} className="h-14 text-lg" />
             </div>
-            <div className="space-y-1.5">
-              <Label>{t('dialog.skuLabel')} *</Label>
-              <div className="flex gap-2">
-                <Input value={sku} onChange={e => setSku(e.target.value)} placeholder={t('dialog.skuPlaceholder')} className="h-11 flex-1" />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="h-11 w-11 shrink-0"
-                  title={t('dialog.scanCamera')}
-                  onClick={() => setScanTarget('sku')}
-                >
-                  <ScanLine className="w-4 h-4" />
-                </Button>
+
+            {/* 3. Prix */}
+            <div className="space-y-2">
+              <Label className="text-base font-bold">{t('dialog.priceLabel')}</Label>
+              <div className="relative">
+                <Input type="number" inputMode="numeric" value={price} onChange={e => setPrice(e.target.value)} placeholder={t('dialog.pricePlaceholder')} className="h-14 text-lg pr-20" />
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-base font-semibold text-muted-foreground">FCFA</span>
               </div>
             </div>
-            <div className="space-y-1.5">
-              <Label>{t('dialog.categoryLabel')} *</Label>
-              <Select value={categoryId} onValueChange={setCategoryId}>
-                <SelectTrigger className="h-11"><SelectValue placeholder={t('dialog.categoryPlaceholder')} /></SelectTrigger>
-                <SelectContent>
-                  {(categories && categories.length > 0) ? categories.map(c => (
-                    <SelectItem key={c.id} value={c.id!.toString()}>{c.icon} {c.name}</SelectItem>
-                  )) : (
-                    <SelectItem value="__empty" disabled>{t('dialog.categoryEmpty')}</SelectItem>
-                  )}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
-                <Label>{t('dialog.priceLabel')} *</Label>
-                <Input type="number" value={price} onChange={e => setPrice(e.target.value)} placeholder={t('dialog.pricePlaceholder')} className="h-11" />
-              </div>
-              <div className="space-y-1.5">
-                <Label>{t('dialog.hppLabel')}</Label>
-                <Input type="number" value={hpp} onChange={e => setHpp(e.target.value)} placeholder={t('dialog.hppPlaceholder')} className="h-11" />
-              </div>
-            </div>
-            <div className="flex items-center justify-between rounded-xl border border-border p-3">
-              <div className="space-y-0.5 pr-3">
-                <Label className="text-sm">{t('dialog.manageStockLabel')}</Label>
-                <p className="text-[11px] text-muted-foreground leading-snug">
-                  {trackStock
-                    ? t('dialog.stockEnabledHint')
-                    : t('dialog.stockDisabledHint')}
-                </p>
-              </div>
-              <Switch checked={trackStock} onCheckedChange={setTrackStock} />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              {trackStock && (
-                <div className="space-y-1.5">
-                  <Label>{t('dialog.stockLabel')}</Label>
-                  <Input type="number" value={stock} onChange={e => setStock(e.target.value)} placeholder={t('dialog.stockPlaceholder')} className="h-11" />
+
+            {/* 4. Quantité */}
+            {trackStock && (
+              <div className="space-y-2">
+                <Label className="text-base font-bold">{t('dialog.stockLabel')}</Label>
+                <div className="grid grid-cols-2 gap-3">
+                  <Input type="number" inputMode="numeric" value={stock} onChange={e => setStock(e.target.value)} placeholder={t('dialog.stockPlaceholder')} className="h-14 text-lg" />
+                  <Select value={unit} onValueChange={setUnit}>
+                    <SelectTrigger className="h-14 text-lg"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      {unitOptions.length === 0 ? (
+                        <SelectItem value="pièce">pièce</SelectItem>
+                      ) : (
+                        unitOptions.map(u => (
+                          <SelectItem key={u} value={u}>{u}</SelectItem>
+                        ))
+                      )}
+                    </SelectContent>
+                  </Select>
                 </div>
-              )}
-              <div className={cn('space-y-1.5', !trackStock && 'col-span-2')}>
-                <Label>{t('dialog.unitLabel')}</Label>
-                <Select value={unit} onValueChange={setUnit}>
-                  <SelectTrigger className="h-11"><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    {unitOptions.length === 0 ? (
-                      <SelectItem value="pcs">pcs</SelectItem>
-                    ) : (
-                      unitOptions.map(u => (
-                        <SelectItem key={u} value={u}>{u}</SelectItem>
-                      ))
-                    )}
-                  </SelectContent>
-                </Select>
               </div>
-            </div>
-            <div className="space-y-1.5">
-              <Label>{t('dialog.barcodeLabel')}</Label>
-              <div className="flex gap-2">
-                <Input value={barcode} onChange={e => setBarcode(e.target.value)} placeholder={t('dialog.barcodePlaceholder')} className="h-11 flex-1" />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="h-11 w-11 shrink-0"
-                  title={t('dialog.copyFromSku')}
-                  onClick={() => setBarcode(sku.trim())}
-                >
-                  <Copy className="w-4 h-4" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="h-11 w-11 shrink-0"
-                  title={t('dialog.scanCamera')}
-                  onClick={() => setScanTarget('barcode')}
-                >
-                  <ScanLine className="w-4 h-4" />
-                </Button>
+            )}
+
+            {/* Options avancées, cachées par défaut */}
+            <button
+              type="button"
+              onClick={() => setShowMore(v => !v)}
+              className="w-full flex items-center justify-center gap-2 h-12 rounded-xl bg-muted text-base font-semibold"
+            >
+              {showMore ? t('dialog.lessOptions') : t('dialog.moreOptions')}
+              {showMore ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+            </button>
+
+            {showMore && (
+              <div className="space-y-5 rounded-2xl border border-border p-4">
+                <div className="space-y-2">
+                  <Label className="text-base font-bold">{t('dialog.categoryLabel')}</Label>
+                  <Select value={categoryId} onValueChange={setCategoryId}>
+                    <SelectTrigger className="h-12 text-base"><SelectValue placeholder={t('dialog.categoryPlaceholder')} /></SelectTrigger>
+                    <SelectContent>
+                      {(categories && categories.length > 0) ? categories.map(c => (
+                        <SelectItem key={c.id} value={c.id!.toString()}>{c.name}</SelectItem>
+                      )) : (
+                        <SelectItem value="__empty" disabled>{t('dialog.categoryEmpty')}</SelectItem>
+                      )}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-base font-bold">{t('dialog.hppLabel')}</Label>
+                  <div className="relative">
+                    <Input type="number" inputMode="numeric" value={hpp} onChange={e => setHpp(e.target.value)} placeholder={t('dialog.hppPlaceholder')} className="h-12 text-base pr-20" />
+                    <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted-foreground">FCFA</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{t('dialog.hppHint')}</p>
+                </div>
+                <div className="flex items-center justify-between rounded-xl border border-border p-3">
+                  <div className="space-y-0.5 pr-3">
+                    <Label className="text-base font-bold">{t('dialog.manageStockLabel')}</Label>
+                    <p className="text-sm text-muted-foreground leading-snug">
+                      {trackStock ? t('dialog.stockEnabledHint') : t('dialog.stockDisabledHint')}
+                    </p>
+                  </div>
+                  <Switch checked={trackStock} onCheckedChange={setTrackStock} />
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-base font-bold">{t('dialog.skuLabel')}</Label>
+                  <div className="flex gap-2">
+                    <Input value={sku} onChange={e => setSku(e.target.value)} placeholder={t('dialog.skuPlaceholder')} className="h-12 text-base flex-1" />
+                    <Button type="button" variant="outline" size="icon" className="h-12 w-12 shrink-0" title={t('dialog.scanCamera')} onClick={() => setScanTarget('sku')}>
+                      <ScanLine className="w-5 h-5" />
+                    </Button>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{t('dialog.skuHint')}</p>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-base font-bold">{t('dialog.barcodeLabel')}</Label>
+                  <div className="flex gap-2">
+                    <Input value={barcode} onChange={e => setBarcode(e.target.value)} placeholder={t('dialog.barcodePlaceholder')} className="h-12 text-base flex-1" />
+                    <Button type="button" variant="outline" size="icon" className="h-12 w-12 shrink-0" title={t('dialog.scanCamera')} onClick={() => setScanTarget('barcode')}>
+                      <ScanLine className="w-5 h-5" />
+                    </Button>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-base font-bold">{t('dialog.descriptionLabel')}</Label>
+                  <Textarea value={description} onChange={e => setDescription(e.target.value)} placeholder={t('dialog.descriptionPlaceholder')} rows={3} maxLength={500} className="text-base" />
+                </div>
               </div>
-            </div>
-            <div className="space-y-1.5">
-              <Label>{t('dialog.descriptionLabel')}</Label>
-              <Textarea
-                value={description}
-                onChange={e => setDescription(e.target.value)}
-                placeholder={t('dialog.descriptionPlaceholder')}
-                rows={3}
-                maxLength={500}
-              />
-              <p className="text-[10px] text-muted-foreground text-right">{description.length}{t('dialog.descriptionCounter')}</p>
-            </div>
-            <Button className="w-full h-12 text-base font-semibold" onClick={handleSave} disabled={!name.trim() || !categoryId || !sku.trim()}>
+            )}
+            <Button className="w-full h-14 text-lg font-extrabold" onClick={handleSave} disabled={!name.trim() || !categoryId || !price}>
               {editProduct ? t('saveButton.edit') : t('saveButton.add')}
             </Button>
           </div>

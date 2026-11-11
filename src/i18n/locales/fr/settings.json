@@ -730,7 +730,7 @@
     },
     "title": "Caisse",
     "editingBill": "Modification de la note",
-    "openBill": "Note en attente",
+    "openBill": "Mis de côté",
     "searchPlaceholder": "Rechercher un produit...",
     "scanPlaceholder": "Scannez ou saisissez la référence / le code-barres puis appuyez sur Entrée...",
     "categoryAll": "Tous",
@@ -750,50 +750,50 @@
       "editOpenBillLabel": "— modification de la note"
     },
     "itemNotes": {
-      "add": "Ajouter une note",
+      "add": "Note",
       "placeholder": "ex. sans sucre..."
     },
     "itemDiscount": {
-      "add": "Ajouter une remise",
+      "add": "Réduction",
       "change": "Modifier la remise"
     },
     "cartDiscount": {
-      "label": "Remise",
-      "add": "Ajouter une remise",
+      "label": "Réduction",
+      "add": "Faire une réduction",
       "change": "Modifier",
       "subtotal": "Sous-total",
       "discount": "Remise",
       "total": "Total"
     },
     "buttons": {
-      "saveBill": "Enregistrer la note",
+      "saveBill": "Mettre de côté",
       "saveAndPrintKitchen": "Enregistrer et imprimer le bon de préparation",
       "saveOnly": "Enregistrer seulement",
       "printKitchen": "Imprimer le bon de préparation",
-      "pay": "Payer",
+      "pay": "PAYER",
       "cancelBill": "Annuler cette note",
       "ok": "OK",
       "cancel": "Annuler"
     },
     "checkout": {
       "title": "Paiement",
-      "totalLabel": "Total à payer",
-      "debtLabel": "Payer à crédit",
-      "debtDesc": "Le paiement peut être partiellement ou totalement à crédit",
-      "paymentMethod": "Mode de paiement",
+      "totalLabel": "À payer",
+      "debtLabel": "Il paiera plus tard (dette)",
+      "debtDesc": "Je note la dette, il paiera après",
+      "paymentMethod": "Comment il paie ?",
       "amountLabel": {
-        "debt": "Acompte",
-        "full": "Montant payé"
+        "debt": "Il me donne maintenant",
+        "full": "Il me donne"
       },
-      "amountPlaceholder": "Saisissez le montant payé...",
-      "exactMoney": "Compte exact",
+      "amountPlaceholder": "Montant reçu",
+      "exactMoney": "Montant juste",
       "reset": "Effacer",
       "table": "Table",
-      "notes": "Notes supplémentaires (facultatif)",
-      "remainingDebt": "Dette restante",
-      "remainingDebtHint": "Le client doit être choisi dans la liste",
-      "changeLabel": "Monnaie à rendre",
-      "confirmButton": "Valider la vente"
+      "notes": "Une remarque (facultatif)",
+      "remainingDebt": "Il me doit encore",
+      "remainingDebtHint": "Choisissez le client dans la liste",
+      "changeLabel": "Je lui rends",
+      "confirmButton": "VALIDER LA VENTE"
     },
     "discountDialog": {
       "title": "Remise sur la vente",
