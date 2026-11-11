@@ -104,7 +104,7 @@ export default function Laporan() {
     if (!expenseByCategory[key]) {
       expenseByCategory[key] = {
         name: key,
-        icon: cat?.icon ?? '📦',
+        icon: cat?.icon ?? '',
         color: cat?.color ?? '#6B7280',
         amount: 0,
       };
@@ -410,7 +410,7 @@ export default function Laporan() {
                   <div key={cat.name}>
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded flex items-center justify-center text-sm" style={{ backgroundColor: cat.color + '20' }}>{cat.icon}</span>
+                        <span className="w-6 h-6 rounded flex items-center justify-center text-sm" style={{ backgroundColor: cat.color + '20' }}><span className="inline-block w-3 h-3 rounded-full" style={{ backgroundColor: cat.color }} /></span>
                         <span className="text-sm">{cat.name}</span>
                       </div>
                       <div className="text-right">

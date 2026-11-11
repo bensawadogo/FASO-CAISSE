@@ -69,7 +69,7 @@ export default function ProductCategoriesSettings() {
           {categories?.map(c => (
             <div key={c.id} className="flex items-center justify-between py-1.5">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded flex items-center justify-center text-sm" style={{ backgroundColor: c.color + '20' }}>{c.icon}</span>
+                <span className="w-6 h-6 rounded flex items-center justify-center text-sm" style={{ backgroundColor: c.color + '20' }}>{c.icon || <span className="w-3 h-3 rounded-full" style={{ backgroundColor: c.color }} />}</span>
                 <span className="text-sm font-medium">{c.name}</span>
               </div>
               <div className="flex gap-1">

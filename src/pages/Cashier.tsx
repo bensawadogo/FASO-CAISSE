@@ -1218,9 +1218,9 @@ export default function Kasir() {
                       <span className="text-sm font-bold text-primary">{rp(bill.total)}</span>
                     </div>
                     <div className="flex gap-1.5 text-[10px] text-muted-foreground mb-2">
-                      {bill.customerName && <span>👤 {bill.customerName}</span>}
-                      {bill.tableNumber && <span>🪑 {t('cashier.openBillsSheet.tablePrefix', { number: bill.tableNumber })}</span>}
-                      {bill.remarks && <span className="truncate max-w-[120px]">📝 {bill.remarks}</span>}
+                      {bill.customerName && <span className="inline-flex items-center gap-1"><User className="w-3.5 h-3.5" />{bill.customerName}</span>}
+                      {bill.tableNumber && <span className="inline-flex items-center gap-1"><Hash className="w-3.5 h-3.5" />{t('cashier.openBillsSheet.tablePrefix', { number: bill.tableNumber })}</span>}
+                      {bill.remarks && <span className="truncate max-w-[120px] inline-flex items-center gap-1"><Pencil className="w-3.5 h-3.5 shrink-0" />{bill.remarks}</span>}
                     </div>
                     <div className="space-y-2">
                       <div className="flex gap-2">

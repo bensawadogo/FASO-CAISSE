@@ -120,5 +120,22 @@
     "btnReupload": "Envoyer à nouveau",
     "btnCancel": "Annuler",
     "toastSuccess": "{{count}} nouveaux produits importés avec succès."
+  },
+  "catalog": {
+    "link": "Ajouter des produits courants",
+    "title": "Mes produits courants",
+    "subtitle": "Touchez ce que vous vendez et mettez le prix. C'est tout.",
+    "pickType": "Quel est votre commerce ?",
+    "pricePlaceholder": "Prix",
+    "qtyPlaceholder": "Quantité (facultatif)",
+    "alreadyAdded": "Déjà dans vos produits",
+    "missingPrice_one": "{{count}} produit sans prix",
+    "missingPrice_other": "{{count}} produits sans prix",
+    "addNone": "Touchez un produit pour commencer",
+    "addButton_one": "Ajouter {{count}} produit",
+    "addButton_other": "Ajouter {{count}} produits",
+    "added_one": "{{count}} produit ajouté",
+    "added_other": "{{count}} produits ajoutés",
+    "error": "Impossible d'ajouter les produits"
   }
 }

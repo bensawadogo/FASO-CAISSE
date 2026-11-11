@@ -14,6 +14,7 @@ import AppLayout from "./components/layout/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import Cashier from "./pages/Cashier";
 import Products from "./pages/Products";
+import Catalog from "./pages/Catalog";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import SupplierPage from "./pages/Supplier";
@@ -72,6 +73,14 @@ const App = () => {
                     element={
                       <ErrorBoundary>
                         <Cashier />
+                      </ErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/catalog"
+                    element={
+                      <ErrorBoundary>
+                        <Catalog />
                       </ErrorBoundary>
                     }
                   />

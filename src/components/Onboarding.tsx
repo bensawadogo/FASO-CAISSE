@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom';
+import { BUSINESS_PRESETS, CATEGORY_COLORS, getPreset } from '@/lib/business-presets';
 import { useState, useMemo, useEffect } from 'react';
 import { Store, MapPin, Phone, ChevronRight, ChevronLeft, ShoppingCart, Package, BarChart3, Shield, Database, Palette, Download, CheckCircle2, Globe, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -64,6 +66,9 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
   const [address, setAddress] = useState('');
   const [phone, setPhone] = useState('');
   const [loadDummy, setLoadDummy] = useState(false);
+  const [businessType, setBusinessType] = useState('');
+  const [showMoreInfo, setShowMoreInfo] = useState(false);
+  const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [themeColor, setThemeColorState] = useState('215');
@@ -214,6 +219,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
           phone: phone.trim(),
           onboardingDone: true,
           themeColor,
+          businessType: businessType || undefined,
         });
       } else {
         await db.storeSettings.add({
@@ -225,6 +231,8 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
           onboardingDone: true,
           lastBackupAt: null,
           themeColor,
+          businessType: businessType || undefined,
+          deviceId: crypto.randomUUID(),
         });
       }
 
@@ -232,11 +240,29 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
         await seedDummyData();
       }
 
+      // Rayons du type de commerce (installation neuve seulement : on ne touche pas aux données d'un commerçant existant)
+      const preset = getPreset(businessType);
+      const useCatalog = !!preset && preset.categories.length > 0 && !loadDummy;
+      if (useCatalog && preset && (await db.products.count()) === 0) {
+        await db.categories.clear();
+        await db.categories.bulkAdd(
+          preset.categories.map((c, i) => ({
+            name: c.name,
+            color: CATEGORY_COLORS[i % CATEGORY_COLORS.length],
+            icon: '',
+            createdAt: new Date(),
+            isDeleted: 0,
+            deletedAt: null,
+          })),
+        );
+      }
+
       // Fresh installs shouldn't see the "What's New" modal for shipped
       // features that exist at install time — those aren't new to them.
       // Mark every current feature id as seen so they only get future ones.
   
       onComplete();
+      if (useCatalog) navigate('/catalog');
     } finally {
       setSaving(false);
     }
@@ -413,9 +439,44 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                   placeholder={t('store.storeNamePlaceholder')}
                   value={storeName}
                   onChange={e => setStoreName(e.target.value)}
-                  className="h-12"
+                  className="h-14 text-lg"
                 />
               </div>
+              {/* Type de commerce : préremplit les rayons et propose un catalogue */}
+              <div className="space-y-2">
+                <Label className="text-base font-bold">{t('store.businessType')}</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {BUSINESS_PRESETS.map(bp => {
+                    const Icon = bp.icon;
+                    const active = businessType === bp.id;
+                    return (
+                      <button
+                        key={bp.id}
+                        type="button"
+                        onClick={() => setBusinessType(bp.id)}
+                        className={cn(
+                          'flex flex-col items-center gap-1.5 rounded-2xl border-2 p-3 text-center transition-colors active:scale-95 min-h-[96px] justify-center',
+                          active ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-card text-foreground',
+                        )}
+                      >
+                        <Icon className="w-7 h-7" />
+                        <span className="text-sm font-bold leading-tight">{bp.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowMoreInfo(v => !v)}
+                className="w-full h-12 rounded-xl bg-muted text-base font-semibold"
+              >
+                {showMoreInfo ? t('store.lessInfo') : t('store.moreInfo')}
+              </button>
+
+              {showMoreInfo && (
+                <div className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="address" className="flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5" />
@@ -477,6 +538,8 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                   }}
                 />
               </div>
+                </div>
+              )}
             </div>
           </div>
         )}

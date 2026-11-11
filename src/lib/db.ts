@@ -305,6 +305,7 @@ export interface StoreSettings {
   cloudAutoBackupInterval?: 'off' | 'hourly' | 'daily' | 'weekly'; // auto cloud backup cadence (default off)
   cloudAutoBackupHours?: number; // interval jam bila cloudAutoBackupInterval === 'hourly'
   lastCloudBackupAt?: Date | null; // last successful upload to cloud
+  businessType?: string; // id de BUSINESS_PRESETS choisi à l'installation
   allowDebt?: boolean; // opt-in pembayaran sebagian/seluruhnya sebagai hutang
   cloudStoreId?: string | null; // cloud store ID yang di-bind ke device ini untuk sync
   printLogo?: boolean; // toggle to print store logo on ESC/POS receipt
@@ -928,9 +929,9 @@ export async function seedDefaultData() {
   const categoryCount = await db.categories.count();
   if (categoryCount === 0) {
     await db.categories.bulkAdd([
-      { name: 'Alimentation', color: '#FF6B35', icon: '🍚', createdAt: new Date(), isDeleted: 0, deletedAt: null },
-      { name: 'Boissons', color: '#4ECDC4', icon: '🥤', createdAt: new Date(), isDeleted: 0, deletedAt: null },
-      { name: 'Autres', color: '#95A5A6', icon: '📦', createdAt: new Date(), isDeleted: 0, deletedAt: null },
+      { name: 'Alimentation', color: '#FF6B35', icon: '', createdAt: new Date(), isDeleted: 0, deletedAt: null },
+      { name: 'Boissons', color: '#4ECDC4', icon: '', createdAt: new Date(), isDeleted: 0, deletedAt: null },
+      { name: 'Autres', color: '#95A5A6', icon: '', createdAt: new Date(), isDeleted: 0, deletedAt: null },
     ]);
   }
 
@@ -985,12 +986,12 @@ export async function seedDefaultData() {
   if (expenseCatCount === 0) {
     const now = new Date();
     await db.expenseCategories.bulkAdd([
-      { name: 'Électricité et eau', color: '#FBBF24', icon: '💡', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Loyer',          color: '#8B5CF6', icon: '🏠', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Salaires',       color: '#10B981', icon: '👤', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Transport',      color: '#3B82F6', icon: '🚚', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Fonctionnement', color: '#F97316', icon: '🧰', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
-      { name: 'Autres',          color: '#6B7280', icon: '📦', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Électricité et eau', color: '#FBBF24', icon: '', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Loyer',          color: '#8B5CF6', icon: '', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Salaires',       color: '#10B981', icon: '', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Transport',      color: '#3B82F6', icon: '', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Fonctionnement', color: '#F97316', icon: '', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
+      { name: 'Autres',          color: '#6B7280', icon: '', isDefault: 1, createdAt: now, isDeleted: 0, deletedAt: null },
     ]);
   }
 

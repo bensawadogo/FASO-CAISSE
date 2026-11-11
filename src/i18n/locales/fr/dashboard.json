@@ -56,6 +56,8 @@
       "sold_other": "Aujourd'hui, vous avez fait {{count}} ventes, pour {{amount}} francs.",
       "gain": "Votre gain est de {{amount}} francs.",
       "low": "Attention, bientôt fini : {{names}}."
-    }
+    },
+    "addProductsTitle": "Ajoutez vos produits",
+    "addProductsDesc": "Choisissez dans la liste, mettez le prix."
   }
 }

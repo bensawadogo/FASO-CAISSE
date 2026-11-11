@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, isStockManaged, type Product, type Category } from '@/lib/db';
 import { useState, useRef } from 'react';
-import { Plus, Search, Edit2, Trash2, Package as PackageIcon, Camera, X, Copy, Infinity as InfinityIcon, ScanLine, Upload, Download, ChevronDown, ChevronUp, Image as ImageIcon, AlertTriangle, CheckCircle2, XCircle, Loader2, FileSpreadsheet } from 'lucide-react';
+import { Plus, Search, Edit2, Trash2, Package as PackageIcon, Camera, X, Copy, Infinity as InfinityIcon, ScanLine, Upload, Download, ListChecks, ChevronDown, ChevronUp, Image as ImageIcon, AlertTriangle, CheckCircle2, XCircle, Loader2, FileSpreadsheet } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,6 +18,7 @@ import { toast } from 'sonner';
 import { useAuth } from '@/hooks/use-auth';
 import BarcodeScanner from '@/components/BarcodeScanner';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@/components/ui/table';
 import { downloadOrShareFile } from '@/lib/file-utils';
 
@@ -608,11 +609,18 @@ export default function Produk() {
           <SelectContent>
             <SelectItem value="all">{t('filterAll')}</SelectItem>
             {categories?.map(c => (
-              <SelectItem key={c.id} value={c.id!.toString()}>{c.icon} {c.name}</SelectItem>
+              <SelectItem key={c.id} value={c.id!.toString()}>{c.name}</SelectItem>
             ))}
           </SelectContent>
         </Select>
       </div>
+
+      {canManage && (
+        <Link to="/catalog" className="flex items-center justify-center gap-2 h-12 rounded-xl bg-primary/10 text-primary text-base font-bold active:scale-[0.98] transition-transform">
+          <ListChecks className="w-5 h-5" />
+          {t('catalog.link')}
+        </Link>
+      )}
 
       {/* Product count */}
       <p className="text-xs text-muted-foreground">{t('productCount', { count: filtered.length })}</p>

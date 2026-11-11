@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
-import { Volume2, ShoppingCart, Package, Truck, HandCoins, Wallet, BarChart3, History, AlertTriangle, Clock, TrendingUp, MousePointerClick, type LucideIcon } from 'lucide-react';
+import { Volume2, ListChecks, ChevronRight, ShoppingCart, Package, Truck, HandCoins, Wallet, BarChart3, History, AlertTriangle, Clock, TrendingUp, MousePointerClick, type LucideIcon } from 'lucide-react';
 import BackupReminder, { shouldShowBackupReminder, exportBackupData } from '@/components/BackupReminder';
 import { useAuth } from '@/hooks/use-auth';
 import type { PermissionKey } from '@/lib/db';
@@ -55,6 +55,7 @@ export default function Dashboard() {
     db.products.filter((p) => p.isDeleted === 0 && isStockManaged(p) && p.stock <= 5).toArray(),
   );
 
+  const salesEver = useLiveQuery(() => db.transactions.count(), []);
   const productCount = useLiveQuery(() => db.products.filter((p) => p.isDeleted === 0).count());
 
   if (storeSettings === undefined) return null; // chargement
@@ -63,7 +64,7 @@ export default function Dashboard() {
   const totalProfit = todayTransactions?.reduce((sum, tx) => sum + tx.profit, 0) ?? 0;
   const txCount = todayTransactions?.length ?? 0;
   const showBackup =
-    !backupDismissed && storeSettings && shouldShowBackupReminder(storeSettings.lastBackupAt) && can('manage_backup');
+    !backupDismissed && storeSettings && shouldShowBackupReminder(storeSettings.lastBackupAt) && can('manage_backup') && (salesEver ?? 0) > 0;
 
   const tiles = TILES.filter((tile) => {
     if (tile.perm) return can(tile.perm);
@@ -142,6 +143,23 @@ export default function Dashboard() {
         <p className="text-center text-base font-semibold text-green-700 dark:text-green-400">
           <MousePointerClick className="inline w-5 h-5 mr-1.5 -mt-1" aria-hidden />{t('home.firstSaleHint')}
         </p>
+      )}
+
+      {/* Aucun produit : on propose le catalogue prêt à l'emploi */}
+      {productCount === 0 && can('manage_products') && (
+        <Link
+          to="/catalog"
+          className="flex items-center gap-4 rounded-3xl bg-primary text-primary-foreground p-5 shadow-lg active:scale-[0.98] transition-transform"
+        >
+          <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-white/20 shrink-0">
+            <ListChecks className="w-8 h-8" />
+          </span>
+          <span className="flex-1">
+            <span className="block text-xl font-extrabold leading-tight">{t('home.addProductsTitle')}</span>
+            <span className="block text-base opacity-90">{t('home.addProductsDesc')}</span>
+          </span>
+          <ChevronRight className="w-6 h-6 shrink-0" />
+        </Link>
       )}
 
       {/* Ventes du jour */}

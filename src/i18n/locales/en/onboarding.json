@@ -44,8 +44,11 @@
     "loadDummyDesc": "11 products, 2 suppliers, 3 demo transactions",
     "theme": "Theme Color",
     "themeDesc": "Choose the app's main color",
-    "start": "Start Selling! 🚀",
-    "saving": "Saving..."
+    "start": "Start Selling!",
+    "saving": "Saving...",
+    "businessType": "What kind of shop do you run?",
+    "moreInfo": "More info (optional)",
+    "lessInfo": "Less info"
   },
   "restore": {
     "title": "Already have a backup?",
@@ -55,7 +58,7 @@
   },
   "navigation": {
     "next": "Next",
-    "finish": "Start Selling! 🚀",
+    "finish": "Start Selling!",
     "saving": "Saving..."
   },
   "toast": {

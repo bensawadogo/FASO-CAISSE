@@ -56,6 +56,8 @@
       "sold_other": "Today you made {{count}} sales, for {{amount}} francs.",
       "gain": "Your profit is {{amount}} francs.",
       "low": "Careful, almost finished: {{names}}."
-    }
+    },
+    "addProductsTitle": "Add your products",
+    "addProductsDesc": "Pick from the list, enter the price."
   }
 }

@@ -298,7 +298,7 @@ export default function ExpensesPage() {
             <SelectItem value="all">{t('expenses.categoryFilter.all')}</SelectItem>
             {categories?.map((c) => (
               <SelectItem key={c.id} value={String(c.id)}>
-                {c.icon} {c.name}
+                {c.name}
               </SelectItem>
             ))}
           </SelectContent>
@@ -338,7 +338,7 @@ export default function ExpensesPage() {
                       className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-base"
                       style={{ backgroundColor: (cat?.color ?? '#6B7280') + '20' }}
                     >
-                      {cat?.icon ?? '📦'}
+                      <span className="inline-block w-3 h-3 rounded-full" style={{ backgroundColor: cat?.color ?? '#6B7280' }} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
@@ -431,7 +431,7 @@ export default function ExpensesPage() {
                 <SelectContent>
                   {categories?.map((c) => (
                     <SelectItem key={c.id} value={String(c.id)}>
-                      {c.icon} {c.name}
+                      {c.name}
                     </SelectItem>
                   ))}
                 </SelectContent>

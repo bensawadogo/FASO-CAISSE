@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { format, startOfDay, endOfDay } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
-import { ArrowLeft, Search, Receipt as ReceiptIcon, Calendar, ChevronRight, ShoppingBag, CalendarIcon, X, Trash2, ShoppingCart, UserCircle2 } from 'lucide-react';
+import { ArrowLeft, Search, Receipt as ReceiptIcon, Calendar, ChevronRight, ShoppingBag, CalendarIcon, X, Trash2, ShoppingCart, UserCircle2, StickyNote } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -364,9 +364,9 @@ export default function TransactionHistory() {
                               {cashierName(tx.createdBy)}
                             </span>
                           )}
-                          {tx.customerName && <span>👤 {tx.customerName}</span>}
+                          {tx.customerName && <span className="inline-flex items-center gap-1"><UserCircle2 className="w-3.5 h-3.5" />{tx.customerName}</span>}
                           {tx.tableNumber && <span>{t('transactionHistory.detail.table', { number: tx.tableNumber })}</span>}
-                          {tx.remarks && <span>📝 {tx.remarks}</span>}
+                          {tx.remarks && <span className="inline-flex items-center gap-1"><StickyNote className="w-3.5 h-3.5" />{tx.remarks}</span>}
                         </div>
                         <p className="text-[10px] text-muted-foreground truncate">
                           {getTxItems(tx.id).map(it => it.productName).join(', ')}
@@ -427,7 +427,7 @@ export default function TransactionHistory() {
                  {selectedTx.customerName && (
                    <div className="flex justify-between text-xs">
                      <span className="text-muted-foreground">{t('transactionHistory.detail.customer')}</span>
-                     <span>👤 {selectedTx.customerName}</span>
+                     <span className="inline-flex items-center gap-1"><UserCircle2 className="w-3.5 h-3.5" />{selectedTx.customerName}</span>
                    </div>
                  )}
                  {selectedTx.tableNumber && (
@@ -455,7 +455,7 @@ export default function TransactionHistory() {
                         {item.discountAmount > 0 && ` (${t('transactionHistory.detail.discount', { amount: rp(item.discountAmount) })})`}
                       </p>
                       {item.notes && (
-                        <p className="text-[10px] text-accent mt-0.5">📝 {item.notes}</p>
+                        <p className="text-xs text-accent mt-0.5 inline-flex items-center gap-1"><StickyNote className="w-3 h-3" />{item.notes}</p>
                       )}
                     </div>
                     <p className="text-sm font-semibold">{rp(item.subtotal)}</p>

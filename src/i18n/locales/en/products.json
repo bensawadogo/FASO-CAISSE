@@ -120,5 +120,22 @@
     "btnReupload": "Upload Again",
     "btnCancel": "Cancel",
     "toastSuccess": "Successfully imported {{count}} new products."
+  },
+  "catalog": {
+    "link": "Add common products",
+    "title": "My common products",
+    "subtitle": "Tap what you sell and enter the price. That's it.",
+    "pickType": "What kind of shop do you run?",
+    "pricePlaceholder": "Price",
+    "qtyPlaceholder": "Quantity (optional)",
+    "alreadyAdded": "Already in your products",
+    "missingPrice_one": "{{count}} product without price",
+    "missingPrice_other": "{{count}} products without price",
+    "addNone": "Tap a product to start",
+    "addButton_one": "Add {{count}} product",
+    "addButton_other": "Add {{count}} products",
+    "added_one": "{{count}} product added",
+    "added_other": "{{count}} products added",
+    "error": "Could not add the products"
   }
 }

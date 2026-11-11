@@ -44,8 +44,11 @@
     "loadDummyDesc": "11 produits, 2 fournisseurs, 3 ventes de démonstration",
     "theme": "Couleur du thème",
     "themeDesc": "Choisissez la couleur principale de l'application",
-    "start": "Commencer à vendre ! 🚀",
-    "saving": "Enregistrement..."
+    "start": "Commencer à vendre !",
+    "saving": "Enregistrement...",
+    "businessType": "Quel est votre commerce ?",
+    "moreInfo": "Plus d'infos (facultatif)",
+    "lessInfo": "Moins d'infos"
   },
   "restore": {
     "title": "Vous avez déjà une sauvegarde ?",
@@ -55,7 +58,7 @@
   },
   "navigation": {
     "next": "Suivant",
-    "finish": "Commencer à vendre ! 🚀",
+    "finish": "Commencer à vendre !",
     "saving": "Enregistrement..."
   },
   "toast": {
