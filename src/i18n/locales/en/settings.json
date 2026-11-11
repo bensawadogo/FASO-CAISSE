@@ -68,7 +68,7 @@
     }
   },
   "transactionsAndStock": {
-    "sectionTitle": "Transactions & Stock",
+    "sectionTitle": "My lists",
     "transactionHistory": {
       "title": "Transaction History",
       "description": "View all transactions & reprint receipts"
@@ -103,7 +103,7 @@
     }
   },
   "masterData": {
-    "sectionTitle": "Master Data & Preferences",
+    "sectionTitle": "The essentials",
     "allowDebt": {
       "title": "Allow Debt",
       "description": "Cashier can accept partial or full payment as debt"
@@ -165,7 +165,7 @@
   },
   "about": {
     "appName": "Caisse Faso",
-    "tagline": "POS and stock that work without Internet 🇧🇫",
+    "tagline": "Cash register and stock that work without Internet",
     "version": "v{{version}} • Data stored on device",
     "storageUsed": "Storage Used"
   },
@@ -1127,5 +1127,9 @@
     "opnameCancelled": "Stock count cancelled",
     "opnameCancelFailed": "Could not cancel the stock count",
     "opnameDetailFailed": "Could not read the details"
+  },
+  "advanced": {
+    "title": "Advanced settings",
+    "hint": "Employees, shelves, units, colours… Not needed to sell."
   }
 }

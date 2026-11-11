@@ -21,22 +21,22 @@
     "troubleshoot": "Si l'option n'apparaît pas, actualisez d'abord la page et réessayez. Certains navigateurs attendent une deuxième visite avant de proposer l'installation."
   },
   "employees": {
-    "sectionTitle": "Employés et accès",
+    "sectionTitle": "Mes employés",
     "owner": "Propriétaire",
     "staff": "Employé",
     "logout": "Se déconnecter",
     "activate": {
-      "title": "Activer le mode multi-utilisateurs",
-      "description": "Créez des comptes employés à accès limité. Vos données restent protégées.",
+      "title": "Donner un code à chaque employé",
+      "description": "Chacun entre son code PIN et ne voit que ce que vous autorisez.",
       "button": "Activer"
     },
     "manage": {
-      "title": "Gérer les employés",
-      "description": "{{count}} comptes enregistrés · gérez l'accès de chaque employé"
+      "title": "Mes employés",
+      "description": "{{count}} personnes · vous choisissez ce que chacun peut faire"
     },
     "active": {
-      "title": "Multi-utilisateurs activé",
-      "description": "Les employés doivent se connecter pour accéder à la caisse",
+      "title": "Les employés ont un code",
+      "description": "Chacun entre son code PIN pour ouvrir la caisse",
       "disable": "Désactiver"
     },
     "activateDialog": {
@@ -68,80 +68,80 @@
     }
   },
   "transactionsAndStock": {
-    "sectionTitle": "Ventes et stock",
+    "sectionTitle": "Mes listes",
     "transactionHistory": {
-      "title": "Historique des ventes",
-      "description": "Voir toutes les ventes et réimprimer les tickets"
+      "title": "Mes ventes d'avant",
+      "description": "Revoir les ventes et réimprimer un ticket"
     },
     "supplier": {
-      "title": "Fournisseurs",
-      "description": "Gérer les fournisseurs"
+      "title": "Mes fournisseurs",
+      "description": "Ceux chez qui j'achète"
     },
     "customers": {
-      "title": "Clients",
-      "description": "Gérer les clients"
+      "title": "Mes clients",
+      "description": "Noms et numéros de téléphone"
     },
     "debts": {
-      "title": "Liste des dettes",
-      "description": "{{count}} dettes impayées"
+      "title": "Ils me doivent",
+      "description": "{{count}} à payer"
     },
     "stockIn": {
-      "title": "Entrées de stock",
-      "description": "Enregistrer les arrivages et calculer le coût d'achat"
+      "title": "J'ai reçu de la marchandise",
+      "description": "Noter ce que j'ai acheté"
     },
     "stockOut": {
-      "title": "Sorties de stock",
-      "description": "Enregistrer les sorties hors vente (casse, perte…)"
+      "title": "Marchandise perdue ou cassée",
+      "description": "Noter ce qui sort sans être vendu"
     },
     "expenses": {
-      "title": "Dépenses",
-      "description": "Enregistrer les charges hors stock (électricité, salaires, loyer…)"
+      "title": "Mes dépenses",
+      "description": "Électricité, loyer, salaires…"
     },
     "stockReport": {
-      "title": "Rapport de stock",
-      "description": "Voir les mouvements de stock par période"
+      "title": "Mouvements du stock",
+      "description": "Ce qui est entré et sorti"
     }
   },
   "masterData": {
-    "sectionTitle": "Données de base et préférences",
+    "sectionTitle": "Les essentiels",
     "allowDebt": {
       "title": "Ventes à crédit",
       "description": "Un client peut payer plus tard. Vous notez ce qu'il vous doit."
     },
     "paymentMethods": {
       "title": "Modes de paiement",
-      "description": "{{count}} modes · espèces, Orange Money, Moov Money, virement"
+      "description": "{{count}} modes : espèces, Orange Money, Moov Money…"
     },
     "productCategory": {
-      "title": "Catégories de produits",
-      "description": "{{count}} catégories"
+      "title": "Rayons",
+      "description": "{{count}} rayons"
     },
     "expenseCategory": {
-      "title": "Catégories de dépenses",
-      "description": "{{count}} catégories"
+      "title": "Types de dépenses",
+      "description": "{{count}} types"
     },
     "units": {
-      "title": "Unités",
-      "description": "{{count}} unités · pièce, kg, sachet, etc."
+      "title": "Unités de vente",
+      "description": "{{count}} unités : pièce, kg, sachet…"
     },
     "receiptFooter": {
-      "title": "Paramètres du ticket",
-      "description": "Régler le message de bas de ticket et l'impression du logo",
+      "title": "Mon ticket",
+      "description": "Message en bas du ticket et logo",
       "placeholder": "Exemple : Merci de votre visite !",
       "saveSuccess": "Paramètres du ticket enregistrés"
     },
     "stockOpname": {
       "title": "Inventaire",
-      "description": "Ajuster les stocks physiques et enregistrer les écarts"
+      "description": "Comparer ce que j'ai vraiment avec ce que dit l'écran"
     },
     "theme": {
-      "title": "Couleur du thème",
-      "description": "Personnaliser la couleur principale de l'application",
+      "title": "Couleur de l'application",
+      "description": "Changer la couleur principale",
       "permissionLabel": "Gérer les paramètres de la boutique"
     },
     "backup": {
-      "title": "Sauvegarde et restauration",
-      "description": "Exporter / importer les données de la boutique (JSON)"
+      "title": "Sauvegarde de ma boutique",
+      "description": "Garder une copie de mes données. À faire souvent."
     },
     "cashierLayout": {
       "title": "Affichage de la caisse",
@@ -152,20 +152,20 @@
   },
   "bluetoothPrinter": {
     "title": "Imprimante Bluetooth",
-    "default": "Imprimante par défaut",
-    "notSelected": "Aucune sélection — les tickets seront imprimés sur la première imprimante jumelée trouvée.",
-    "search": "Rechercher les imprimantes jumelées",
+    "default": "Mon imprimante",
+    "notSelected": "Aucune imprimante choisie : le ticket sort sur la première imprimante trouvée.",
+    "search": "Chercher mes imprimantes",
     "searching": "Recherche...",
-    "selectPrinter": "Choisissez l'imprimante :",
+    "selectPrinter": "Touchez votre imprimante :",
     "unnamed": "Sans nom",
-    "hint": "Vérifiez d'abord que l'imprimante est jumelée dans les paramètres Bluetooth d'Android."
+    "hint": "Allumez l'imprimante et associez-la d'abord dans les réglages Bluetooth du téléphone."
   },
   "language": {
     "title": "Langue"
   },
   "about": {
     "appName": "Caisse Faso",
-    "tagline": "Caisse et stock qui marchent sans Internet 🇧🇫",
+    "tagline": "Caisse et stock qui marchent sans Internet",
     "version": "v{{version}} • Données enregistrées sur l'appareil",
     "storageUsed": "Espace utilisé"
   },
@@ -1127,5 +1127,9 @@
     "opnameCancelled": "Inventaire annulé",
     "opnameCancelFailed": "Impossible d'annuler l'inventaire",
     "opnameDetailFailed": "Impossible de lire le détail"
+  },
+  "advanced": {
+    "title": "Réglages avancés",
+    "hint": "Employés, rayons, unités, couleurs… Pas nécessaire pour vendre."
   }
 }

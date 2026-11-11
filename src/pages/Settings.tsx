@@ -40,6 +40,7 @@ export default function Pengaturan() {
   // PWA install
   const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
   const [installHelpOpen, setInstallHelpOpen] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   // Multi-user activation
   const [activateOpen, setActivateOpen] = useState(false);
@@ -270,8 +271,8 @@ export default function Pengaturan() {
             )}
           </div>
           <div className="flex-1">
-            <p className="text-sm font-semibold">{storeSettings?.storeName || t('storeFallback')}</p>
-            <p className="text-xs text-muted-foreground">{storeSettings?.address || t('notSet')}</p>
+            <p className="text-base font-semibold">{storeSettings?.storeName || t('storeFallback')}</p>
+            <p className="text-sm text-muted-foreground">{storeSettings?.address || t('notSet')}</p>
           </div>
           {can('manage_store_settings') && <Edit2 className="w-4 h-4 text-muted-foreground" />}
         </CardContent>
@@ -285,13 +286,13 @@ export default function Pengaturan() {
               <Smartphone className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold">{t('installApp.title')}</p>
-              <p className="text-[10px] text-muted-foreground">{t('installApp.hint')}</p>
+              <p className="text-base font-semibold">{t('installApp.title')}</p>
+              <p className="text-sm text-muted-foreground">{t('installApp.hint')}</p>
             </div>
             {canInstall ? (
               <Button
                 size="sm"
-                className="h-8 text-xs"
+                className="h-10 text-sm"
                 onClick={async () => {
                   const ok = await install();
                   if (ok) toast.success(t('installApp.installSuccess'));
@@ -304,7 +305,7 @@ export default function Pengaturan() {
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 text-xs"
+                className="h-10 text-sm"
                 onClick={() => setInstallHelpOpen(true)}
               >
                 {t('installApp.helpButton')}
@@ -322,12 +323,12 @@ export default function Pengaturan() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold truncate">{currentUser.name}</p>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-base font-semibold truncate">{currentUser.name}</p>
+              <p className="text-sm text-muted-foreground">
                 @{currentUser.username} · {currentUser.role === 'owner' ? t('employees.owner') : t('employees.staff')}
               </p>
             </div>
-            <Button variant="ghost" size="sm" className="h-8 text-xs gap-1 text-destructive" onClick={() => setLogoutOpen(true)}>
+            <Button variant="ghost" size="sm" className="h-10 text-sm gap-1 text-destructive" onClick={() => setLogoutOpen(true)}>
               <LogOut className="w-3.5 h-3.5" />
               {t('employees.logout')}
             </Button>
@@ -335,167 +336,20 @@ export default function Pengaturan() {
         </Card>
       ) : null}
 
-      {/* Karyawan & Akses links/activation */}
-      {isOwner && (
-        <div className="space-y-2">
-          <h2 className="text-sm font-semibold text-muted-foreground">{t('employees.sectionTitle')}</h2>
-          {!multiUserEnabled ? (
-            <Card className="border-0 shadow-sm">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <UsersIcon className="w-4 h-4" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold">{t('employees.activate.title')}</p>
-                  <p className="text-[10px] text-muted-foreground">{t('employees.activate.description')}</p>
-                </div>
-                <Button size="sm" className="h-8 text-xs" onClick={openActivateDialog}>
-                  {t('employees.activate.button')}
-                </Button>
-              </CardContent>
-            </Card>
-          ) : (
-            <>
-              <Link to="/users">
-                <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-                  <CardContent className="p-3 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><UsersIcon className="w-4 h-4" /></div>
-                    <div className="flex-1">
-                      <p className="text-sm font-semibold">{t('employees.manage.title')}</p>
-                      <p className="text-[10px] text-muted-foreground">{t('employees.manage.description', { count: usersCount ?? 0 })}</p>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                  </CardContent>
-                </Card>
-              </Link>
-              <Card className="border-0 shadow-sm">
-                <CardContent className="p-3 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-muted text-muted-foreground flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold">{t('employees.active.title')}</p>
-                    <p className="text-[10px] text-muted-foreground">{t('employees.active.description')}</p>
-                  </div>
-                  <Button variant="ghost" size="sm" className="h-8 text-xs text-destructive" onClick={() => setDisableOpen(true)}>
-                    {t('employees.active.disable')}
-                  </Button>
-                </CardContent>
-              </Card>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Transaksi & Stok */}
-      <div className="space-y-2">
-        <h2 className="text-sm font-semibold text-muted-foreground">{t('transactionsAndStock.sectionTitle')}</h2>
-        <Link to="/history">
-          <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-            <CardContent className="p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Receipt className="w-4 h-4" /></div>
-              <div className="flex-1"><p className="text-sm font-semibold">{t('transactionsAndStock.transactionHistory.title')}</p><p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.transactionHistory.description')}</p></div>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </CardContent>
-          </Card>
-        </Link>
-        {can('manage_supplier') && (
-          <Link to="/supplier">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Truck className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('transactionsAndStock.supplier.title')}</p><p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.supplier.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-        {can('manage_customers') && (
-          <Link to="/customers">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><UsersIcon className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('transactionsAndStock.customers.title')}</p><p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.customers.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-        {can('manage_customers') && storeSettings?.allowDebt && (
-          <Link to="/debts">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
-                <div className="flex-1">
-                  <p className="text-sm font-semibold">{t('transactionsAndStock.debts.title')}</p>
-                  <p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.debts.description', { count: activeDebts?.length ?? 0 })}</p>
-                </div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-        {can('manage_stock_inout') && (
-          <>
-            <Link to="/stock-in">
-              <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-                <CardContent className="p-3 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-success/10 text-success flex items-center justify-center"><ArrowDownToLine className="w-4 h-4" /></div>
-                  <div className="flex-1"><p className="text-sm font-semibold">{t('transactionsAndStock.stockIn.title')}</p><p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.stockIn.description')}</p></div>
-                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                </CardContent>
-              </Card>
-            </Link>
-            <Link to="/stock-out">
-              <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-                <CardContent className="p-3 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center"><ArrowUpFromLine className="w-4 h-4" /></div>
-                  <div className="flex-1"><p className="text-sm font-semibold">{t('transactionsAndStock.stockOut.title')}</p><p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.stockOut.description')}</p></div>
-                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                </CardContent>
-              </Card>
-            </Link>
-          </>
-        )}
-        {(can('manage_expenses') || can('view_expenses')) && (
-          <Link to="/expenses">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('transactionsAndStock.expenses.title')}</p><p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.expenses.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-        {can('view_reports') && (
-          <Link to="/stock-report">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Package className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('transactionsAndStock.stockReport.title')}</p><p className="text-[10px] text-muted-foreground">{t('transactionsAndStock.stockReport.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-      </div>
-
       {/* Master Data & Preferensi */}
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold text-muted-foreground">{t('masterData.sectionTitle')}</h2>
+        <h2 className="text-base font-semibold text-muted-foreground">{t('masterData.sectionTitle')}</h2>
 
-        {can('manage_store_settings') && (
-          <Card className="border-0 shadow-sm mb-2">
-            <CardContent className="p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
-              <div className="flex-1">
-                <p className="text-sm font-semibold">{t('masterData.allowDebt.title')}</p>
-                <p className="text-[10px] text-muted-foreground">{t('masterData.allowDebt.description')}</p>
-              </div>
-              <Switch checked={storeSettings?.allowDebt ?? false} onCheckedChange={handleToggleDebt} />
-            </CardContent>
-          </Card>
+        {can('manage_backup') && (
+          <Link to="/settings/backup" className="block">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-success/10 text-success flex items-center justify-center"><Download className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('masterData.backup.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.backup.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
         )}
 
         {can('manage_categories_payments') && (
@@ -503,116 +357,24 @@ export default function Pengaturan() {
             <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
               <CardContent className="p-3 flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><CreditCard className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('masterData.paymentMethods.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.paymentMethods.description', { count: paymentMethods?.length ?? 0 })}</p></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('masterData.paymentMethods.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.paymentMethods.description', { count: paymentMethods?.length ?? 0 })}</p></div>
                 <ChevronRight className="w-4 h-4 text-muted-foreground" />
               </CardContent>
             </Card>
           </Link>
         )}
 
-        {can('manage_categories_payments') && (
-          <Link to="/settings/product-category" className="block">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Tag className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('masterData.productCategory.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.productCategory.description', { count: categories?.length ?? 0 })}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-
-        {can('manage_categories_payments') && (
-          <Link to="/settings/expense-category" className="block">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('masterData.expenseCategory.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.expenseCategory.description', { count: expenseCategories?.length ?? 0 })}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-
-        <Link to="/settings/units" className="block">
-          <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+        {can('manage_store_settings') && (
+          <Card className="border-0 shadow-sm mb-2">
             <CardContent className="p-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Ruler className="w-4 h-4" /></div>
-              <div className="flex-1"><p className="text-sm font-semibold">{t('masterData.units.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.units.description', { count: units?.length ?? 0 })}</p></div>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
+              <div className="flex-1">
+                <p className="text-base font-semibold">{t('masterData.allowDebt.title')}</p>
+                <p className="text-sm text-muted-foreground">{t('masterData.allowDebt.description')}</p>
+              </div>
+              <Switch checked={storeSettings?.allowDebt ?? false} onCheckedChange={handleToggleDebt} />
             </CardContent>
           </Card>
-        </Link>
-
-        {can('manage_store_settings') && (
-          <Link to="/settings/receipt" className="block">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Receipt className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('masterData.receiptFooter.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.receiptFooter.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-
-        {can('manage_stock_inout') && (
-          <Link to="/settings/stock-opname" className="block">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><ClipboardCheck className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('stockOpname.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.stockOpname.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-
-        {can('manage_store_settings') && (
-          <Link to="/settings/theme" className="block">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Palette className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('masterData.theme.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.theme.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        )}
-
-        <Card className="border-0 shadow-sm mb-2">
-          <CardContent className="p-3 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 flex-1 min-w-0">
-              <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                <LayoutGrid className="w-4 h-4" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold">{t('masterData.cashierLayout.title')}</p>
-                <p className="text-[10px] text-muted-foreground">{t('masterData.cashierLayout.description')}</p>
-              </div>
-            </div>
-            <Select value={cashierLayoutMode} onValueChange={handleCashierLayoutModeChange}>
-              <SelectTrigger className="w-[140px] h-9 text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="grid">{t('masterData.cashierLayout.grid')}</SelectItem>
-                <SelectItem value="rows">{t('masterData.cashierLayout.rows')}</SelectItem>
-              </SelectContent>
-            </Select>
-          </CardContent>
-        </Card>
-
-        {can('manage_backup') && (
-          <Link to="/settings/backup" className="block">
-            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
-              <CardContent className="p-3 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-success/10 text-success flex items-center justify-center"><Download className="w-4 h-4" /></div>
-                <div className="flex-1"><p className="text-sm font-semibold">{t('masterData.backup.title')}</p><p className="text-[10px] text-muted-foreground">{t('masterData.backup.description')}</p></div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
         )}
 
       </div>
@@ -625,12 +387,12 @@ export default function Pengaturan() {
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="rounded-lg bg-muted/60 p-3">
-            <p className="text-[11px] text-muted-foreground mb-1">{t('bluetoothPrinter.default')}</p>
+            <p className="text-sm text-muted-foreground mb-1">{t('bluetoothPrinter.default')}</p>
             {defaultPrinter ? (
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate">{defaultPrinter.name}</p>
-                  <p className="text-[10px] text-muted-foreground truncate">{defaultPrinter.address}</p>
+                  <p className="text-sm text-muted-foreground truncate">{defaultPrinter.address}</p>
                 </div>
                 <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive shrink-0" onClick={clearDefaultPrinter}>
                   <X className="w-4 h-4" />
@@ -647,7 +409,7 @@ export default function Pengaturan() {
 
           {pairedPrinters.length > 0 && (
             <div className="space-y-1">
-              <p className="text-[11px] text-muted-foreground">{t('bluetoothPrinter.selectPrinter')}</p>
+              <p className="text-sm text-muted-foreground">{t('bluetoothPrinter.selectPrinter')}</p>
               {pairedPrinters.map(printer => {
                 const isSelected = defaultPrinter?.address === printer.address;
                 return (
@@ -659,7 +421,7 @@ export default function Pengaturan() {
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">{printer.name || t('bluetoothPrinter.unnamed')}</p>
-                      <p className="text-[10px] text-muted-foreground truncate">{printer.address}</p>
+                      <p className="text-sm text-muted-foreground truncate">{printer.address}</p>
                     </div>
                     {isSelected && <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />}
                   </button>
@@ -667,7 +429,7 @@ export default function Pengaturan() {
               })}
             </div>
           )}
-          <p className="text-[10px] text-muted-foreground leading-snug">
+          <p className="text-sm text-muted-foreground leading-snug">
             {t('bluetoothPrinter.hint')}
           </p>
         </CardContent>
@@ -684,12 +446,273 @@ export default function Pengaturan() {
         </CardContent>
       </Card>
 
+      {/* Transaksi & Stok */}
+      <div className="space-y-2">
+        <h2 className="text-base font-semibold text-muted-foreground">{t('transactionsAndStock.sectionTitle')}</h2>
+        <Link to="/history">
+          <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+            <CardContent className="p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Receipt className="w-4 h-4" /></div>
+              <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.transactionHistory.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.transactionHistory.description')}</p></div>
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
+            </CardContent>
+          </Card>
+        </Link>
+        {can('manage_supplier') && (
+          <Link to="/supplier">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Truck className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.supplier.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.supplier.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+        {can('manage_customers') && (
+          <Link to="/customers">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><UsersIcon className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.customers.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.customers.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+        {can('manage_customers') && storeSettings?.allowDebt && (
+          <Link to="/debts">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><HandCoins className="w-4 h-4" /></div>
+                <div className="flex-1">
+                  <p className="text-base font-semibold">{t('transactionsAndStock.debts.title')}</p>
+                  <p className="text-sm text-muted-foreground">{t('transactionsAndStock.debts.description', { count: activeDebts?.length ?? 0 })}</p>
+                </div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+        {can('manage_stock_inout') && (
+          <>
+            <Link to="/stock-in">
+              <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+                <CardContent className="p-3 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-success/10 text-success flex items-center justify-center"><ArrowDownToLine className="w-4 h-4" /></div>
+                  <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.stockIn.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.stockIn.description')}</p></div>
+                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                </CardContent>
+              </Card>
+            </Link>
+            <Link to="/stock-out">
+              <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+                <CardContent className="p-3 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center"><ArrowUpFromLine className="w-4 h-4" /></div>
+                  <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.stockOut.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.stockOut.description')}</p></div>
+                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                </CardContent>
+              </Card>
+            </Link>
+          </>
+        )}
+        {(can('manage_expenses') || can('view_expenses')) && (
+          <Link to="/expenses">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.expenses.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.expenses.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+        {can('view_reports') && (
+          <Link to="/stock-report">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Package className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('transactionsAndStock.stockReport.title')}</p><p className="text-sm text-muted-foreground">{t('transactionsAndStock.stockReport.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+      </div>
+
+      {/* Réglages avancés : repliés, pas nécessaires pour vendre */}
+      <div className="space-y-2">
+        <button
+          type="button"
+          onClick={() => setShowAdvanced(v => !v)}
+          className="w-full flex items-center gap-3 rounded-2xl border-2 border-dashed p-4 text-left active:bg-muted/50"
+        >
+          <div className="flex-1">
+            <p className="text-base font-bold">{t('advanced.title')}</p>
+            <p className="text-sm text-muted-foreground">{t('advanced.hint')}</p>
+          </div>
+          <ChevronRight className={`w-5 h-5 text-muted-foreground transition-transform ${showAdvanced ? 'rotate-90' : ''}`} />
+        </button>
+        {showAdvanced && (
+          <div className="space-y-4 animate-fade">
+      {/* Karyawan & Akses links/activation */}
+      {isOwner && (
+        <div className="space-y-2">
+          <h2 className="text-base font-semibold text-muted-foreground">{t('employees.sectionTitle')}</h2>
+          {!multiUserEnabled ? (
+            <Card className="border-0 shadow-sm">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <UsersIcon className="w-4 h-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-base font-semibold">{t('employees.activate.title')}</p>
+                  <p className="text-sm text-muted-foreground">{t('employees.activate.description')}</p>
+                </div>
+                <Button size="sm" className="h-10 text-sm" onClick={openActivateDialog}>
+                  {t('employees.activate.button')}
+                </Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <>
+              <Link to="/users">
+                <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+                  <CardContent className="p-3 flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><UsersIcon className="w-4 h-4" /></div>
+                    <div className="flex-1">
+                      <p className="text-base font-semibold">{t('employees.manage.title')}</p>
+                      <p className="text-sm text-muted-foreground">{t('employees.manage.description', { count: usersCount ?? 0 })}</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                  </CardContent>
+                </Card>
+              </Link>
+              <Card className="border-0 shadow-sm">
+                <CardContent className="p-3 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-lg bg-muted text-muted-foreground flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-base font-semibold">{t('employees.active.title')}</p>
+                    <p className="text-sm text-muted-foreground">{t('employees.active.description')}</p>
+                  </div>
+                  <Button variant="ghost" size="sm" className="h-10 text-sm text-destructive" onClick={() => setDisableOpen(true)}>
+                    {t('employees.active.disable')}
+                  </Button>
+                </CardContent>
+              </Card>
+            </>
+          )}
+        </div>
+      )}
+
+
+      <div className="space-y-2">
+        {can('manage_categories_payments') && (
+          <Link to="/settings/product-category" className="block">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Tag className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('masterData.productCategory.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.productCategory.description', { count: categories?.length ?? 0 })}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+
+        {can('manage_categories_payments') && (
+          <Link to="/settings/expense-category" className="block">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-warning/10 text-warning flex items-center justify-center"><Wallet className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('masterData.expenseCategory.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.expenseCategory.description', { count: expenseCategories?.length ?? 0 })}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+
+        <Link to="/settings/units" className="block">
+          <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+            <CardContent className="p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Ruler className="w-4 h-4" /></div>
+              <div className="flex-1"><p className="text-base font-semibold">{t('masterData.units.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.units.description', { count: units?.length ?? 0 })}</p></div>
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
+            </CardContent>
+          </Card>
+        </Link>
+
+        {can('manage_store_settings') && (
+          <Link to="/settings/receipt" className="block">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><Receipt className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('masterData.receiptFooter.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.receiptFooter.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+
+        {can('manage_stock_inout') && (
+          <Link to="/settings/stock-opname" className="block">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center"><ClipboardCheck className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('stockOpname.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.stockOpname.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+
+        {can('manage_store_settings') && (
+          <Link to="/settings/theme" className="block">
+            <Card className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow mb-2">
+              <CardContent className="p-3 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-accent/10 text-accent flex items-center justify-center"><Palette className="w-4 h-4" /></div>
+                <div className="flex-1"><p className="text-base font-semibold">{t('masterData.theme.title')}</p><p className="text-sm text-muted-foreground">{t('masterData.theme.description')}</p></div>
+                <ChevronRight className="w-4 h-4 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          </Link>
+        )}
+
+        <Card className="border-0 shadow-sm mb-2">
+          <CardContent className="p-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 flex-1 min-w-0">
+              <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                <LayoutGrid className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-base font-semibold">{t('masterData.cashierLayout.title')}</p>
+                <p className="text-sm text-muted-foreground">{t('masterData.cashierLayout.description')}</p>
+              </div>
+            </div>
+            <Select value={cashierLayoutMode} onValueChange={handleCashierLayoutModeChange}>
+              <SelectTrigger className="w-[140px] h-9 text-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="grid">{t('masterData.cashierLayout.grid')}</SelectItem>
+                <SelectItem value="rows">{t('masterData.cashierLayout.rows')}</SelectItem>
+              </SelectContent>
+            </Select>
+          </CardContent>
+        </Card>
+
+      </div>
+          </div>
+        )}
+      </div>
+
       {/* About */}
       <Card className="border-0 shadow-sm">
         <CardContent className="p-4 text-center space-y-2">
            <p className="text-sm font-bold">{t('about.appName')}</p>
            <p className="text-xs text-muted-foreground">{t('about.tagline')}</p>
-           <p className="text-[10px] text-muted-foreground">{t('about.version', { version: APP_VERSION })}</p>
+           <p className="text-sm text-muted-foreground">{t('about.version', { version: APP_VERSION })}</p>
 
            {/* Links */}
            <div className="flex flex-col gap-2 pt-2">
@@ -805,7 +828,7 @@ export default function Pengaturan() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="h-8 text-xs gap-1.5"
+                    className="h-10 text-sm gap-1.5"
                     onClick={() => logoInputRef.current?.click()}
                   >
                     <Camera className="w-3.5 h-3.5" />
@@ -816,7 +839,7 @@ export default function Pengaturan() {
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="h-8 text-xs text-destructive gap-1.5"
+                      className="h-10 text-sm text-destructive gap-1.5"
                       onClick={() => setStoreLogo(undefined)}
                     >
                       <X className="w-3.5 h-3.5" />
@@ -866,7 +889,7 @@ export default function Pengaturan() {
                 autoCorrect="off"
                 spellCheck={false}
               />
-              <p className="text-[10px] text-muted-foreground">{t('employees.activateDialog.usernameHint')}</p>
+              <p className="text-sm text-muted-foreground">{t('employees.activateDialog.usernameHint')}</p>
             </div>
             <div className="space-y-1.5">
               <Label>{t('employees.activateDialog.pinLabel')} *</Label>
