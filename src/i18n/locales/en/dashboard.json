@@ -58,6 +58,9 @@
       "low": "Careful, almost finished: {{names}}."
     },
     "addProductsTitle": "Add your products",
-    "addProductsDesc": "Pick from the list, enter the price."
+    "addProductsDesc": "Pick from the list, enter the price.",
+    "countTitle": "How many do you have?",
+    "countDesc_one": "{{count}} product without a quantity. Count it to be warned before running out.",
+    "countDesc_other": "{{count}} products without a quantity. Count them to be warned before running out."
   }
 }

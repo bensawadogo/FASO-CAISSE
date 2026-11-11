@@ -137,5 +137,24 @@
     "added_one": "{{count}} product added",
     "added_other": "{{count}} products added",
     "error": "Could not add the products"
+  },
+  "count": {
+    "title": "Count my stock",
+    "back": "Back",
+    "permission": "Manage products",
+    "subtitle": "Type how many you have for each product. Leave empty to skip it.",
+    "empty": "You have no products yet.",
+    "current": "I think I have: {{qty}} {{unit}}",
+    "notCounted": "Not counted yet",
+    "placeholder": "How many? ({{unit}})",
+    "saveNone": "Type at least one quantity",
+    "error": "Could not save the quantities",
+    "link": "Count my stock",
+    "toCount_one": "{{count}} product to count",
+    "toCount_other": "{{count}} products to count",
+    "save_one": "Save {{count}} quantity",
+    "save_other": "Save {{count}} quantities",
+    "saved_one": "{{count}} quantity saved",
+    "saved_other": "{{count}} quantities saved"
   }
 }

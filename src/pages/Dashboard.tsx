@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import { fr, enUS } from 'date-fns/locale';
 import type { Locale } from 'date-fns';
-import { Volume2, ListChecks, ChevronRight, ShoppingCart, Package, Truck, HandCoins, Wallet, BarChart3, History, AlertTriangle, Clock, TrendingUp, MousePointerClick, type LucideIcon } from 'lucide-react';
+import { Volume2, ListChecks, Boxes, ChevronRight, ShoppingCart, Package, Truck, HandCoins, Wallet, BarChart3, History, AlertTriangle, Clock, TrendingUp, MousePointerClick, type LucideIcon } from 'lucide-react';
 import BackupReminder, { shouldShowBackupReminder, exportBackupData } from '@/components/BackupReminder';
 import { useAuth } from '@/hooks/use-auth';
 import type { PermissionKey } from '@/lib/db';
@@ -60,6 +60,7 @@ export default function Dashboard() {
   const salesShown = useCountUp(salesTotalLive);
   const salesEver = useLiveQuery(() => db.transactions.count(), []);
   const productCount = useLiveQuery(() => db.products.filter((p) => p.isDeleted === 0).count());
+  const uncountedCount = useLiveQuery(() => db.products.filter((p) => p.isDeleted === 0 && !isStockManaged(p)).count());
 
   if (storeSettings === undefined) return null; // chargement
 
@@ -160,6 +161,23 @@ export default function Dashboard() {
           <span className="flex-1">
             <span className="block text-xl font-extrabold leading-tight">{t('home.addProductsTitle')}</span>
             <span className="block text-base opacity-90">{t('home.addProductsDesc')}</span>
+          </span>
+          <ChevronRight className="w-6 h-6 shrink-0" />
+        </Link>
+      )}
+
+      {/* Produits sans quantité : on propose de les compter */}
+      {(uncountedCount ?? 0) > 0 && (productCount ?? 0) > 0 && can('manage_products') && (
+        <Link
+          to="/count-stock"
+          className="flex items-center gap-4 rounded-3xl bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100 p-5 shadow-sm active:scale-[0.98] transition-transform animate-rise"
+        >
+          <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-white/70 dark:bg-white/10 shrink-0">
+            <Boxes className="w-8 h-8" />
+          </span>
+          <span className="flex-1">
+            <span className="block text-xl font-extrabold leading-tight">{t('home.countTitle')}</span>
+            <span className="block text-base opacity-90">{t('home.countDesc', { count: uncountedCount })}</span>
           </span>
           <ChevronRight className="w-6 h-6 shrink-0" />
         </Link>

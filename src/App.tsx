@@ -15,6 +15,7 @@ import Dashboard from "./pages/Dashboard";
 import Cashier from "./pages/Cashier";
 import Products from "./pages/Products";
 import Catalog from "./pages/Catalog";
+import CountStock from "./pages/CountStock";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import SupplierPage from "./pages/Supplier";
@@ -81,6 +82,14 @@ const App = () => {
                     element={
                       <ErrorBoundary>
                         <Catalog />
+                      </ErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/count-stock"
+                    element={
+                      <ErrorBoundary>
+                        <CountStock />
                       </ErrorBoundary>
                     }
                   />

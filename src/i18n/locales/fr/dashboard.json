@@ -58,6 +58,9 @@
       "low": "Attention, bientôt fini : {{names}}."
     },
     "addProductsTitle": "Ajoutez vos produits",
-    "addProductsDesc": "Choisissez dans la liste, mettez le prix."
+    "addProductsDesc": "Choisissez dans la liste, mettez le prix.",
+    "countTitle": "Combien en avez-vous ?",
+    "countDesc_one": "{{count}} produit sans quantité. Comptez-le pour être prévenu avant la rupture.",
+    "countDesc_other": "{{count}} produits sans quantité. Comptez-les pour être prévenu avant la rupture."
   }
 }

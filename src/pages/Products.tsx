@@ -2,7 +2,7 @@ import i18n from '@/i18n';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, isStockManaged, type Product, type Category } from '@/lib/db';
 import { useState, useRef } from 'react';
-import { Plus, Search, Edit2, Trash2, Package as PackageIcon, Camera, X, Copy, Infinity as InfinityIcon, ScanLine, Upload, Download, ListChecks, ChevronDown, ChevronUp, Image as ImageIcon, AlertTriangle, CheckCircle2, XCircle, Loader2, FileSpreadsheet } from 'lucide-react';
+import { Plus, Search, Edit2, Trash2, Package as PackageIcon, Camera, X, Copy, Infinity as InfinityIcon, ScanLine, Upload, Download, ListChecks, Boxes, ChevronDown, ChevronUp, Image as ImageIcon, AlertTriangle, CheckCircle2, XCircle, Loader2, FileSpreadsheet } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -617,10 +617,16 @@ export default function Produk() {
       </div>
 
       {canManage && (
+        <>
+        <Link to="/count-stock" className="flex items-center justify-center gap-2 h-12 rounded-xl bg-amber-100 text-amber-900 text-base font-bold active:scale-[0.98] transition-transform mb-2">
+          <Boxes className="w-5 h-5" />
+          {t('count.link')}
+        </Link>
         <Link to="/catalog" className="flex items-center justify-center gap-2 h-12 rounded-xl bg-primary/10 text-primary text-base font-bold active:scale-[0.98] transition-transform">
           <ListChecks className="w-5 h-5" />
           {t('catalog.link')}
         </Link>
+        </>
       )}
 
       {/* Product count */}

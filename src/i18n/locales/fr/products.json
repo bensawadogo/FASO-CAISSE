@@ -137,5 +137,24 @@
     "added_one": "{{count}} produit ajouté",
     "added_other": "{{count}} produits ajoutés",
     "error": "Impossible d'ajouter les produits"
+  },
+  "count": {
+    "title": "Compter mon stock",
+    "back": "Retour",
+    "permission": "Gérer les produits",
+    "subtitle": "Tapez combien vous en avez pour chaque produit. Laissez vide si vous ne voulez pas le compter.",
+    "empty": "Vous n'avez pas encore de produits.",
+    "current": "Je pense en avoir : {{qty}} {{unit}}",
+    "notCounted": "Pas encore compté",
+    "placeholder": "Combien ? ({{unit}})",
+    "saveNone": "Tapez au moins une quantité",
+    "error": "Impossible d'enregistrer les quantités",
+    "link": "Compter mon stock",
+    "toCount_one": "{{count}} produit à compter",
+    "toCount_other": "{{count}} produits à compter",
+    "save_one": "Enregistrer {{count}} quantité",
+    "save_other": "Enregistrer {{count}} quantités",
+    "saved_one": "{{count}} quantité enregistrée",
+    "saved_other": "{{count}} quantités enregistrées"
   }
 }
