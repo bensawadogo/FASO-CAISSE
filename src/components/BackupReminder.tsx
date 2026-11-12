@@ -100,14 +100,33 @@ export async function exportBackupData() {
       toast.error(i18n.t('settings:backupReminder.errorCreateShare'));
     }
   } else {
-    const blob = new Blob([jsonString], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success(i18n.t('settings:backupReminder.successDownloaded'));
+    let shared = false;
+    // Telephone : un seul geste pour envoyer la sauvegarde sur WhatsApp, Drive, etc.
+    try {
+      const file = new File([jsonString], fileName, { type: 'application/json' });
+      if (navigator.canShare?.({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: i18n.t('settings:backupReminder.shareTitle'),
+          text: i18n.t('settings:backupReminder.shareText'),
+        });
+        shared = true;
+        toast.success(i18n.t('settings:backupReminder.successCreated'));
+      }
+    } catch (err) {
+      // L'utilisateur a ferme la fenetre de partage : on ne telecharge pas derriere son dos
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+    }
+    if (!shared) {
+      const blob = new Blob([jsonString], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success(i18n.t('settings:backupReminder.successDownloaded'));
+    }
   }
 
   // Update last backup time
