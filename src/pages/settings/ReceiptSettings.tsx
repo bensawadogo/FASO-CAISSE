@@ -51,7 +51,7 @@ export default function ReceiptSettings() {
       {/* Header */}
       <div className="flex items-center gap-2">
         <Link to="/settings">
-          <Button variant="ghost" size="icon" className="h-8 w-8">
+          <Button variant="ghost" size="icon" className="h-11 w-11">
             <ChevronLeft className="w-4 h-4" />
           </Button>
         </Link>
@@ -70,7 +70,7 @@ export default function ReceiptSettings() {
               <Label htmlFor="print-logo-switch" className="text-sm font-semibold cursor-pointer">
                 {t('receiptSettings.printLogoLabel')}
               </Label>
-              <p className="text-[10px] text-muted-foreground leading-normal">
+              <p className="text-xs text-muted-foreground leading-normal">
                 {t('receiptSettings.printLogoDescription')}
               </p>
             </div>
@@ -95,7 +95,7 @@ export default function ReceiptSettings() {
               className="h-11"
               maxLength={80}
             />
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {t('masterData.receiptFooter.description')}
             </p>
           </div>
@@ -113,7 +113,7 @@ export default function ReceiptSettings() {
           Preview Struk
         </span>
         <Card className="border border-dashed border-border/80 bg-white dark:bg-zinc-900 shadow-inner rounded-xl overflow-hidden">
-          <CardContent className="p-6 font-mono text-[11px] text-zinc-700 dark:text-zinc-300 space-y-4">
+          <CardContent className="p-6 font-mono text-xs text-zinc-700 dark:text-zinc-300 space-y-4">
             
             {/* Logo Preview */}
             {printLogo && storeSettings?.logo && (

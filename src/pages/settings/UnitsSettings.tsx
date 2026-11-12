@@ -92,7 +92,7 @@ export default function UnitsSettings() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/settings">
-            <Button variant="ghost" size="icon" className="h-8 w-8"><ChevronLeft className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" aria-label={t('common:a11y.back')} className="h-11 w-11"><ChevronLeft className="w-4 h-4" /></Button>
           </Link>
           <h1 className="text-xl font-bold flex items-center gap-2">
             <Ruler className="w-5 h-5 text-primary" />
@@ -111,8 +111,8 @@ export default function UnitsSettings() {
             <div key={u.id} className="flex items-center justify-between py-1.5">
               <span className="text-sm font-medium">{u.name}</span>
               <div className="flex gap-1">
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openUnitEdit(u)}><Edit2 className="w-3 h-3" /></Button>
-                <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => requestDeleteUnit(u)}><Trash2 className="w-3 h-3" /></Button>
+                <Button variant="ghost" size="icon" aria-label={t('common:a11y.edit')} className="h-11 w-11" onClick={() => openUnitEdit(u)}><Edit2 className="w-4 h-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label={t('common:a11y.delete')} className="h-11 w-11 text-destructive" onClick={() => requestDeleteUnit(u)}><Trash2 className="w-4 h-4" /></Button>
               </div>
             </div>
           ))}
@@ -132,7 +132,7 @@ export default function UnitsSettings() {
                 className="h-11"
               />
               {unitEditId && unitOriginalName && trimmedUnitName && trimmedUnitName !== unitOriginalName && (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {t('units.dialog.renameHint', { old: unitOriginalName, new: trimmedUnitName })}
                 </p>
               )}

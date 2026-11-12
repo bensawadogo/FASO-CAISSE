@@ -4,14 +4,14 @@ import { db } from '@/lib/db';
 
 // Predefined theme color options with HSL values
 export const THEME_COLORS = [
-  { name: 'Biru', hue: '215', saturation: '100%', lightness: '50%' },
-  { name: 'Oranye', hue: '25', saturation: '95%', lightness: '53%' },
-  { name: 'Hijau', hue: '142', saturation: '71%', lightness: '45%' },
-  { name: 'Ungu', hue: '262', saturation: '83%', lightness: '58%' },
-  { name: 'Merah', hue: '0', saturation: '84%', lightness: '60%' },
-  { name: 'Pink', hue: '330', saturation: '81%', lightness: '60%' },
-  { name: 'Teal', hue: '172', saturation: '66%', lightness: '50%' },
-  { name: 'Kuning', hue: '45', saturation: '93%', lightness: '47%' },
+  { name: 'Bleu', hue: '215', saturation: '100%', lightness: '50%' },
+  { name: 'Orange', hue: '25', saturation: '95%', lightness: '39%' },
+  { name: 'Vert', hue: '142', saturation: '71%', lightness: '31%' },
+  { name: 'Violet', hue: '262', saturation: '83%', lightness: '58%' },
+  { name: 'Rouge', hue: '0', saturation: '84%', lightness: '50%' },
+  { name: 'Rose', hue: '330', saturation: '81%', lightness: '49%' },
+  { name: 'Turquoise', hue: '172', saturation: '66%', lightness: '31%' },
+  { name: 'Jaune', hue: '45', saturation: '93%', lightness: '30%' },
 ] as const;
 
 export function getThemeHSL(hue: string) {

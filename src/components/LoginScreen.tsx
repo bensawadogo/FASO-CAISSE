@@ -124,7 +124,7 @@ export default function LoginScreen() {
           </Button>
         </form>
 
-        <p className="text-[11px] text-muted-foreground text-center mt-6">
+        <p className="text-xs text-muted-foreground text-center mt-6">
           {t('loginScreen.forgotPin')}
         </p>
       </div>

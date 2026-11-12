@@ -246,7 +246,7 @@ export default function Laporan() {
             <div className="flex items-center justify-between rounded-lg bg-muted/50 p-3">
               <div>
                 <Label htmlFor="include-expenses" className="text-sm font-medium">{t('daily.includeExpenses')}</Label>
-                <p className="text-[10px] text-muted-foreground">{t('daily.includeExpensesHint')}</p>
+                <p className="text-xs text-muted-foreground">{t('daily.includeExpensesHint')}</p>
               </div>
               <Switch id="include-expenses" checked={includeExpenses} onCheckedChange={setIncludeExpenses} />
             </div>
@@ -259,7 +259,7 @@ export default function Laporan() {
               {t('daily.printClosingReport')}
             </Button>
             {txCount === 0 && (
-              <p className="text-[10px] text-destructive text-center mt-1.5 font-medium">
+              <p className="text-xs text-destructive text-center mt-1.5 font-medium">
                 {t('daily.noSalesSelectedDate')}
               </p>
             )}
@@ -272,21 +272,21 @@ export default function Laporan() {
           <CardContent className="p-3 text-center">
             <ShoppingCart className="w-4 h-4 mx-auto text-primary mb-1" />
             <p className="text-lg font-bold">{txCount}</p>
-            <p className="text-[10px] text-muted-foreground">{t('summary.transactions')}</p>
+            <p className="text-xs text-muted-foreground">{t('summary.transactions')}</p>
           </CardContent>
         </Card>
         <Card className="border-0 shadow-sm">
           <CardContent className="p-3 text-center">
             <TrendingUp className="w-4 h-4 mx-auto text-success mb-1" />
             <p className="text-sm font-bold">{rp(totalSales)}</p>
-            <p className="text-[10px] text-muted-foreground">{t('summary.sales')}</p>
+            <p className="text-xs text-muted-foreground">{t('summary.sales')}</p>
           </CardContent>
         </Card>
         <Card className="border-0 shadow-sm">
           <CardContent className="p-3 text-center">
             <TrendingUp className="w-4 h-4 mx-auto text-primary mb-1" />
             <p className="text-sm font-bold">{rp(totalProfit)}</p>
-            <p className="text-[10px] text-muted-foreground">{t('summary.profit')}</p>
+            <p className="text-xs text-muted-foreground">{t('summary.profit')}</p>
           </CardContent>
         </Card>
       </div>
@@ -302,15 +302,15 @@ export default function Laporan() {
           <CardContent className="space-y-3">
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-lg bg-muted/50 p-3">
-                <p className="text-[10px] text-muted-foreground">{t('dailySales.grossSales')}</p>
+                <p className="text-xs text-muted-foreground">{t('dailySales.grossSales')}</p>
                 <p className="text-sm font-bold">{rp(totalSales)}</p>
               </div>
               <div className="rounded-lg bg-success/10 p-3">
-                <p className="text-[10px] text-muted-foreground">{t('dailySales.cashIn')}</p>
+                <p className="text-xs text-muted-foreground">{t('dailySales.cashIn')}</p>
                 <p className="text-sm font-bold text-success">{rp(totalCashIn)}</p>
               </div>
               <div className="rounded-lg bg-muted/50 p-3">
-                <p className="text-[10px] text-muted-foreground">{t('dailySales.avgTransaction')}</p>
+                <p className="text-xs text-muted-foreground">{t('dailySales.avgTransaction')}</p>
                 <p className="text-xs font-bold">{rp(averageTransaction)}</p>
               </div>
             </div>
@@ -321,7 +321,7 @@ export default function Laporan() {
                 <div key={method.name} className="flex items-center justify-between text-sm">
                   <div>
                     <p className="font-medium">{method.name}</p>
-                    <p className="text-[10px] text-muted-foreground">{t('dailySales.transactionCount', { count: method.count })}</p>
+                    <p className="text-xs text-muted-foreground">{t('dailySales.transactionCount', { count: method.count })}</p>
                   </div>
                   <p className="font-bold">{rp(method.amount)}</p>
                 </div>
@@ -415,7 +415,7 @@ export default function Laporan() {
                       </div>
                       <div className="text-right">
                         <p className="text-xs font-bold">{rp(cat.amount)}</p>
-                        <p className="text-[10px] text-muted-foreground">{percent.toFixed(0)}%</p>
+                        <p className="text-xs text-muted-foreground">{percent.toFixed(0)}%</p>
                       </div>
                     </div>
                     <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
@@ -462,12 +462,12 @@ export default function Laporan() {
               {topProducts.map((p, i) => (
                 <div key={p.name} className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-primary/10 text-primary text-[10px] font-bold flex items-center justify-center">{i + 1}</span>
+                    <span className="w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center">{i + 1}</span>
                     <span className="text-sm">{p.name}</span>
                   </div>
                   <div className="text-right">
                     <p className="text-xs font-bold">{rp(p.revenue)}</p>
-                    <p className="text-[10px] text-muted-foreground">{t('products.sold', { qty: p.qty, profit: rp(p.profit) })}</p>
+                    <p className="text-xs text-muted-foreground">{t('products.sold', { qty: p.qty, profit: rp(p.profit) })}</p>
                   </div>
                 </div>
               ))}

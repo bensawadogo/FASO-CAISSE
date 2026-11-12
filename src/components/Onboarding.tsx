@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { BUSINESS_PRESETS, CATEGORY_COLORS, getPreset } from '@/lib/business-presets';
+import { BUSINESS_PRESETS, CATEGORY_COLORS, getPreset, getPresetExtras } from '@/lib/business-presets';
 import { useState, useMemo, useEffect } from 'react';
 import { Store, MapPin, Phone, ChevronRight, ChevronLeft, ShoppingCart, Package, Shield, Database, Palette, Download, CheckCircle2, Globe, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -251,6 +251,23 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             deletedAt: null,
           })),
         );
+
+        // Dépenses propres au métier (en plus de loyer, électricité, salaires…)
+        const knownExpenses = new Set((await db.expenseCategories.toArray()).map(c => c.name.trim().toLowerCase()));
+        const extraExpenses = getPresetExtras(businessType).expenses.filter(n => !knownExpenses.has(n.toLowerCase()));
+        if (extraExpenses.length > 0) {
+          await db.expenseCategories.bulkAdd(
+            extraExpenses.map((name, i) => ({
+              name,
+              color: CATEGORY_COLORS[(i + 3) % CATEGORY_COLORS.length],
+              icon: '',
+              isDefault: 0,
+              createdAt: new Date(),
+              isDeleted: 0,
+              deletedAt: null,
+            })),
+          );
+        }
       }
 
       // Fresh installs shouldn't see the "What's New" modal for shipped
@@ -502,7 +519,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                   </div>
                   <div>
                     <p className="text-sm font-medium">{t('store.loadDummy')}</p>
-                    <p className="text-[10px] text-muted-foreground">{t('store.loadDummyDesc')}</p>
+                    <p className="text-xs text-muted-foreground">{t('store.loadDummyDesc')}</p>
                   </div>
                 </div>
                 <Switch checked={loadDummy} onCheckedChange={setLoadDummy} />
@@ -516,7 +533,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                   </div>
                   <div>
                     <p className="text-sm font-medium">{t('store.theme')}</p>
-                    <p className="text-[10px] text-muted-foreground">{t('store.themeDesc')}</p>
+                    <p className="text-xs text-muted-foreground">{t('store.themeDesc')}</p>
                   </div>
                 </div>
                 <ThemeColorPicker

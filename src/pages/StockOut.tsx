@@ -94,7 +94,7 @@ export default function StockOutPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/settings">
-            <Button variant="ghost" size="icon" className="h-8 w-8"><ChevronLeft className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" aria-label={t('common:a11y.back')} className="h-11 w-11"><ChevronLeft className="w-4 h-4" /></Button>
           </Link>
           <h1 className="text-xl font-bold flex items-center gap-2">
             <ArrowUpFromLine className="w-5 h-5 text-destructive" />

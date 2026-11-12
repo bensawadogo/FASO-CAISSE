@@ -90,5 +90,11 @@
     "pink": "Pink",
     "teal": "Teal",
     "yellow": "Yellow"
+  },
+  "a11y": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "back": "Back"
   }
 }

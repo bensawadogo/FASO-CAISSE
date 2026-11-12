@@ -185,7 +185,7 @@ export default function TransactionHistory() {
     <div className="px-4 pt-6 pb-4">
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(-1)}>
+        <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate(-1)}>
           <ArrowLeft className="w-4 h-4" />
         </Button>
         <h1 className="text-xl font-bold flex items-center gap-2">
@@ -300,13 +300,13 @@ export default function TransactionHistory() {
         <div className="grid grid-cols-2 gap-2 mb-4">
           <Card className="border-0 shadow-sm">
             <CardContent className="p-3 text-center">
-              <p className="text-[10px] text-muted-foreground">{t('transactionHistory.summary.totalTransactions')}</p>
+              <p className="text-xs text-muted-foreground">{t('transactionHistory.summary.totalTransactions')}</p>
               <p className="text-lg font-bold text-primary">{filtered.length}</p>
             </CardContent>
           </Card>
           <Card className="border-0 shadow-sm">
             <CardContent className="p-3 text-center">
-              <p className="text-[10px] text-muted-foreground">{t('transactionHistory.summary.totalSales')}</p>
+              <p className="text-xs text-muted-foreground">{t('transactionHistory.summary.totalSales')}</p>
               <p className="text-lg font-bold text-primary">{rp(filteredTotal)}</p>
             </CardContent>
           </Card>
@@ -357,7 +357,7 @@ export default function TransactionHistory() {
                           <p className="text-xs text-muted-foreground">{format(new Date(tx.date), 'HH:mm')}</p>
                         </div>
                         <p className="text-sm font-bold text-primary">{rp(tx.total)}</p>
-                        <div className="flex items-center gap-2 text-[10px] text-muted-foreground truncate">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground truncate">
                           {multiUserEnabled && (
                             <span className="flex items-center gap-0.5">
                               <UserCircle2 className="w-3 h-3" />
@@ -368,7 +368,7 @@ export default function TransactionHistory() {
                           {tx.tableNumber && <span>{t('transactionHistory.detail.table', { number: tx.tableNumber })}</span>}
                           {tx.remarks && <span className="inline-flex items-center gap-1"><StickyNote className="w-3.5 h-3.5" />{tx.remarks}</span>}
                         </div>
-                        <p className="text-[10px] text-muted-foreground truncate">
+                        <p className="text-xs text-muted-foreground truncate">
                           {getTxItems(tx.id).map(it => it.productName).join(', ')}
                         </p>
                       </div>
@@ -450,7 +450,7 @@ export default function TransactionHistory() {
                   <div key={i} className="flex justify-between items-start bg-muted/30 p-2.5 rounded-lg">
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium">{item.productName}</p>
-                      <p className="text-[10px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {t('transactionHistory.detail.quantityFormat', { qty: item.quantity, price: rp(item.price) })}
                         {item.discountAmount > 0 && ` (${t('transactionHistory.detail.discount', { amount: rp(item.discountAmount) })})`}
                       </p>

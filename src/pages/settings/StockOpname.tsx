@@ -444,7 +444,7 @@ export default function StockOpnamePage() {
       {/* Header */}
       <div className="flex items-center gap-2">
         <Link to="/settings">
-          <Button variant="ghost" size="icon" className="h-8 w-8">
+          <Button variant="ghost" size="icon" className="h-11 w-11">
             <ChevronLeft className="w-4 h-4" />
           </Button>
         </Link>
@@ -463,11 +463,11 @@ export default function StockOpnamePage() {
                 <CardTitle className="text-sm font-bold">
                   Sesi Aktif ({format(new Date(activeOpname.date), 'dd MMMM yyyy HH:mm', { locale: dateLocale })})
                 </CardTitle>
-                <p className="text-[10px] text-muted-foreground mt-0.5">
+                <p className="text-xs text-muted-foreground mt-0.5">
                   Lakukan pencocokan stok fisik produk di bawah ini.
                 </p>
               </div>
-              <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={handleCancelOpname}>
+              <Button variant="ghost" size="icon" className="h-11 w-11 text-destructive" onClick={handleCancelOpname}>
                 <Trash2 className="w-4 h-4" />
               </Button>
             </CardHeader>
@@ -524,12 +524,12 @@ export default function StockOpnamePage() {
                     <CardContent className="p-3 flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-semibold truncate">{item.productName}</p>
-                        <p className="text-[10px] text-muted-foreground">SKU: {item.sku || '-'}</p>
+                        <p className="text-xs text-muted-foreground">SKU: {item.sku || '-'}</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-[10px] bg-muted px-1.5 py-0.5 rounded text-muted-foreground">
+                          <span className="text-xs bg-muted px-1.5 py-0.5 rounded text-muted-foreground">
                             {t('stockOpname.systemStockText')}: {item.systemStock} {item.unit}
                           </span>
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                          <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${
                             diff > 0 ? 'bg-success/10 text-success' :
                             diff < 0 ? 'bg-destructive/10 text-destructive' : 'bg-zinc-100 text-zinc-500'
                           }`}>
@@ -592,9 +592,9 @@ export default function StockOpnamePage() {
                       <p className="text-xs font-bold">
                         {format(new Date(opname.date), 'dd MMMM yyyy HH:mm', { locale: dateLocale })}
                       </p>
-                      {opname.notes && <p className="text-[10px] text-muted-foreground italic truncate max-w-[280px]">{opname.notes}</p>}
+                      {opname.notes && <p className="text-xs text-muted-foreground italic truncate max-w-[280px]">{opname.notes}</p>}
                     </div>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                    <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
                       opname.status === 'completed' ? 'bg-success/15 text-success' : 'bg-muted text-foreground'
                     }`}>
                       {t(`stockOpname.status.${opname.status}`)}
@@ -644,7 +644,7 @@ export default function StockOpnamePage() {
             <DialogTitle className="text-sm font-bold">
               Detail Stock Opname #{selectedHistory?.id}
             </DialogTitle>
-            <DialogDescription className="text-[10px] pt-1">
+            <DialogDescription className="text-xs pt-1">
               Tanggal: {selectedHistory && format(new Date(selectedHistory.date), 'dd MMMM yyyy HH:mm', { locale: dateLocale })}
               {selectedHistory?.notes && <span className="block mt-1 italic">Catatan: {selectedHistory.notes}</span>}
             </DialogDescription>

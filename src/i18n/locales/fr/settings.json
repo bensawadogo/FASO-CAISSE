@@ -314,7 +314,8 @@
       "updated": "Fournisseur mis à jour",
       "added": "Fournisseur ajouté",
       "deleted": "Fournisseur supprimé"
-    }
+    },
+    "ideas": "Qui sont vos fournisseurs ? Touchez pour commencer :"
   },
   "customers": {
     "locked": {
@@ -660,7 +661,8 @@
       "saved": "Catégorie de dépense enregistrée",
       "deleted": "Catégorie de dépense supprimée",
       "inUse": "Suppression impossible : utilisée par {{count}} dépenses"
-    }
+    },
+    "suggestions": "Dépenses courantes pour mon commerce (touchez pour ajouter)"
   },
   "paymentMethod": {
     "locked": {

@@ -58,7 +58,7 @@ export default function UsersPage() {
     return (
       <div className="px-4 pt-6 pb-4">
         <div className="flex items-center gap-3 mb-4">
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(-1)}>
+          <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate(-1)}>
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <h1 className="text-xl font-bold flex items-center gap-2">
@@ -83,7 +83,7 @@ export default function UsersPage() {
     return (
       <div className="px-4 pt-6 pb-4">
         <div className="flex items-center gap-3 mb-4">
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(-1)}>
+          <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate(-1)}>
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <h1 className="text-xl font-bold flex items-center gap-2">
@@ -235,7 +235,7 @@ export default function UsersPage() {
   return (
     <div className="px-4 pt-6 pb-4 space-y-4">
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate(-1)}>
+        <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate(-1)}>
           <ArrowLeft className="w-4 h-4" />
         </Button>
         <h1 className="text-xl font-bold flex items-center gap-2">
@@ -282,16 +282,16 @@ export default function UsersPage() {
                       </Badge>
                     )}
                   </div>
-                  <p className="text-[11px] text-muted-foreground font-mono">@{user.username}</p>
+                  <p className="text-xs text-muted-foreground font-mono">@{user.username}</p>
                   {user.role !== 'owner' && (
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {user.permissions.length === 0
                         ? t('users.card.noAccess')
                         : t('users.card.accessCount', { count: user.permissions.length })}
                     </p>
                   )}
                   {user.lastLoginAt && (
-                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {t('users.card.lastLogin', {
                         time: format(new Date(user.lastLoginAt), 'dd MMM yyyy HH:mm', { locale: dateLocale }),
                       })}
@@ -299,7 +299,7 @@ export default function UsersPage() {
                   )}
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEdit(user)} title={t('users.card.edit')}>
+                  <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => openEdit(user)} title={t('users.card.edit')}>
                     <Edit2 className="w-3.5 h-3.5" />
                   </Button>
                   <Button
@@ -366,7 +366,7 @@ export default function UsersPage() {
                     autoCorrect="off"
                     spellCheck={false}
                   />
-                  <p className="text-[10px] text-muted-foreground">{t('users.dialog.usernameHint')}</p>
+                  <p className="text-xs text-muted-foreground">{t('users.dialog.usernameHint')}</p>
                 </div>
                 <div className="space-y-1.5">
                   <Label>{t('users.dialog.pinLabel')}</Label>
@@ -409,7 +409,7 @@ export default function UsersPage() {
                         />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold">{meta.title}</p>
-                          <p className="text-[10px] text-muted-foreground leading-snug">{meta.desc}</p>
+                          <p className="text-xs text-muted-foreground leading-snug">{meta.desc}</p>
                         </div>
                       </label>
                     );

@@ -14,6 +14,7 @@ import { useAuth } from '@/hooks/use-auth';
 import LockedPage from '@/components/LockedPage';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { getPresetExtras } from '@/lib/business-presets';
 
 const CURRENCY_SYMBOL: Record<string, string> = { fr: 'FCFA', en: 'FCFA' };
 const NUMBER_LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US' };
@@ -34,6 +35,14 @@ export default function SupplierPage() {
   const [notes, setNotes] = useState('');
 
   const suppliers = useLiveQuery(() => db.suppliers.where('isDeleted').equals(0).toArray());
+  const storeSettings = useLiveQuery(() => db.storeSettings.toCollection().first());
+  const knownNames = new Set((suppliers ?? []).map(s => s.name.trim().toLowerCase()));
+  const supplierIdeas = getPresetExtras(storeSettings?.businessType).suppliers.filter(n => !knownNames.has(n.toLowerCase()));
+  const startWith = (n: string) => {
+    setEditSupplier(null);
+    setName(n); setPhone(''); setAddress(''); setNotes('');
+    setDialogOpen(true);
+  };
 
   if (!can('manage_supplier')) {
     return <LockedPage title={t('supplier.locked.title')} permissionLabel={t('supplier.locked.permissionLabel')} />;
@@ -77,7 +86,7 @@ export default function SupplierPage() {
     <div className="px-4 pt-6 pb-4 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate('/settings')}>
+          <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate('/settings')}>
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <h1 className="text-xl font-bold flex items-center gap-2">
@@ -104,6 +113,23 @@ export default function SupplierPage() {
           <Button variant="outline" size="sm" className="mt-3" onClick={openAdd}>
             <Plus className="w-4 h-4 mr-1" /> {t('supplier.empty.add')}
           </Button>
+          {supplierIdeas.length > 0 && !search && (
+            <div className="mt-6 text-left">
+              <p className="text-sm font-semibold mb-2">{t('supplier.ideas')}</p>
+              <div className="flex flex-wrap gap-2">
+                {supplierIdeas.map(n => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => startWith(n)}
+                    className="inline-flex items-center gap-1.5 rounded-full border-2 border-dashed border-primary/40 bg-primary/5 text-foreground px-3 h-10 text-sm font-semibold active:scale-95 transition-transform"
+                  >
+                    <Plus className="w-4 h-4 text-primary" /> {n}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <div className="space-y-2">
@@ -126,8 +152,8 @@ export default function SupplierPage() {
                     {s.notes && <p className="text-xs text-muted-foreground mt-1 italic">{s.notes}</p>}
                   </div>
                   <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(s)}><Edit2 className="w-3.5 h-3.5" /></Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setDeleteId(s.id!)}><Trash2 className="w-3.5 h-3.5" /></Button>
+                    <Button variant="ghost" size="icon" aria-label={t('common:a11y.edit')} className="h-11 w-11" onClick={() => openEdit(s)}><Edit2 className="w-4 h-4" /></Button>
+                    <Button variant="ghost" size="icon" aria-label={t('common:a11y.delete')} className="h-11 w-11 text-destructive" onClick={() => setDeleteId(s.id!)}><Trash2 className="w-4 h-4" /></Button>
                   </div>
                 </div>
               </CardContent>

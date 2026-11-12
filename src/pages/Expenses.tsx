@@ -237,7 +237,7 @@ export default function ExpensesPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/settings">
-            <Button variant="ghost" size="icon" className="h-8 w-8">
+            <Button variant="ghost" size="icon" className="h-11 w-11">
               <ChevronLeft className="w-4 h-4" />
             </Button>
           </Link>
@@ -277,11 +277,11 @@ export default function ExpensesPage() {
             <Receipt className="w-5 h-5" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+            <p className="text-xs text-muted-foreground uppercase tracking-wide">
               {t('expenses.summary.totalExpenses', { range: rangeKeyToLabel(range) })}
             </p>
             <p className="text-lg font-bold">{rp(totalAmount)}</p>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {t('expenses.summary.count', { count: filtered.length })}
             </p>
           </div>
@@ -344,7 +344,7 @@ export default function ExpensesPage() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-semibold truncate">{exp.title}</p>
-                          <p className="text-[11px] text-muted-foreground">
+                          <p className="text-xs text-muted-foreground">
                             {cat?.name ?? '—'} · {getPaymentName(exp.paymentMethodId)}
                           </p>
                         </div>
@@ -352,12 +352,12 @@ export default function ExpensesPage() {
                           -{rp(exp.amount)}
                         </p>
                       </div>
-                      <div className="mt-1 flex items-center gap-2 text-[10px] text-muted-foreground">
+                      <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                         <Calendar className="w-3 h-3" />
                         <span>{format(new Date(exp.date), 'dd MMM yyyy', { locale: dateLocale })}</span>
                       </div>
                       {exp.notes && (
-                        <p className="text-[11px] text-muted-foreground mt-1 italic line-clamp-2">
+                        <p className="text-xs text-muted-foreground mt-1 italic line-clamp-2">
                           {exp.notes}
                         </p>
                       )}

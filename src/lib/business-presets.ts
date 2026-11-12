@@ -179,3 +179,58 @@ export function normalizeItem(item: PresetItem): { name: string; unit: string; t
   if (typeof item === 'string') return { name: item, unit: 'pièce', trackStock: true };
   return { name: item[0], unit: item[1] ?? 'pièce', trackStock: item[2] ?? true };
 }
+
+/**
+ * Dépenses et fournisseurs courants par métier : proposés en un geste (jamais créés d'office).
+ * Les dépenses de base (électricité, loyer, salaires, transport) existent déjà pour tout le monde.
+ */
+export const PRESET_EXTRAS: Record<string, { expenses: string[]; suppliers: string[] }> = {
+  epicerie: {
+    expenses: ['Sacs et emballages', 'Taxe du marché', 'Gardiennage', 'Crédit téléphone'],
+    suppliers: ['Grossiste (riz, sucre, huile)', 'Grossiste boissons', 'Fournisseur d\'eau en sachet', 'Fournisseur savon et lessive'],
+  },
+  electronique: {
+    expenses: ['Pièces de réparation', 'Recharge internet', 'Taxe du marché', 'Gardiennage', 'Crédit téléphone'],
+    suppliers: ['Grossiste téléphones', 'Grossiste accessoires', 'Fournisseur pièces détachées', 'Fournisseur énergie solaire'],
+  },
+  vetements: {
+    expenses: ['Couture et retouches', 'Transport de marchandise', 'Taxe du marché', 'Gardiennage', 'Crédit téléphone'],
+    suppliers: ['Grossiste pagnes', 'Grossiste vêtements', 'Fournisseur chaussures', 'Couturier ou tailleur'],
+  },
+  restaurant: {
+    expenses: ['Gaz et charbon', 'Marché du jour', 'Eau potable', 'Gardiennage', 'Crédit téléphone'],
+    suppliers: ['Boucher', 'Vendeuse de légumes', 'Vendeur de poisson', 'Grossiste boissons', 'Livreur de gaz'],
+  },
+  fastfood: {
+    expenses: ['Gaz et charbon', 'Huile de friture', 'Emballages et serviettes', 'Livraison', 'Crédit téléphone'],
+    suppliers: ['Boucher ou volailler', 'Boulanger (pain)', 'Grossiste boissons', 'Fournisseur d\'emballages', 'Livreur de gaz'],
+  },
+  depot: {
+    expenses: ['Glace', 'Casiers et consignes', 'Transport de marchandise', 'Taxe du marché', 'Gardiennage'],
+    suppliers: ['Brasserie ou distributeur', 'Fournisseur de glace', 'Grossiste boissons', 'Fournisseur de sachets'],
+  },
+  quincaillerie: {
+    expenses: ['Transport de marchandise', 'Taxe du marché', 'Gardiennage', 'Crédit téléphone'],
+    suppliers: ['Grossiste ciment', 'Fournisseur fer et tôles', 'Grossiste peinture', 'Fournisseur plomberie et électricité'],
+  },
+  beaute: {
+    expenses: ['Produits pour les soins', 'Eau et électricité du salon', 'Formation', 'Gardiennage', 'Crédit téléphone'],
+    suppliers: ['Fournisseur cosmétiques', 'Fournisseur mèches et perruques', 'Fournisseur produits de coiffure', 'Grossiste parfums'],
+  },
+  boulangerie: {
+    expenses: ['Farine et levure', 'Bois ou gaz du four', 'Sacs à pain', 'Livraison', 'Eau et électricité'],
+    suppliers: ['Grossiste farine', 'Fournisseur de levure', 'Fournisseur sucre et huile', 'Livreur de gaz ou de bois'],
+  },
+  papeterie: {
+    expenses: ['Papier et encre', 'Entretien des machines', 'Taxe du marché', 'Crédit téléphone'],
+    suppliers: ['Grossiste papeterie', 'Fournisseur cartouches d\'encre', 'Librairie scolaire', 'Fournisseur cahiers'],
+  },
+  autre: {
+    expenses: ['Taxe du marché', 'Gardiennage', 'Crédit téléphone', 'Transport de marchandise'],
+    suppliers: ['Fournisseur principal', 'Grossiste', 'Livreur'],
+  },
+};
+
+export function getPresetExtras(businessType: string | undefined | null) {
+  return PRESET_EXTRAS[businessType ?? ''] ?? PRESET_EXTRAS.autre;
+}

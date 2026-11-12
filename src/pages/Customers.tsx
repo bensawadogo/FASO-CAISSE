@@ -112,7 +112,7 @@ export default function CustomersPage() {
     <div className="px-4 pt-6 pb-4 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate('/settings')}>
+          <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate('/settings')}>
             <ArrowLeft className="w-4 h-4" />
           </Button>
           <h1 className="text-xl font-bold flex items-center gap-2">
@@ -166,9 +166,9 @@ export default function CustomersPage() {
                     {c.notes && <p className="text-xs text-muted-foreground mt-1 italic">{c.notes}</p>}
                   </div>
                   <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setViewCustomer(c)}><Eye className="w-3.5 h-3.5" /></Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(c)}><Edit2 className="w-3.5 h-3.5" /></Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setDeleteId(c.id!)}><Trash2 className="w-3.5 h-3.5" /></Button>
+                    <Button variant="ghost" size="icon" aria-label={t('common:a11y.view')} className="h-11 w-11" onClick={() => setViewCustomer(c)}><Eye className="w-4 h-4" /></Button>
+                    <Button variant="ghost" size="icon" aria-label={t('common:a11y.edit')} className="h-11 w-11" onClick={() => openEdit(c)}><Edit2 className="w-4 h-4" /></Button>
+                    <Button variant="ghost" size="icon" aria-label={t('common:a11y.delete')} className="h-11 w-11 text-destructive" onClick={() => setDeleteId(c.id!)}><Trash2 className="w-4 h-4" /></Button>
                   </div>
                 </div>
               </CardContent>
@@ -242,15 +242,15 @@ export default function CustomersPage() {
                 return (
                   <div className="grid grid-cols-3 gap-2">
                     <div className="rounded-xl bg-muted/50 p-3">
-                      <p className="text-[10px] text-muted-foreground">{t('customers.viewDialog.summary.totalTransactions')}</p>
+                      <p className="text-xs text-muted-foreground">{t('customers.viewDialog.summary.totalTransactions')}</p>
                       <p className="text-lg font-bold">{completed.length}</p>
                     </div>
                     <div className="rounded-xl bg-primary/5 p-3">
-                      <p className="text-[10px] text-muted-foreground">{t('customers.viewDialog.summary.totalSpent')}</p>
+                      <p className="text-xs text-muted-foreground">{t('customers.viewDialog.summary.totalSpent')}</p>
                       <p className="text-sm font-bold text-primary">{totalSpent.toLocaleString(numberLocale)} {currencySymbol}</p>
                     </div>
                     <div className="rounded-xl bg-muted/60 p-3">
-                      <p className="text-[10px] text-muted-foreground">{t('customers.viewDialog.summary.remainingDebt')}</p>
+                      <p className="text-xs text-muted-foreground">{t('customers.viewDialog.summary.remainingDebt')}</p>
                       <p className="text-sm font-bold text-foreground">{remainingDebt.toLocaleString(numberLocale)} {currencySymbol}</p>
                     </div>
                   </div>
@@ -289,7 +289,7 @@ export default function CustomersPage() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
-                            <Badge variant="secondary" className="text-[10px] shrink-0">{tx.receiptNumber}</Badge>
+                            <Badge variant="secondary" className="text-xs shrink-0">{tx.receiptNumber}</Badge>
                             {tx.status === 'open' && (
                               <Badge className="text-[9px] bg-muted text-foreground shrink-0">{t('transactionHistory.badges.open')}</Badge>
                             )}
@@ -299,7 +299,7 @@ export default function CustomersPage() {
                           </div>
                           <span className="text-sm font-bold text-primary shrink-0">{tx.total.toLocaleString(numberLocale)} {currencySymbol}</span>
                         </div>
-                        <p className="text-[10px] text-muted-foreground mt-1">
+                        <p className="text-xs text-muted-foreground mt-1">
                           {format(new Date(tx.date), 'dd MMM yyyy, HH:mm', { locale: dateLocale })}
                         </p>
                       </button>

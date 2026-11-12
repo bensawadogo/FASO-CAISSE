@@ -108,14 +108,14 @@ export async function exportReportToExcel(rangeStart: Date, rangeEnd: Date): Pro
 
   // --- Lookup helpers ---
   const paymentName = (id?: number) =>
-    paymentMethods.find((p) => p.id === id)?.name ?? 'Tanpa metode';
+    paymentMethods.find((p) => p.id === id)?.name ?? 'Sans mode';
   const categoryName = (id: number) =>
-    expenseCategories.find((c) => c.id === id)?.name ?? 'Tanpa kategori';
+    expenseCategories.find((c) => c.id === id)?.name ?? 'Sans type';
   const cashierName = (id?: number) =>
     id != null ? users.find((u) => u.id === id)?.name ?? '-' : '-';
   const txById = new Map(transactions.map((t) => [t.id, t] as const));
 
-  const storeName = storeSettings?.storeName?.trim() || 'Kasir';
+  const storeName = storeSettings?.storeName?.trim() || 'Ma boutique';
 
   // --- Agregasi untuk sheet Ringkasan ---
   const totalSales = transactions.reduce((s, t) => s + t.total, 0);
@@ -191,7 +191,7 @@ export async function exportReportToExcel(rangeStart: Date, rangeEnd: Date): Pro
   buildExpensesSheet(wb, expenses, { paymentName, categoryName });
 
   const buffer = await wb.xlsx.writeBuffer();
-  const fileName = `Laporan_${sanitizeForFileName(storeName)}_${format(start, 'yyyy-MM-dd')}_${format(
+  const fileName = `Rapport_${sanitizeForFileName(storeName)}_${format(start, 'yyyy-MM-dd')}_${format(
     end,
     'yyyy-MM-dd',
   )}.xlsx`;
@@ -238,16 +238,16 @@ function styleHeaderRow(row: ExcelJSTypes.Row) {
 }
 
 function buildSummarySheet(wb: Workbook, d: SummaryData) {
-  const ws = wb.addWorksheet('Ringkasan');
+  const ws = wb.addWorksheet('Résumé');
   ws.columns = [{ width: 30 }, { width: 22 }];
 
-  const titleRow = ws.addRow([`Laporan ${d.storeName}`]);
+  const titleRow = ws.addRow([`Rapport ${d.storeName}`]);
   titleRow.font = { bold: true, size: 14 };
   ws.addRow([
-    'Periode',
+    'Période',
     `${format(d.start, 'dd/MM/yyyy')} – ${format(d.end, 'dd/MM/yyyy')}`,
   ]);
-  ws.addRow(['Dibuat', format(d.end, 'dd/MM/yyyy HH:mm')]);
+  ws.addRow(['Créé le', format(d.end, 'dd/MM/yyyy HH:mm')]);
   ws.addRow([]);
 
   const moneyRow = (label: string, value: number, bold = false) => {
@@ -261,23 +261,23 @@ function buildSummarySheet(wb: Workbook, d: SummaryData) {
     row.getCell(2).numFmt = '0.0%';
   };
 
-  ws.addRow(['Jumlah Transaksi', d.txCount]);
-  moneyRow('Total Omzet', d.totalSales);
-  moneyRow('Kas Masuk', d.totalCashIn);
+  ws.addRow(['Nombre de ventes', d.txCount]);
+  moneyRow("Chiffre d'affaires", d.totalSales);
+  moneyRow('Argent encaissé', d.totalCashIn);
   ws.addRow([]);
-  moneyRow('Pendapatan Kotor', d.totalRevenue);
-  moneyRow('Diskon', -d.totalDiscount);
-  moneyRow('Penjualan Bersih', d.netSales, true);
-  moneyRow('HPP (Modal)', -d.totalHpp);
-  moneyRow('Laba Kotor', d.grossProfit, true);
-  pctRow('Margin Kotor', d.grossMargin);
-  moneyRow('Total Pengeluaran', -d.totalExpenses);
-  moneyRow('Laba Bersih', d.netProfit, true);
-  pctRow('Margin Bersih', d.netMargin);
+  moneyRow('Recettes brutes', d.totalRevenue);
+  moneyRow('Remises', -d.totalDiscount);
+  moneyRow('Ventes nettes', d.netSales, true);
+  moneyRow("Coût d'achat", -d.totalHpp);
+  moneyRow('Bénéfice brut', d.grossProfit, true);
+  pctRow('Marge brute', d.grossMargin);
+  moneyRow('Total des dépenses', -d.totalExpenses);
+  moneyRow('Bénéfice net', d.netProfit, true);
+  pctRow('Marge nette', d.netMargin);
 
   // Breakdown metode bayar
   ws.addRow([]);
-  const payHeader = ws.addRow(['Metode Bayar', 'Jumlah', 'Transaksi']);
+  const payHeader = ws.addRow(['Mode de paiement', 'Montant', 'Ventes']);
   styleHeaderRow(payHeader);
   if (d.paymentSummary.size === 0) {
     ws.addRow(['—', 0, 0]);
@@ -290,7 +290,7 @@ function buildSummarySheet(wb: Workbook, d: SummaryData) {
 
   // Pengeluaran per kategori
   ws.addRow([]);
-  const expHeader = ws.addRow(['Pengeluaran per Kategori', 'Jumlah']);
+  const expHeader = ws.addRow(['Dépenses par type', 'Montant']);
   styleHeaderRow(expHeader);
   if (d.expenseSummary.size === 0) {
     ws.addRow(['—', 0]);
@@ -318,22 +318,22 @@ function buildTransactionsSheet(
   transactions: Transaction[],
   helpers: { paymentName: (id?: number) => string; cashierName: (id?: number) => string },
 ) {
-  const ws = wb.addWorksheet('Transaksi');
+  const ws = wb.addWorksheet('Ventes');
   const columns = [
     { header: 'No', key: 'no', width: 6 },
-    { header: 'No. Struk', key: 'receipt', width: 16 },
-    { header: 'Tanggal', key: 'date', width: 12 },
-    { header: 'Waktu', key: 'time', width: 8 },
-    { header: 'Pelanggan', key: 'customer', width: 20 },
-    { header: 'Meja', key: 'table', width: 8 },
-    { header: 'Metode Bayar', key: 'payment', width: 16 },
-    { header: 'Dibayar', key: 'paid', width: 14, money: true },
-    { header: 'Hutang Awal', key: 'debt', width: 14, money: true },
-    { header: 'Kasir', key: 'cashier', width: 16 },
+    { header: 'N° ticket', key: 'receipt', width: 16 },
+    { header: 'Date', key: 'date', width: 12 },
+    { header: 'Heure', key: 'time', width: 8 },
+    { header: 'Client', key: 'customer', width: 20 },
+    { header: 'Table', key: 'table', width: 8 },
+    { header: 'Mode de paiement', key: 'payment', width: 16 },
+    { header: 'Payé', key: 'paid', width: 14, money: true },
+    { header: 'Dette', key: 'debt', width: 14, money: true },
+    { header: 'Vendeur', key: 'cashier', width: 16 },
     { header: 'Subtotal', key: 'subtotal', width: 14, money: true },
-    { header: 'Diskon', key: 'discount', width: 12, money: true },
+    { header: 'Remise', key: 'discount', width: 12, money: true },
     { header: 'Total', key: 'total', width: 14, money: true },
-    { header: 'Profit', key: 'profit', width: 14, money: true },
+    { header: 'Bénéfice', key: 'profit', width: 14, money: true },
   ];
   setupTable(ws, columns);
 
@@ -374,17 +374,17 @@ function buildItemsSheet(
   items: TransactionItemRecord[],
   txById: Map<number | undefined, Transaction>,
 ) {
-  const ws = wb.addWorksheet('Detail Item');
+  const ws = wb.addWorksheet('Détail produits');
   const columns = [
-    { header: 'No. Struk', key: 'receipt', width: 16 },
-    { header: 'Tanggal', key: 'date', width: 12 },
-    { header: 'Produk', key: 'product', width: 28 },
-    { header: 'Qty', key: 'qty', width: 8 },
-    { header: 'Harga', key: 'price', width: 14, money: true },
-    { header: 'HPP', key: 'hpp', width: 14, money: true },
-    { header: 'Diskon', key: 'discount', width: 12, money: true },
+    { header: 'N° ticket', key: 'receipt', width: 16 },
+    { header: 'Date', key: 'date', width: 12 },
+    { header: 'Produit', key: 'product', width: 28 },
+    { header: 'Qté', key: 'qty', width: 8 },
+    { header: 'Prix', key: 'price', width: 14, money: true },
+    { header: 'Coût', key: 'hpp', width: 14, money: true },
+    { header: 'Remise', key: 'discount', width: 12, money: true },
     { header: 'Subtotal', key: 'subtotal', width: 14, money: true },
-    { header: 'Laba', key: 'profit', width: 14, money: true },
+    { header: 'Bénéfice', key: 'profit', width: 14, money: true },
   ];
   setupTable(ws, columns);
 
@@ -426,15 +426,15 @@ function buildExpensesSheet(
   expenses: Expense[],
   helpers: { paymentName: (id?: number) => string; categoryName: (id: number) => string },
 ) {
-  const ws = wb.addWorksheet('Pengeluaran');
+  const ws = wb.addWorksheet('Dépenses');
   const columns = [
     { header: 'No', key: 'no', width: 6 },
-    { header: 'Tanggal', key: 'date', width: 12 },
-    { header: 'Judul', key: 'title', width: 30 },
-    { header: 'Kategori', key: 'category', width: 18 },
-    { header: 'Metode Bayar', key: 'payment', width: 16 },
-    { header: 'Nominal', key: 'amount', width: 14, money: true },
-    { header: 'Catatan', key: 'notes', width: 30 },
+    { header: 'Date', key: 'date', width: 12 },
+    { header: 'Intitulé', key: 'title', width: 30 },
+    { header: 'Type', key: 'category', width: 18 },
+    { header: 'Mode de paiement', key: 'payment', width: 16 },
+    { header: 'Montant', key: 'amount', width: 14, money: true },
+    { header: 'Note', key: 'notes', width: 30 },
   ];
   setupTable(ws, columns);
 

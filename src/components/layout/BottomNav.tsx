@@ -41,7 +41,7 @@ export default function BottomNav() {
                 <>
                   <div className={cn(
                     'btn-3d btn-3d-sm w-14 h-14 rounded-full flex items-center justify-center',
-                    'bg-green-600 text-white',
+                    'bg-green-700 text-white',
                     isActive && 'ring-4 ring-primary/20'
                   )}>
                     <Icon className="w-6 h-6" strokeWidth={2.5} />

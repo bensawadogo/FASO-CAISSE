@@ -118,7 +118,7 @@ export default function Dashboard() {
           className="shrink-0 flex flex-col items-center gap-1 rounded-2xl bg-primary/10 text-primary px-3 py-2 active:scale-95 transition-transform"
         >
           <Volume2 className="w-7 h-7" />
-          <span className="text-[11px] font-bold leading-none">{t('home.listen')}</span>
+          <span className="text-xs font-bold leading-none">{t('home.listen')}</span>
         </button>
       </div>
 
@@ -135,7 +135,7 @@ export default function Dashboard() {
         <Link
           to="/cashier"
           className={cn(
-            'btn-3d flex items-center justify-center gap-4 rounded-3xl bg-green-600 text-white py-7 mb-1.5',
+            'btn-3d flex items-center justify-center gap-4 rounded-3xl bg-green-700 text-white py-7 mb-1.5',
             firstTime && 'animate-breathe',
           )}
         >

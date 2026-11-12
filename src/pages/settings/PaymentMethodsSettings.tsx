@@ -48,7 +48,7 @@ export default function PaymentMethodsSettings() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/settings">
-            <Button variant="ghost" size="icon" className="h-8 w-8"><ChevronLeft className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" aria-label={t('common:a11y.back')} className="h-11 w-11"><ChevronLeft className="w-4 h-4" /></Button>
           </Link>
           <h1 className="text-xl font-bold flex items-center gap-2">
             <CreditCard className="w-5 h-5 text-primary" />
@@ -67,11 +67,11 @@ export default function PaymentMethodsSettings() {
             <div key={pm.id} className="flex items-center justify-between py-1.5">
               <div>
                 <p className="text-sm font-medium">{pm.name}</p>
-                <p className="text-[10px] text-muted-foreground capitalize">{pm.category}</p>
+                <p className="text-xs text-muted-foreground capitalize">{pm.category}</p>
               </div>
               <div className="flex gap-1">
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openPmEdit(pm)}><Edit2 className="w-3 h-3" /></Button>
-                <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => deletePm(pm.id!)}><Trash2 className="w-3 h-3" /></Button>
+                <Button variant="ghost" size="icon" aria-label={t('common:a11y.edit')} className="h-11 w-11" onClick={() => openPmEdit(pm)}><Edit2 className="w-4 h-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label={t('common:a11y.delete')} className="h-11 w-11 text-destructive" onClick={() => deletePm(pm.id!)}><Trash2 className="w-4 h-4" /></Button>
               </div>
             </div>
           ))}

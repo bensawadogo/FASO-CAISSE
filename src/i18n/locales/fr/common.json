@@ -90,5 +90,11 @@
     "pink": "Rose",
     "teal": "Turquoise",
     "yellow": "Jaune"
+  },
+  "a11y": {
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "view": "Voir",
+    "back": "Retour"
   }
 }

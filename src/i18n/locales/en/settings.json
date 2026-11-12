@@ -314,7 +314,8 @@
       "updated": "Supplier updated",
       "added": "Supplier added",
       "deleted": "Supplier deleted"
-    }
+    },
+    "ideas": "Who are your suppliers? Tap to start:"
   },
   "customers": {
     "locked": {
@@ -660,7 +661,8 @@
       "saved": "Expense category saved",
       "deleted": "Expense category deleted",
       "inUse": "Cannot delete: used by {{count}} expenses"
-    }
+    },
+    "suggestions": "Common expenses for my shop (tap to add)"
   },
   "paymentMethod": {
     "locked": {

@@ -269,7 +269,7 @@ export default function Catalog() {
             </p>
           )}
           <Button
-            className="w-full h-14 text-lg font-extrabold shadow-lg bg-green-600 hover:bg-green-700 text-white disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none"
+            className="w-full h-14 text-lg font-extrabold shadow-lg bg-green-700 hover:bg-green-800 text-white disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none"
             disabled={ready.length === 0 || saving}
             onClick={handleSave}
           >

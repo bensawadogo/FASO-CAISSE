@@ -51,7 +51,7 @@ export default function ProductCategoriesSettings() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/settings">
-            <Button variant="ghost" size="icon" className="h-8 w-8"><ChevronLeft className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" aria-label={t('common:a11y.back')} className="h-11 w-11"><ChevronLeft className="w-4 h-4" /></Button>
           </Link>
           <h1 className="text-xl font-bold flex items-center gap-2">
             <Tag className="w-5 h-5 text-primary" />
@@ -73,8 +73,8 @@ export default function ProductCategoriesSettings() {
                 <span className="text-sm font-medium">{c.name}</span>
               </div>
               <div className="flex gap-1">
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openCatEdit(c)}><Edit2 className="w-3 h-3" /></Button>
-                <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => deleteCat(c.id!)}><Trash2 className="w-3 h-3" /></Button>
+                <Button variant="ghost" size="icon" aria-label={t('common:a11y.edit')} className="h-11 w-11" onClick={() => openCatEdit(c)}><Edit2 className="w-4 h-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label={t('common:a11y.delete')} className="h-11 w-11 text-destructive" onClick={() => deleteCat(c.id!)}><Trash2 className="w-4 h-4" /></Button>
               </div>
             </div>
           ))}

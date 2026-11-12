@@ -152,7 +152,7 @@ export default function CountStock() {
       <div className="fixed left-0 right-0 bottom-20 z-40 px-4">
         <div className="max-w-lg mx-auto">
           <Button
-            className="w-full h-14 text-lg font-extrabold shadow-lg bg-green-600 hover:bg-green-700 text-white disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none"
+            className="w-full h-14 text-lg font-extrabold shadow-lg bg-green-700 hover:bg-green-800 text-white disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none"
             disabled={filled.length === 0 || saving}
             onClick={save}
           >

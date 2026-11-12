@@ -669,7 +669,7 @@ export default function Kasir() {
           <ShoppingCart className="w-6 h-6 text-primary" />
           {t('cashier.title')}
           {editingTxId && (
-            <Badge variant="secondary" className="text-[10px] font-normal">
+            <Badge variant="secondary" className="text-xs font-normal">
               {t('cashier.editingBill')}
             </Badge>
           )}
@@ -733,15 +733,15 @@ export default function Kasir() {
                       <p className="text-base font-black text-primary shrink-0">{rp(p.price)}</p>
                     </div>
                     {p.description && (
-                      <p className="text-[10px] text-muted-foreground truncate" title={p.description}>
+                      <p className="text-xs text-muted-foreground truncate" title={p.description}>
                         {p.description}
                       </p>
                     )}
                     <div className="flex justify-between items-center mt-1">
                       {isStockManaged(p) ? (
-                        <p className="text-[10px] text-muted-foreground">{t('cashier.productCard.stock', { stock: p.stock, unit: p.unit })}</p>
+                        <p className="text-xs text-muted-foreground">{t('cashier.productCard.stock', { stock: p.stock, unit: p.unit })}</p>
                       ) : (
-                        <p className="text-[10px] text-primary">{t('cashier.productCard.alwaysAvailable')}</p>
+                        <p className="text-xs text-primary">{t('cashier.productCard.alwaysAvailable')}</p>
                       )}
                     </div>
                   </div>
@@ -765,14 +765,14 @@ export default function Kasir() {
                     <h3 className="text-sm font-bold leading-tight line-clamp-2">{p.name}</h3>
                     <p className="text-lg font-black text-primary mt-0.5">{rp(p.price)}</p>
                     {p.description && (
-                      <p className="text-[10px] text-muted-foreground mt-0.5 truncate" title={p.description}>
+                      <p className="text-xs text-muted-foreground mt-0.5 truncate" title={p.description}>
                         {p.description}
                       </p>
                     )}
                     {isStockManaged(p) ? (
                       <p className="text-xs text-muted-foreground mt-0.5">{t('cashier.productCard.stock', { stock: p.stock, unit: p.unit })}</p>
                     ) : (
-                      <p className="text-[10px] text-primary mt-0.5">{t('cashier.productCard.alwaysAvailable')}</p>
+                      <p className="text-xs text-primary mt-0.5">{t('cashier.productCard.alwaysAvailable')}</p>
                     )}
                   </div>
                 </CardContent>
@@ -806,7 +806,7 @@ export default function Kasir() {
                       <p className="text-base font-bold truncate">{item.product.name}</p>
                       <p className="text-xs text-muted-foreground">{rp(item.product.price)} × {item.qty}</p>
                       {item.discountType && getItemDiscountAmount(item) > 0 && (
-                        <p className="text-[10px] text-destructive">
+                        <p className="text-xs text-destructive">
                           {t('cashier.cartDiscount.label')}: {item.discountType === 'percentage' ? `${item.discountValue}%` : rp(item.discountValue)} (-{rp(getItemDiscountAmount(item))})
                         </p>
                       )}
@@ -846,7 +846,7 @@ export default function Kasir() {
                   <div className="flex items-center gap-2 flex-wrap">
                     {item.notes ? (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded-full"
+                        className="flex items-center gap-1 text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full"
                         onClick={() => { setEditingItemNotes(item.product.id!); setTempItemNotes(item.notes || ''); }}
                       >
                         <Pencil className="w-2.5 h-2.5" />
@@ -863,7 +863,7 @@ export default function Kasir() {
                     )}
                     {item.discountType ? (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-destructive bg-destructive/10 px-2 py-0.5 rounded-full"
+                        className="flex items-center gap-1 text-xs text-destructive bg-destructive/10 px-2 py-0.5 rounded-full"
                         onClick={() => openItemDiscount(item)}
                       >
                         <Tag className="w-2.5 h-2.5" />
@@ -917,7 +917,7 @@ export default function Kasir() {
                 >
                   <Tag className="w-3.5 h-3.5" />
                   {t('cashier.cartDiscount.label')}: {txDiscountType === 'percentage' ? `${txDiscountValue}%` : rp(Number(txDiscountValue))}
-                  <span className="text-[10px] underline ml-1">{t('cashier.cartDiscount.change')}</span>
+                  <span className="text-xs underline ml-1">{t('cashier.cartDiscount.change')}</span>
                 </button>
               ) : (
                 <button
@@ -955,7 +955,7 @@ export default function Kasir() {
                   {t('cashier.buttons.saveBill')}
                 </Button>
                 <Button
-                  className="btn-3d flex-[1.6] h-14 mb-1.5 text-lg font-extrabold bg-green-600 hover:bg-green-600 text-white"
+                  className="btn-3d flex-[1.6] h-14 mb-1.5 text-lg font-extrabold bg-green-700 hover:bg-green-700 text-white"
                   onClick={() => { setCheckoutOpen(true); setUseDebt(false); setPaymentMethodId(paymentMethods?.[0]?.id?.toString() ?? ''); setPaymentAmount(total.toString()); setIsQuickAdding(false); }}
                 >
                   <CreditCard className="w-4 h-4 mr-2" />
@@ -984,7 +984,7 @@ export default function Kasir() {
         <button
           key={cartCount}
           onClick={() => setCartOpen(true)}
-          className="md:hidden fixed right-4 flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-full shadow-xl active:scale-95 transition-transform z-40 animate-bump"
+          className="md:hidden fixed right-4 flex items-center gap-2 bg-green-700 text-white px-5 py-3 rounded-full shadow-xl active:scale-95 transition-transform z-40 animate-bump"
           style={{ bottom: 'calc(6rem + env(safe-area-inset-bottom, 0px))' }}
         >
           <ShoppingCart className="w-5 h-5" />
@@ -1012,7 +1012,7 @@ export default function Kasir() {
                       <p className="text-base font-bold truncate">{item.product.name}</p>
                       <p className="text-xs text-muted-foreground">{rp(item.product.price)} × {item.qty}</p>
                       {item.discountType && getItemDiscountAmount(item) > 0 && (
-                        <p className="text-[10px] text-destructive">
+                        <p className="text-xs text-destructive">
                           {t('cashier.cartDiscount.label')}: {item.discountType === 'percentage' ? `${item.discountValue}%` : rp(item.discountValue)} (-{rp(getItemDiscountAmount(item))})
                         </p>
                       )}
@@ -1053,7 +1053,7 @@ export default function Kasir() {
                   <div className="flex items-center gap-2 flex-wrap">
                     {item.notes ? (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-primary bg-primary/10 px-2 py-0.5 rounded-full"
+                        className="flex items-center gap-1 text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full"
                         onClick={() => { setEditingItemNotes(item.product.id!); setTempItemNotes(item.notes || ''); }}
                       >
                         <Pencil className="w-2.5 h-2.5" />
@@ -1070,7 +1070,7 @@ export default function Kasir() {
                     )}
                     {item.discountType ? (
                       <button
-                        className="flex items-center gap-1 text-[10px] text-destructive bg-destructive/10 px-2 py-0.5 rounded-full"
+                        className="flex items-center gap-1 text-xs text-destructive bg-destructive/10 px-2 py-0.5 rounded-full"
                         onClick={() => openItemDiscount(item)}
                       >
                         <Tag className="w-2.5 h-2.5" />
@@ -1127,7 +1127,7 @@ export default function Kasir() {
                 >
                   <Tag className="w-3.5 h-3.5" />
                   {t('cashier.cartDiscount.label')}: {txDiscountType === 'percentage' ? `${txDiscountValue}%` : rp(Number(txDiscountValue))}
-                  <span className="text-[10px] underline ml-1">{t('cashier.cartDiscount.change')}</span>
+                  <span className="text-xs underline ml-1">{t('cashier.cartDiscount.change')}</span>
                 </button>
               ) : (
                 <button
@@ -1166,7 +1166,7 @@ export default function Kasir() {
                   {t('cashier.buttons.saveBill')}
                 </Button>
                 <Button
-                  className="btn-3d flex-[1.6] h-14 mb-1.5 text-lg font-extrabold bg-green-600 hover:bg-green-600 text-white"
+                  className="btn-3d flex-[1.6] h-14 mb-1.5 text-lg font-extrabold bg-green-700 hover:bg-green-700 text-white"
                   onClick={() => { setCheckoutOpen(true); setUseDebt(false); setPaymentMethodId(paymentMethods?.[0]?.id?.toString() ?? ''); setPaymentAmount(total.toString()); setIsQuickAdding(false); }}
                 >
                   <CreditCard className="w-4 h-4 mr-2" />
@@ -1211,14 +1211,14 @@ export default function Kasir() {
                   <CardContent className="p-3">
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
-                        <Badge variant="secondary" className="text-[10px]">{bill.receiptNumber}</Badge>
-                        <span className="text-[10px] text-muted-foreground">
+                        <Badge variant="secondary" className="text-xs">{bill.receiptNumber}</Badge>
+                        <span className="text-xs text-muted-foreground">
                           {bill.openedAt ? format(new Date(bill.openedAt), 'dd/MM HH:mm', { locale: dateLocale }) : ''}
                         </span>
                       </div>
                       <span className="text-sm font-bold text-primary">{rp(bill.total)}</span>
                     </div>
-                    <div className="flex gap-1.5 text-[10px] text-muted-foreground mb-2">
+                    <div className="flex gap-1.5 text-xs text-muted-foreground mb-2">
                       {bill.customerName && <span className="inline-flex items-center gap-1"><User className="w-3.5 h-3.5" />{bill.customerName}</span>}
                       {bill.tableNumber && <span className="inline-flex items-center gap-1"><Hash className="w-3.5 h-3.5" />{t('cashier.openBillsSheet.tablePrefix', { number: bill.tableNumber })}</span>}
                       {bill.remarks && <span className="truncate max-w-[120px] inline-flex items-center gap-1"><Pencil className="w-3.5 h-3.5 shrink-0" />{bill.remarks}</span>}
@@ -1366,7 +1366,7 @@ export default function Kasir() {
               <div className="flex justify-between items-center bg-muted/60 p-3 rounded-lg">
                 <div>
                   <p className="text-sm font-medium">{t('cashier.checkout.remainingDebt')}</p>
-                  <p className="text-[10px] text-muted-foreground">{t('cashier.checkout.remainingDebtHint')}</p>
+                  <p className="text-xs text-muted-foreground">{t('cashier.checkout.remainingDebtHint')}</p>
                 </div>
                 <span className="text-lg font-bold text-foreground">{rp(debtAmount)}</span>
               </div>
@@ -1380,7 +1380,7 @@ export default function Kasir() {
             )}
 
             <Button
-              className="btn-3d w-full h-16 mb-2 text-xl font-extrabold shrink-0 bg-green-600 hover:bg-green-600 text-white"
+              className="btn-3d w-full h-16 mb-2 text-xl font-extrabold shrink-0 bg-green-700 hover:bg-green-700 text-white"
               onClick={handleCheckout}
               disabled={
                 useDebt

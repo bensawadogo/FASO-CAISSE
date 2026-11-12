@@ -1008,7 +1008,7 @@ export default function Produk() {
                               ) : (
                                 <div className="space-y-1">
                                   {row.errors.map((err, i) => (
-                                    <span key={i} className="flex items-start gap-1 text-[11px] text-destructive leading-tight">
+                                    <span key={i} className="flex items-start gap-1 text-xs text-destructive leading-tight">
                                       <XCircle className="w-3 h-3 shrink-0 mt-0.5" />
                                       {err}
                                     </span>

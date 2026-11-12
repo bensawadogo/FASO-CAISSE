@@ -394,7 +394,7 @@ export default function Pengaturan() {
                   <p className="text-sm font-medium truncate">{defaultPrinter.name}</p>
                   <p className="text-sm text-muted-foreground truncate">{defaultPrinter.address}</p>
                 </div>
-                <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive shrink-0" onClick={clearDefaultPrinter}>
+                <Button variant="ghost" size="icon" className="h-11 w-11 text-destructive shrink-0" onClick={clearDefaultPrinter}>
                   <X className="w-4 h-4" />
                 </Button>
               </div>

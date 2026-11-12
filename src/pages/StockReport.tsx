@@ -107,7 +107,7 @@ export default function StockReport() {
   return (
     <div className="px-4 pt-6 pb-20 space-y-5">
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => navigate('/settings')}>
+        <Button variant="ghost" size="icon" className="h-11 w-11" onClick={() => navigate('/settings')}>
           <ArrowLeft className="w-4 h-4" />
         </Button>
         <h1 className="text-xl font-bold flex items-center gap-2">
@@ -129,21 +129,21 @@ export default function StockReport() {
           <CardContent className="p-3 text-center">
             <ArrowDownToLine className="w-4 h-4 mx-auto text-success mb-1" />
             <p className="text-lg font-bold">{totalStockIn}</p>
-            <p className="text-[10px] text-muted-foreground">{t('stockReport.summary.in')}</p>
+            <p className="text-xs text-muted-foreground">{t('stockReport.summary.in')}</p>
           </CardContent>
         </Card>
         <Card className="border-0 shadow-sm">
           <CardContent className="p-3 text-center">
             <ArrowUpFromLine className="w-4 h-4 mx-auto text-destructive mb-1" />
             <p className="text-lg font-bold">{totalStockOut}</p>
-            <p className="text-[10px] text-muted-foreground">{t('stockReport.summary.out')}</p>
+            <p className="text-xs text-muted-foreground">{t('stockReport.summary.out')}</p>
           </CardContent>
         </Card>
         <Card className="border-0 shadow-sm">
           <CardContent className="p-3 text-center">
             <Package className="w-4 h-4 mx-auto text-primary mb-1" />
             <p className="text-lg font-bold">{currentStock}</p>
-            <p className="text-[10px] text-muted-foreground">{t('stockReport.summary.available')}</p>
+            <p className="text-xs text-muted-foreground">{t('stockReport.summary.available')}</p>
           </CardContent>
         </Card>
       </div>

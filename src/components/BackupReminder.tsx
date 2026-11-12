@@ -45,7 +45,7 @@ export default function BackupReminder({ lastBackupAt, onDismiss, onBackup }: Ba
             </p>
           </div>
           <div className="flex items-center gap-1 shrink-0">
-            <Button size="sm" variant="ghost" onClick={onDismiss} className="h-8 w-8 p-0">
+            <Button size="sm" variant="ghost" onClick={onDismiss} className="h-11 w-11 p-0">
               <X className="w-4 h-4" />
             </Button>
           </div>

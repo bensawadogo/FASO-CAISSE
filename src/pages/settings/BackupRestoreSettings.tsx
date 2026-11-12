@@ -47,7 +47,7 @@ export default function BackupRestoreSettings() {
     <div className="px-4 pt-6 pb-4 space-y-4">
       <div className="flex items-center gap-2">
         <Link to="/settings">
-          <Button variant="ghost" size="icon" className="h-8 w-8"><ChevronLeft className="w-4 h-4" /></Button>
+          <Button variant="ghost" size="icon" aria-label={t('common:a11y.back')} className="h-11 w-11"><ChevronLeft className="w-4 h-4" /></Button>
         </Link>
         <h1 className="text-xl font-bold flex items-center gap-2">
           <Download className="w-5 h-5 text-primary" />
@@ -64,7 +64,7 @@ export default function BackupRestoreSettings() {
             <Upload className="w-4 h-4" /> {t('backupRestore.importButton')}
           </Button>
           {storeSettings?.lastBackupAt && (
-            <p className="text-[10px] text-muted-foreground text-center">{t('backupRestore.lastBackup', { time: new Date(storeSettings.lastBackupAt).toLocaleString(numberLocale) })}</p>
+            <p className="text-xs text-muted-foreground text-center">{t('backupRestore.lastBackup', { time: new Date(storeSettings.lastBackupAt).toLocaleString(numberLocale) })}</p>
           )}
         </CardContent>
       </Card>

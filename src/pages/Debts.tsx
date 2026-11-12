@@ -174,7 +174,7 @@ export default function DebtsPage() {
               {t('debts.enable')}
             </Button>
           )}
-          <Button asChild className="w-full h-14 text-lg font-extrabold bg-green-600 hover:bg-green-700 text-white">
+          <Button asChild className="w-full h-14 text-lg font-extrabold bg-green-700 hover:bg-green-800 text-white">
             <Link to="/cashier">
               <ShoppingCart className="w-6 h-6 mr-2" />
               {t('debts.goSell')}
